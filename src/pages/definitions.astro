@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+
+// Each term, its meaning, and the page on which it matters. Kept in alphabetical order, as in an Act.
+const terms = [
+  ['2026 Standards', 'means the National Building Construction Standards 2026 (SP 7:2026), which the Bureau of Indian Standards established on 30 April 2026. Part F deals with fire and life safety and is voluntary.', '/national/#the-building-standard', 'National law and standards'],
+  ['adoption track', 'means the route by which a jurisdiction can adopt the unified code. The generation of its fire law fixes the track: Track A, Track B or Track C.', '/recommendations/#three-adoption-tracks', 'Recommendations'],
+  ['application', 'in relation to the certificate requirement, means the buildings and premises to which the requirement applies. The workbook calls this the certificate trigger.', '/register/', 'Register'],
+  ['audit', 'means the reading of each fire law against statute or gazette text, completed on 29 December 2026.', '/audit/', 'Audit, method and data'],
+  ['Building Code', 'means the National Building Code, in the edition to which a law refers. Part 4 of the 2016 edition (SP 7:2016) dealt with fire and life safety. The Bureau of Indian Standards withdrew that edition on 30 April 2026.', '/national/#the-building-standard', 'National law and standards'],
+  ['certificate requirement', 'means the duty of an owner or occupier to obtain a fire certificate for a building or premises.', '/ontology/#classes', 'Ontology'],
+  ['fire certificate', 'means a no-objection certificate, a fire safety certificate or any other clearance that a fire law requires for a building or premises.', '/ontology/#classes', 'Ontology'],
+  ['fire law', 'means the Act, Regulation, rules, bye-laws or order under which a jurisdiction regulates fire prevention and life safety in buildings.', '/register/', 'Register'],
+  ['generation', 'means the period and model of a fire law: fire-service Acts (1950 to 1999), fire-prevention Acts (2006 to 2018), and Fire and Emergency Services Acts or Regulations (2021 to 2026).', '/ontology/#generations-of-fire-legislation', 'Ontology'],
+  ['height threshold', 'means the height of a building at which the certificate requirement or the high-rise provisions begin to apply, where the law or its rules state a single figure.', '/compare/#height', 'Comparison'],
+  ['issuing authority', 'means the officer or body that grants the fire certificate.', '/register/', 'Register'],
+  ['jurisdiction', 'means a State or a Union Territory.', '/register/', 'Register'],
+  ['maximum fine', 'means the largest fine that the fire law names. Each entry states its basis.', '/compare/#fines', 'Comparison'],
+  ['Model Bill', 'means the Model Bill to Provide for the Maintenance of Fire and Emergency Service for the State, which the Ministry of Home Affairs sent to every State and Union Territory on 16 September 2019.', '/national/#the-model-bills', 'National law and standards'],
+  ['period of validity', 'means the term for which a fire certificate remains valid.', '/compare/#validity', 'Comparison'],
+  ['source of the certificate requirement', 'means the instrument that imposes the requirement: the Act or Regulation itself, or rules, bye-laws or an executive order.', '/ontology/#generations-of-fire-legislation', 'Ontology'],
+  ['standard referred to', 'means the technical standard that a fire law names as the measure of fire prevention and life safety.', '/compare/#divergence', 'Comparison'],
+  ['unified code', 'means the proposed Unified Fire Code of India.', '/unified-code/', 'Proposed unified code'],
+  ['verification', 'means the extent to which the audit read an entry against statute or gazette text. “Statute read” means that the audit read the principal law in full. “Partly read” means that the audit read part of it.', '/audit/#summary', 'Audit, method and data'],
+];
+const letter = (i) => String.fromCharCode(97 + i);
+const anchor = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Layout title="Definitions" description="The meaning of each term used in the register of fire laws of India: fire law, fire certificate, certificate requirement, height threshold, period of validity, maximum fine and others.">
+  <PageHead
+    title="Definitions"
+    standfirst="In this register, unless the context otherwise requires, each term below has the meaning set against it."
+  />
+  <div class="wrap">
+    <dl class="statute defs">
+      {terms.map(([term, meaning, href, label], i) => (
+        <div class="statute-row" id={anchor(term)}>
+          <dt><span class="d-no">({letter(i)})</span> “{term}”</dt>
+          <dd>
+            <p>{meaning}</p>
+            <p class="d-see">See: <a href={href}>{label}</a></p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="note">The statute audit workbook uses its own column names. “Certificate trigger” in the workbook is the application of the certificate requirement; “Where the certificate duty sits” is the source of the certificate requirement; “Standard the law names” is the standard referred to.</p>
+  </div>
+</Layout>
+
+<style>
+  .defs dt { font: 600 1rem/1.35 var(--font-read); color: var(--ink); padding-top: 0.15rem; }
+  .d-no { font: 500 0.85rem var(--font-ui); color: var(--ink-2); margin-right: 0.3rem; }
+  .defs dd p { margin: 0 0 0.4rem; }
+  .d-see { font: 400 0.82rem/1.3 var(--font-ui); color: var(--ink-2); }
+  .note { margin-top: 1.5rem; }
+</style>

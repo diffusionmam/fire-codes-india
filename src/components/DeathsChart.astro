@@ -38,7 +38,7 @@ const fall = Math.round((1 - last.deaths / first.deaths) * 100);
     <text class="end" x={x(s.length - 1)} y={y(last.deaths) - 12} text-anchor="end">{fmt(last.deaths)}</text>
   </svg>
   <details>
-    <summary>Show the figures as a table</summary>
+    <summary>Read the figures as a table</summary>
     <table>
       <thead><tr><th>Year</th><th>Recorded deaths</th></tr></thead>
       <tbody>{s.map((d) => <tr><td>{d.year}</td><td>{fmt(d.deaths)}</td></tr>)}</tbody>

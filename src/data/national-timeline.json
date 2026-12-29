@@ -1,12 +1,52 @@
 [
-  { "date": "1958", "text": "The Ministry of Home Affairs circulates a Model Fire Force Bill. Most States build their Acts on it.", "anchor": "the-model-bills" },
-  { "date": "August 2005", "text": "The Standing Fire Advisory Council asks for a revision of the Model Bill.", "anchor": "the-model-bills" },
-  { "date": "2009", "text": "The Supreme Court directs every State to make schools comply with Part 4 of the National Building Code.", "anchor": "the-courts" },
-  { "date": "16 September 2019", "text": "The revised Model Bill, with 11 chapters and 69 sections, goes to every State and Union Territory.", "anchor": "the-model-bills" },
-  { "date": "2021–26", "text": "The Fifteenth Finance Commission earmarks ₹5,000 crore for State fire services.", "anchor": "money" },
-  { "date": "4 July 2023", "text": "The Scheme for Expansion and Modernisation of Fire Services begins.", "anchor": "money" },
-  { "date": "21 November 2025", "text": "The Occupational Safety, Health and Working Conditions Code, 2020 comes into force and replaces the Factories Act, 1948.", "anchor": "central-sector-laws" },
-  { "date": "30 April 2026", "text": "The Bureau of Indian Standards withdraws the National Building Code 2016 and establishes the National Building Construction Standards 2026. Fire and life safety becomes Part F, a voluntary text.", "anchor": "the-building-standard" },
-  { "date": "August 2026", "text": "The Parliamentary Standing Committee on Home Affairs counts 10 States that adopted the Model Bill and asks for a time-bound monitoring mechanism.", "anchor": "the-model-bills" },
-  { "date": "14 August 2026", "text": "The Supreme Court dismisses a petition for a National Minimum Fire and Life Safety Framework.", "anchor": "the-courts" }
+  {
+    "date": "1958",
+    "text": "The Ministry of Home Affairs circulates a Model Fire Force Bill. Most States base their Acts on it.",
+    "anchor": "the-model-bills"
+  },
+  {
+    "date": "August 2005",
+    "text": "The Standing Fire Advisory Council seeks a revision of the Model Bill.",
+    "anchor": "the-model-bills"
+  },
+  {
+    "date": "2009",
+    "text": "The Supreme Court directs every State to secure compliance by schools with Part 4 of the National Building Code.",
+    "anchor": "judicial-directions"
+  },
+  {
+    "date": "16 September 2019",
+    "text": "The Ministry sends the revised Model Bill, of 11 chapters and 69 sections, to every State and Union Territory.",
+    "anchor": "the-model-bills"
+  },
+  {
+    "date": "2021–26",
+    "text": "The Fifteenth Finance Commission earmarks ₹5,000 crore for State fire services.",
+    "anchor": "central-funding"
+  },
+  {
+    "date": "4 July 2023",
+    "text": "The Scheme for Expansion and Modernisation of Fire Services begins.",
+    "anchor": "central-funding"
+  },
+  {
+    "date": "21 November 2025",
+    "text": "The Occupational Safety, Health and Working Conditions Code, 2020 comes into force and replaces the Factories Act, 1948.",
+    "anchor": "central-sector-laws"
+  },
+  {
+    "date": "30 April 2026",
+    "text": "The Bureau of Indian Standards withdraws the National Building Code 2016 and establishes the National Building Construction Standards 2026. Fire and life safety becomes Part F, a voluntary text.",
+    "anchor": "the-building-standard"
+  },
+  {
+    "date": "August 2026",
+    "text": "The Parliamentary Standing Committee on Home Affairs counts 10 States that have adopted the Model Bill and asks for a time-bound monitoring mechanism.",
+    "anchor": "the-model-bills"
+  },
+  {
+    "date": "14 August 2026",
+    "text": "The Supreme Court dismisses a petition for a National Minimum Fire and Life Safety Framework.",
+    "anchor": "judicial-directions"
+  }
 ]

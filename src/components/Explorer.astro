@@ -1,0 +1,533 @@
+---
+// The front page explorer: a tile map of the 36 jurisdictions, five ways to classify it
+// (the fifth a height test with a slider), a panel that shows either the figures for all
+// jurisdictions or the particulars of the one selected, a finder, and a comparison list.
+// Without JavaScript every tile is still a link to its register entry.
+import { jurisdictions, LENSES, LABELS, lensCounts, count } from '../lib/data.mjs';
+
+const total = jurisdictions.length;
+const lenses = LENSES.map((l) => ({ ...l, n: lensCounts(l) }));
+const lensById = Object.fromEntries(lenses.map((l) => [l.id, l]));
+const catOf = (r, l) => l.cats.find((c) => c.key === r[l.field]);
+const tip = (r, l) => `${r.name}\n${r.lawShort}\n${l.label}: ${catOf(r, l).label}`;
+
+const stated = jurisdictions.filter((r) => r.heightM != null).length;
+const H = { min: 9, max: 30, step: 0.5, start: 16 };
+
+const withAct = jurisdictions.filter((r) => r.generation !== 0).length;
+const figures = [
+  { n: withAct, text: `of ${total} jurisdictions have a fire Act or Regulation`, lens: 'gen', keys: ['1', '2', '3'], href: '/register/?gen=1,2,3' },
+  { n: count('dutyKey', 'act'), text: 'place the certificate requirement in the Act or Regulation', lens: 'duty', keys: ['act'], href: '/register/?duty=act' },
+  { n: count('stdKey', 'code'), text: 'refer to the Building Code, withdrawn on 30 April 2026', lens: 'std', keys: ['code'], href: '/register/?std=code' },
+  { n: count('stdKey', 'none'), text: 'refer to no technical standard', lens: 'std', keys: ['none'], href: '/register/?std=none' },
+  { n: count('verKey', 'read'), text: `of ${total} entries rest on a full reading of the statute or gazette text`, lens: 'ver', keys: ['read'], href: '/register/?ver=read' },
+];
+
+const panelData = jurisdictions.map((r) => ({
+  slug: r.slug,
+  name: r.name,
+  type: r.type,
+  law: r.lawShort,
+  gen: r.genLabel + (r.genPeriod ? `, ${r.genPeriod}` : ''),
+  duty: r.dutyLabel,
+  dutyStyle: catOf(r, lensById.duty).style,
+  height: r.heightShort,
+  heightBasis: r.heightBasis || '',
+  validity: r.validityShort,
+  fine: r.fineShort,
+  fineBasis: (r.fineBasis || '') + (r.maxFine != null && !r.fineVerified ? '; not verified against the statute' : ''),
+  std: r.standardClass,
+  stdStyle: catOf(r, lensById.std).style,
+  ver: r.verification,
+  verStyle: catOf(r, lensById.ver).style,
+}));
+---
+<div class="wrap hero" data-explorer>
+  <div class="hero-intro">
+    <slot name="intro" />
+    <div class="finder">
+      <label for="finder">Find a State or Union Territory</label>
+      <div class="finder-row">
+        <input id="finder" type="text" list="finder-names" data-find placeholder="Type a name, then press Enter" autocomplete="off" spellcheck="false" />
+        <datalist id="finder-names">
+          {jurisdictions.map((r) => <option value={r.name}></option>)}
+        </datalist>
+      </div>
+      <p class="finder-status" role="status" data-find-status></p>
+    </div>
+  </div>
+
+  <div class="hero-map">
+    <div class="lens" role="group" aria-label="Classify the map by">
+      <span class="lens-label">Classify by</span>
+      {lenses.map((l, i) => (
+        <button type="button" class="chip" data-lens={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label}</button>
+      ))}
+      <button type="button" class="chip" data-lens="height" aria-pressed="false">{LABELS.height}</button>
+    </div>
+
+    <div class="map-text">
+      {lenses.map((l, i) => (
+        <div data-panel={l.id} hidden={i !== 0}>
+          <p class="map-title">{l.title(l.n, total)}</p>
+          <p class="map-q">{l.question}</p>
+        </div>
+      ))}
+      <div data-panel="height" hidden>
+        <p class="map-title" data-h-title>The law or rules of {stated} jurisdictions state a single height threshold</p>
+        <div class="h-ctl">
+          <label for="h-range">Height of the building</label>
+          <input id="h-range" type="range" min={H.min} max={H.max} step={H.step} value={H.start} data-h-range />
+          <output for="h-range" data-h-out>{H.start} m</output>
+        </div>
+        <p class="map-q">Height is one test among several. A building below the threshold may still require a certificate by reason of its floor area or its use.</p>
+      </div>
+    </div>
+
+    <ul class="tilemap" aria-label="States and Union Territories">
+      {jurisdictions.map((r) => (
+        <li style={`grid-column:${r.tile[0] + 1};grid-row:${r.tile[1] + 1}`}>
+          <a
+            class={`tile f-${catOf(r, lenses[0]).style}`}
+            href={`/register/${r.slug}/`}
+            aria-label={`${r.name}: ${r.lawShort}`}
+            data-slug={r.slug}
+            data-name={r.name}
+            data-law={r.lawShort}
+            data-h={r.heightM ?? ''}
+            data-tip={tip(r, lenses[0])}
+            {...Object.fromEntries(lenses.flatMap((l) => [
+              [`data-fill-${l.id}`, catOf(r, l).style],
+              [`data-key-${l.id}`, r[l.field]],
+              [`data-tip-${l.id}`, tip(r, l)],
+            ]))}
+          ><span aria-hidden="true">{r.code}</span></a>
+        </li>
+      ))}
+    </ul>
+
+    {lenses.map((l, i) => (
+      <ul class="legend" data-panel={l.id} hidden={i !== 0} aria-label={`Key: ${l.label}`}>
+        {l.cats.map((c) => (
+          <li>
+            <button type="button" class="legend-item" data-legend={c.key} aria-pressed="false">
+              <span class={`swatch f-${c.style}`}></span>
+              <span>{c.label}</span>
+              <span class="legend-n">{l.n[c.key]}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    ))}
+    <ul class="legend" data-panel="height" hidden aria-label={`Key: ${LABELS.height}`}>
+      {[['above', 'c1', 'Above the threshold'], ['at', 's1', 'At the threshold'], ['below', 'outline', 'Below the threshold'], ['none', 'hatch', 'No single figure in the law']].map(([key, style, label]) => (
+        <li>
+          <button type="button" class="legend-item" data-legend={key} aria-pressed="false">
+            <span class={`swatch f-${style}`}></span>
+            <span>{label}</span>
+            <span class="legend-n" data-h-count={key}></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="note">Each square represents one State or Union Territory, placed approximately as on the map of India. Select a square to read its fire law. Select an item of the key to mark its group. The <a href="/register/">register</a> sets out the same particulars as a table.</p>
+  </div>
+
+  <aside class="panel" aria-label="Particulars of the selection">
+    <div data-view="all">
+      <h2 class="panel-title">All jurisdictions</h2>
+      <p class="panel-sub">Select a figure to mark those jurisdictions on the map.</p>
+      <ul class="figures">
+        {figures.map((f) => (
+          <li>
+            <button type="button" class="figure-btn" data-figure data-figure-lens={f.lens} data-figure-keys={f.keys.join(',')} aria-pressed="false">
+              <span class="figure-n">{f.n}</span>
+              <span class="figure-t">{f.text}</span>
+            </button>
+            <a class="figure-link" href={f.href}>List in the register</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div data-view="one" hidden>
+      <h2 class="panel-title"><a data-f="name" data-f-href></a></h2>
+      <p class="panel-law" data-f="law"></p>
+      <dl class="panel-dl">
+        <div><dt>Class of jurisdiction</dt><dd data-f="type"></dd></div>
+        <div><dt>{LABELS.generation}</dt><dd data-f="gen"></dd></div>
+        <div><dt>{LABELS.dutySits}</dt><dd><span class="swatch" data-f-style="dutyStyle"></span><span data-f="duty"></span></dd></div>
+        <div><dt>{LABELS.height}</dt><dd><span data-f="height"></span><small data-f="heightBasis"></small></dd></div>
+        <div><dt>{LABELS.validity}</dt><dd data-f="validity"></dd></div>
+        <div><dt>{LABELS.fine}</dt><dd><span data-f="fine"></span><small data-f="fineBasis"></small></dd></div>
+        <div><dt>{LABELS.standard}</dt><dd><span class="swatch" data-f-style="stdStyle"></span><span data-f="std"></span></dd></div>
+        <div><dt>{LABELS.verification}</dt><dd><span class="swatch" data-f-style="verStyle"></span><span data-f="ver"></span></dd></div>
+      </dl>
+      <div class="panel-actions">
+        <a class="btn" data-f-href>Open the full entry</a>
+        <button type="button" class="btn" data-compare-toggle aria-pressed="false">Add to comparison</button>
+        <button type="button" class="btn btn-quiet" data-clear>Show all jurisdictions</button>
+      </div>
+    </div>
+
+    <div class="tray" data-tray hidden>
+      <p class="tray-title">Comparison</p>
+      <ul data-tray-list></ul>
+      <a class="btn" data-tray-go href="/compare/" hidden>Compare these jurisdictions</a>
+      <p class="note" data-tray-hint></p>
+    </div>
+    <script type="application/json" data-json set:html={JSON.stringify(panelData)}></script>
+  </aside>
+</div>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+    grid-template-areas: 'intro map' 'panel map';
+    grid-template-rows: auto 1fr;
+    gap: 2rem 4rem;
+    align-items: start;
+    padding-block: clamp(1.75rem, 4vw, 3.25rem) 2.5rem;
+  }
+  .hero-intro { grid-area: intro; }
+  .hero-map { grid-area: map; }
+  .panel { grid-area: panel; }
+  @media (max-width: 62rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'map' 'panel'; grid-template-rows: auto; }
+  }
+
+  /* Finder */
+  .finder { margin-top: 1.75rem; max-width: 26rem; }
+  .finder label { display: block; font: 500 0.85rem/1.2 var(--font-ui); margin-bottom: 0.3rem; }
+  .finder input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font: 400 1rem var(--font-ui);
+  }
+  .finder-status { font: 400 0.82rem/1.3 var(--font-ui); color: var(--ink-2); margin: 0.35rem 0 0; min-height: 1.1rem; }
+
+  /* Map controls */
+  .lens { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .lens-label { font: 500 0.85rem var(--font-ui); color: var(--ink-2); margin-right: 0.35rem; }
+  .map-text { min-height: 8.75rem; margin: 1.1rem 0 0.9rem; }
+  .map-title { font: 600 1.3rem/1.2 var(--font-read); margin: 0 0 0.3rem; max-width: 34rem; text-wrap: balance; }
+  .map-q { font: 400 0.9rem/1.4 var(--font-ui); color: var(--ink-2); margin: 0; max-width: 34rem; }
+  .h-ctl { display: grid; grid-template-columns: auto minmax(8rem, 1fr) 3.6rem; gap: 0.75rem; align-items: center; margin: 0.6rem 0 0.5rem; max-width: 34rem; }
+  .h-ctl label { font: 500 0.85rem/1.2 var(--font-ui); }
+  .h-ctl output { font: 600 1.05rem/1 var(--font-ui); font-variant-numeric: tabular-nums; text-align: right; }
+  .h-ctl input[type='range'] { width: 100%; min-height: 2.5rem; accent-color: var(--ink); cursor: pointer; }
+
+  /* Tiles */
+  .tilemap {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 35rem;
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    font: 600 clamp(0.7rem, 0.5rem + 0.9vw, 0.95rem) / 1 var(--font-ui);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius);
+  }
+  .tile.f-outline, .tile.f-hatch { border-color: var(--ink); }
+  .tile.f-hatch span { background: var(--paper); padding: 0.15em 0.25em; }
+  .tile:hover, .tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; box-shadow: none; position: relative; z-index: 1; }
+  .tile.is-dim { opacity: 0.18; }
+  .tile.is-selected { outline: 4px solid var(--ink); outline-offset: 2px; position: relative; z-index: 2; opacity: 1; }
+
+  .legend { list-style: none; margin: 1.1rem 0 0.9rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.65rem;
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    font: 400 0.85rem/1.2 var(--font-ui);
+    cursor: pointer;
+    text-align: left;
+  }
+  .legend-item:hover, .legend-item[aria-pressed='true'] { border-color: var(--ink); }
+  .legend-item[aria-pressed='true'] { box-shadow: inset 0 -3px 0 var(--ink); }
+  .legend-n { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Panel */
+  .panel { border-top: 2px solid var(--ink); padding-top: 1rem; max-width: 34rem; width: 100%; }
+  .panel-title { font-size: 1.5rem; margin: 0 0 0.2rem; }
+  .panel-sub, .panel-law { font: 400 0.9rem/1.4 var(--font-ui); color: var(--ink-2); margin: 0 0 0.75rem; }
+  .panel-law { color: var(--ink); font: 400 1.05rem/1.4 var(--font-read); }
+
+  .figures { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+  .figures li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; border-bottom: 1px solid var(--hair); }
+  .figure-btn {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.5rem 0.55rem 0.6rem;
+    background: transparent;
+    border: 0;
+    border-left: 4px solid transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+  .figure-btn:hover { background: var(--wash); }
+  .figure-btn[aria-pressed='true'] { border-left-color: var(--ink); background: var(--wash); }
+  .figure-n { font: 600 1.9rem/1 var(--font-read); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
+  .figure-t { font: 400 0.9rem/1.35 var(--font-ui); }
+  .figure-link { font: 400 0.78rem/1.2 var(--font-ui); color: var(--ink-2); white-space: nowrap; }
+
+  .panel-dl { margin: 0; border-top: 1px solid var(--hair); }
+  .panel-dl > div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--hair); }
+  .panel-dl dt { font: 500 0.8rem/1.35 var(--font-ui); color: var(--ink-2); padding-top: 0.15rem; }
+  .panel-dl dd { margin: 0; font: 400 0.98rem/1.35 var(--font-read); }
+  .panel-dl dd .swatch { margin-right: 0.45rem; position: relative; top: 0.08rem; }
+  .panel-dl small { display: block; font: 400 0.76rem/1.3 var(--font-ui); color: var(--ink-3); }
+  .panel-dl small:empty { display: none; }
+  .panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; margin-top: 0.9rem; }
+  .panel-actions .btn[disabled] { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+  @media (max-width: 30rem) { .panel-dl > div { grid-template-columns: 1fr; } }
+
+  .tray { margin-top: 1.25rem; padding-top: 0.8rem; border-top: 1px solid var(--ink); }
+  .tray-title { font: 600 0.9rem/1.2 var(--font-ui); margin: 0 0 0.5rem; }
+  .tray ul { list-style: none; margin: 0 0 0.7rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tray :global(.tray-chip) {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 2.5rem; padding: 0.3rem 0.4rem 0.3rem 0.7rem;
+    border: 1px solid var(--ink); border-radius: var(--radius);
+    font: 500 0.85rem/1.2 var(--font-ui);
+  }
+  .tray :global(.tray-chip button) {
+    min-width: 1.9rem; min-height: 1.9rem; border: 0; background: transparent; cursor: pointer;
+    font: 400 1.1rem/1 var(--font-ui); border-radius: var(--radius);
+  }
+  .tray :global(.tray-chip button:hover) { background: var(--ink); color: var(--paper); }
+  .tray .note { margin: 0.5rem 0 0; }
+  .tray .note:empty { display: none; }
+</style>
+
+<script>
+  type Row = Record<string, string>;
+
+  document.querySelectorAll<HTMLElement>('[data-explorer]').forEach((root) => {
+    const rows: Row[] = JSON.parse(root.querySelector('[data-json]')!.textContent || '[]');
+    const bySlug = new Map(rows.map((r) => [r.slug, r]));
+    const tiles = [...root.querySelectorAll<HTMLAnchorElement>('.tile')];
+    const lensButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-lens]')];
+    const legendButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-legend]')];
+    const figureButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-figure]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const viewAll = root.querySelector<HTMLElement>('[data-view="all"]')!;
+    const viewOne = root.querySelector<HTMLElement>('[data-view="one"]')!;
+    const panel = root.querySelector<HTMLElement>('.panel')!;
+    const range = root.querySelector<HTMLInputElement>('[data-h-range]')!;
+    const hOut = root.querySelector<HTMLOutputElement>('[data-h-out]')!;
+    const hTitle = root.querySelector<HTMLElement>('[data-h-title]')!;
+    const find = root.querySelector<HTMLInputElement>('[data-find]')!;
+    const findStatus = root.querySelector<HTMLElement>('[data-find-status]')!;
+    const compareToggle = root.querySelector<HTMLButtonElement>('[data-compare-toggle]')!;
+    const tray = root.querySelector<HTMLElement>('[data-tray]')!;
+    const trayList = root.querySelector<HTMLElement>('[data-tray-list]')!;
+    const trayGo = root.querySelector<HTMLAnchorElement>('[data-tray-go]')!;
+    const trayHint = root.querySelector<HTMLElement>('[data-tray-hint]')!;
+
+    let lens = 'duty';
+    let marked = new Set<string>();   // keys of the key items held on
+    let selected: string | null = null;
+    let compare: string[] = [];
+
+    const keyOf = (t: Element) => t.getAttribute(`data-key-${lens}`) || '';
+    const sameSet = (a: Set<string>, b: string[]) => a.size === b.length && b.every((k) => a.has(k));
+
+    function dim(keys: Set<string>) {
+      tiles.forEach((t) => t.classList.toggle('is-dim', keys.size > 0 && !keys.has(keyOf(t))));
+    }
+
+    function paintTiles() {
+      tiles.forEach((t) => {
+        t.className = `tile f-${t.getAttribute(`data-fill-${lens}`)}` + (t.dataset.slug === selected ? ' is-selected' : '');
+        t.setAttribute('data-tip', t.getAttribute(`data-tip-${lens}`) || '');
+        if (t.dataset.slug === selected) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      });
+      dim(marked);
+    }
+
+    function paintControls() {
+      lensButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lens === lens)));
+      panels.forEach((p) => { p.hidden = p.dataset.panel !== lens; });
+      legendButtons.forEach((b) => {
+        const mine = b.closest<HTMLElement>('[data-panel]')?.dataset.panel === lens;
+        b.setAttribute('aria-pressed', String(mine && marked.has(b.dataset.legend || '')));
+      });
+      figureButtons.forEach((b) => {
+        const keys = (b.dataset.figureKeys || '').split(',');
+        b.setAttribute('aria-pressed', String(b.dataset.figureLens === lens && sameSet(marked, keys)));
+      });
+    }
+
+    // The height test: compare the chosen height with each stated threshold.
+    function applyHeight() {
+      const h = Number(range.value);
+      const n: Record<string, number> = { above: 0, at: 0, below: 0, none: 0 };
+      tiles.forEach((t) => {
+        const raw = t.dataset.h;
+        let key = 'none', fill = 'hatch', line = 'no single figure in the law';
+        if (raw) {
+          const th = Number(raw);
+          line = `${raw} m`;
+          if (h > th) { key = 'above'; fill = 'c1'; } else if (h === th) { key = 'at'; fill = 's1'; } else { key = 'below'; fill = 'outline'; }
+        }
+        n[key]++;
+        t.setAttribute('data-key-height', key);
+        t.setAttribute('data-fill-height', fill);
+        t.setAttribute('data-tip-height', `${t.dataset.name}\n${t.dataset.law}\nHeight threshold: ${line}`);
+      });
+      const stated = n.above + n.at + n.below;
+      hOut.textContent = `${h} m`;
+      let title = `A building ${h} m high exceeds the height threshold in ${n.above} of the ${stated} jurisdictions that state one`;
+      if (n.at > 0) title += `, and stands exactly at the threshold in ${n.at}`;
+      hTitle.textContent = title;
+      range.setAttribute('aria-valuetext', `${h} metres. ${title}.`);
+      root.querySelectorAll<HTMLElement>('[data-h-count]').forEach((el) => { el.textContent = String(n[el.dataset.hCount || ''] ?? ''); });
+    }
+
+    function setLens(id: string, keys: string[] = []) {
+      lens = id;
+      marked = new Set(keys);
+      if (id === 'height') applyHeight();
+      paintTiles();
+      paintControls();
+    }
+
+    // ----- selection
+    function fill(r: Row) {
+      viewOne.querySelectorAll<HTMLElement>('[data-f]').forEach((el) => { el.textContent = r[el.dataset.f || ''] || ''; });
+      viewOne.querySelectorAll<HTMLAnchorElement>('[data-f-href]').forEach((a) => { a.href = `/register/${r.slug}/`; });
+      viewOne.querySelectorAll<HTMLElement>('[data-f-style]').forEach((el) => { el.className = `swatch f-${r[el.dataset.fStyle || '']}`; });
+    }
+
+    function paintCompare() {
+      const inList = selected !== null && compare.includes(selected);
+      compareToggle.textContent = inList ? 'Remove from comparison' : 'Add to comparison';
+      compareToggle.setAttribute('aria-pressed', String(inList));
+      compareToggle.disabled = !inList && compare.length >= 3;
+      tray.hidden = compare.length === 0;
+      trayList.replaceChildren(
+        ...compare.map((slug) => {
+          const li = document.createElement('li');
+          li.className = 'tray-chip';
+          const name = document.createElement('span');
+          name.textContent = bySlug.get(slug)?.name || slug;
+          const x = document.createElement('button');
+          x.type = 'button';
+          x.textContent = '×';
+          x.setAttribute('aria-label', `Remove ${name.textContent} from the comparison`);
+          x.addEventListener('click', () => { compare = compare.filter((s) => s !== slug); paintCompare(); });
+          li.append(name, x);
+          return li;
+        }),
+      );
+      trayGo.hidden = compare.length < 2;
+      trayGo.href = `/compare/?j=${compare.join(',')}`;
+      trayHint.textContent =
+        compare.length === 1 ? 'Add one more jurisdiction to compare.' :
+        compare.length === 3 ? 'The comparison holds three jurisdictions. Remove one to add another.' : '';
+    }
+
+    function select(slug: string | null, reveal = true) {
+      selected = slug && bySlug.has(slug) ? slug : null;
+      const r = selected ? bySlug.get(selected)! : null;
+      if (r) fill(r);
+      viewOne.hidden = !r;
+      viewAll.hidden = !!r;
+      paintTiles();
+      paintCompare();
+      if (r && reveal) {
+        // Bring the panel into view only when most of it lies outside the window.
+        const box = panel.getBoundingClientRect();
+        const seen = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+        if (seen < Math.min(box.height, window.innerHeight) * 0.6) panel.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    // ----- events
+    lensButtons.forEach((b) => b.addEventListener('click', () => setLens(b.dataset.lens || 'duty')));
+
+    legendButtons.forEach((b) => {
+      const key = b.dataset.legend || '';
+      b.addEventListener('pointerenter', () => dim(new Set([key])));
+      b.addEventListener('pointerleave', () => dim(marked));
+      b.addEventListener('focus', () => dim(new Set([key])));
+      b.addEventListener('blur', () => dim(marked));
+      b.addEventListener('click', () => {
+        marked = sameSet(marked, [key]) ? new Set() : new Set([key]);
+        dim(marked);
+        paintControls();
+      });
+    });
+
+    figureButtons.forEach((b) => b.addEventListener('click', () => {
+      const keys = (b.dataset.figureKeys || '').split(',');
+      const on = b.getAttribute('aria-pressed') === 'true';
+      setLens(b.dataset.figureLens || 'duty', on ? [] : keys);
+    }));
+
+    range.addEventListener('input', () => { applyHeight(); paintTiles(); });
+
+    tiles.forEach((t) => t.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // let a new tab open
+      e.preventDefault();
+      select(t.dataset.slug === selected ? null : t.dataset.slug || null);
+    }));
+
+    root.querySelector('[data-clear]')?.addEventListener('click', () => select(null));
+
+    compareToggle.addEventListener('click', () => {
+      if (!selected) return;
+      compare = compare.includes(selected) ? compare.filter((s) => s !== selected) : [...compare, selected].slice(0, 3);
+      paintCompare();
+    });
+
+    const match = (text: string, loose: boolean) => {
+      const q = text.trim().toLowerCase();
+      if (!q) return null;
+      const exact = rows.find((r) => r.name.toLowerCase() === q);
+      if (exact || !loose) return exact || null;
+      return rows.find((r) => r.name.toLowerCase().startsWith(q)) || rows.find((r) => r.name.toLowerCase().includes(q)) || null;
+    };
+    const found = (r: Row | null, loose: boolean) => {
+      if (r) {
+        find.value = r.name;
+        findStatus.textContent = `The panel now shows ${r.name}.`;
+        select(r.slug);
+      } else if (loose && find.value.trim()) {
+        findStatus.textContent = 'No State or Union Territory matches that name. Check the spelling, or select a square on the map.';
+      } else {
+        findStatus.textContent = '';
+      }
+    };
+    find.addEventListener('input', () => found(match(find.value, false), false));
+    find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); found(match(find.value, true), true); } });
+
+    applyHeight();
+    paintCompare();
+  });
+</script>

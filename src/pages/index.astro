@@ -1,59 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import TileMap from '../components/TileMap.astro';
-import ScrollTable from '../components/ScrollTable.astro';
-import Findings from '../content/findings.mdx';
+import Explorer from '../components/Explorer.astro';
+import findings from '../data/findings.json';
 import { jurisdictions, count, longDate } from '../lib/data.mjs';
 import { site, routes } from '../site.config.mjs';
 
 const total = jurisdictions.length;
 const states = jurisdictions.filter((r) => !r.isUT).length;
-const withAct = jurisdictions.filter((r) => r.generation !== 0).length;
-const noAct = jurisdictions.filter((r) => r.generation === 0).map((r) => r.name).join(' and ');
-const strip = [
-  { n: withAct, text: `of ${total} jurisdictions have a fire Act or Regulation. ${noAct} rely on municipal law and an executive order.`, href: '/register/', receipt: 'Register' },
-  { n: count('dutyKey', 'act'), text: `put the certificate duty in the Act itself. ${count('dutyKey', 'rules')} leave it to rules, bye-laws or an order; ${count('dutyKey', 'none')} name no building certificate.`, href: '/ontology/#regime-types', receipt: 'Ontology, regime types' },
-  { n: count('stdKey', 'code'), text: 'name a National Building Code that the Bureau of Indian Standards withdrew on 30 April 2026.', href: '/national/#the-building-standard', receipt: 'National layer, the building standard' },
-  { n: count('stdKey', 'none'), text: 'name no technical standard at all.', href: '/compare/#divergence', receipt: 'Compare, divergence' },
-  { n: count('verKey', 'read'), text: `of ${total} rows are read in full against statute or gazette text. ${count('verKey', 'part')} are read in part.`, href: '/audit/', receipt: 'Audit and data' },
-];
 ---
 <Layout>
-  <div class="wrap hero">
-    <div class="hero-text">
-      <h1>India has no fire code. It has {total} fire regimes.</h1>
-      <p class="standfirst">Fire services are a State subject. Each of the {states} States and {total - states} Union Territories decides which buildings need a fire certificate, how long it lasts and what a breach costs. The Building Code that {count('stdKey', 'code')} of those laws name was withdrawn on 30 April 2026.</p>
+  <Explorer>
+    <Fragment slot="intro">
+      <h1>No national fire code is in force in India.</h1>
+      <p class="standfirst">Fire services are a State subject. Each of the {states} States and {total - states} Union Territories applies a separate fire law. That law determines which buildings require a fire certificate, the period for which the certificate is valid, and the penalty for a breach. On 30 April 2026 the Bureau of Indian Standards withdrew the National Building Code, to which {count('stdKey', 'code')} of those laws refer.</p>
       <div class="page-meta">
-        <span>Statute audit of {longDate(site.updated)}</span>
-        <span><a href="/recommendations/">What should be done</a></span>
+        <span>As audited on {longDate(site.updated)}</span>
+        <span><a href="/recommendations/">Recommendations</a></span>
+        <span><a href="/definitions/">Definitions</a></span>
       </div>
-    </div>
-    <div class="hero-map">
-      <TileMap />
-    </div>
-  </div>
+    </Fragment>
+  </Explorer>
 
-  <section class="wrap">
-    <ul class="strip" aria-label="The register in five numbers">
-      {strip.map((s) => (
-        <li>
-          <span class="strip-n">{s.n}</span>
-          <span class="strip-t">{s.text}</span>
-          <a class="strip-r" href={s.href}>{s.receipt}</a>
-        </li>
+  <section class="wrap section">
+    <h2 id="findings">Statement of findings</h2>
+    <dl class="statute findings">
+      {findings.map((f) => (
+        <div class="statute-row" id={`finding-${f.no}`}>
+          <dt><span class="f-no">{f.no}.</span> {f.note}</dt>
+          <dd>
+            <p>{f.text}</p>
+            <p class="f-ev">Evidence: <a href={f.evidence.href}>{f.evidence.label}</a></p>
+          </dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   </section>
 
   <section class="wrap section">
-    <h2 id="key-findings">Key findings</h2>
-    <div class="prose findings">
-      <Findings components={{ table: ScrollTable }} />
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <h2 id="pages">In this register</h2>
+    <h2 id="contents">Contents of the register</h2>
     <ul class="routes">
       {routes.map((r) => (
         <li>
@@ -66,37 +50,18 @@ const strip = [
 </Layout>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
-    gap: 2.5rem 4rem;
-    align-items: start;
-    padding-block: clamp(2rem, 5vw, 4rem) 2.5rem;
-  }
-  .hero h1 { font-size: clamp(2.5rem, 1.2rem + 5.2vw, 4.6rem); line-height: 1; letter-spacing: -0.022em; max-width: 12ch; }
-  .hero .standfirst { max-width: 34rem; }
-  @media (max-width: 62rem) { .hero { grid-template-columns: 1fr; } .hero h1 { max-width: 16ch; } }
+  h1 { font-size: clamp(2.3rem, 1.3rem + 3.6vw, 3.7rem); line-height: 1.03; letter-spacing: -0.02em; max-width: 15ch; }
+  .standfirst { max-width: 34rem; font-size: 1.2rem; }
 
-  .strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .strip li { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.25rem 1.1rem 0; }
-  .strip li + li { border-left: 1px solid var(--hair); padding-left: 1.25rem; }
-  .strip-n { font: 600 3rem/1 var(--font-read); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
-  .strip-t { font: 400 0.88rem/1.4 var(--font-ui); }
-  .strip-r { font: 400 0.78rem/1.3 var(--font-ui); color: var(--ink-3); margin-top: auto; padding-top: 0.3rem; }
-  @media (max-width: 62rem) {
-    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .strip li { border-top: 1px solid var(--hair); }
-    .strip li + li:nth-child(odd) { border-left: 0; padding-left: 0; }
-  }
-  @media (max-width: 30rem) { .strip { grid-template-columns: 1fr; } .strip li + li { border-left: 0; padding-left: 0; } }
+  .findings { margin-top: 0; }
+  .findings dt { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+  .f-no { font-variant-numeric: tabular-nums; margin-right: 0.15rem; }
+  .findings dd p { margin: 0 0 0.45rem; }
+  .f-ev { font: 400 0.82rem/1.3 var(--font-ui); color: var(--ink-2); }
 
-  .findings :global(ol) { padding-left: 1.4rem; max-width: none; columns: 2 26rem; column-gap: 4rem; }
-  .findings :global(li) { margin-bottom: 1rem; padding-left: 0.3rem; break-inside: avoid; }
-  .findings :global(li a) { font: 400 0.82rem var(--font-ui); color: var(--ink-2); white-space: nowrap; }
-
-  .routes { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
-  .routes li { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 0.95rem 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
-  .routes a { font: 600 1.25rem/1.2 var(--font-read); }
+  .routes { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .routes li { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 0.95rem 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+  .routes a { font: 600 1.2rem/1.2 var(--font-read); }
   .routes p { margin: 0; font: 400 0.92rem/1.45 var(--font-ui); color: var(--ink-2); max-width: 44rem; }
   @media (max-width: 46rem) { .routes li { grid-template-columns: 1fr; } }
 </style>

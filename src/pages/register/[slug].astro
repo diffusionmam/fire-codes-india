@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { jurisdictions, correctionsFor, TRACKS, LENSES, longDate } from '../../lib/data.mjs';
+import { jurisdictions, correctionsFor, TRACKS, LENSES, LABELS, longDate } from '../../lib/data.mjs';
 import { site } from '../../site.config.mjs';
 
 export function getStaticPaths() {
@@ -24,27 +24,27 @@ const host = (u) => {
   try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 };
 const facts = [
-  { k: 'Law made', v: r.year ? String(r.year) : 'No fire Act', s: r.genLabel + (r.genPeriod ? `, ${r.genPeriod}` : '') },
-  { k: 'Height trigger', v: r.heightShort, s: r.heightBasis || '' },
-  { k: 'Certificate validity', v: r.validityYears ? r.validityShort : 'Not stated as a term', s: r.validityYears ? r.validityYears.basis : '' },
-  { k: 'Highest fine', v: r.fineShort, s: (r.fineBasis || '') + (r.maxFine != null && !r.fineVerified ? '; not verified' : '') },
+  { k: 'Year of the law', v: r.year ? String(r.year) : 'No fire Act', s: r.genLabel + (r.genPeriod ? `, ${r.genPeriod}` : '') },
+  { k: LABELS.height, v: r.heightShort, s: r.heightBasis || '' },
+  { k: LABELS.validity, v: r.validityYears ? r.validityShort : 'No period stated', s: r.validityYears ? r.validityYears.basis : '' },
+  { k: LABELS.fine, v: r.fineShort, s: (r.fineBasis || '') + (r.maxFine != null && !r.fineVerified ? '; not verified against the statute' : '') },
 ];
 const rows = [
-  ['Fire law in force', r.law],
-  ['Certificate trigger', r.trigger],
-  ['Certificate validity', r.validity],
-  ['Issuing authority', r.issuer],
-  ['Maximum penalty', r.penalty],
-  ['Standard the law names', r.standard],
+  [LABELS.law, r.law],
+  [LABELS.trigger, r.trigger],
+  [LABELS.validity, r.validity],
+  [LABELS.issuer, r.issuer],
+  [LABELS.penalty, r.penalty],
+  [LABELS.standard, r.standard],
 ];
 ---
-<Layout title={`${r.name}: fire law`} description={`${r.name}: ${r.lawShort}. Certificate trigger, validity, issuing authority, penalty and named standard, with sources.`}>
+<Layout title={`${r.name}: fire law`} description={`${r.name}: ${r.lawShort}. Application of the certificate requirement, period of validity, issuing authority, maximum penalty and standard referred to, with sources.`}>
   <header class="page-head wrap is-long">
     <p class="crumb"><a href="/register/">Register</a> <span aria-hidden="true">/</span> {r.type}</p>
     <h1>{r.name}</h1>
     <p class="standfirst">{r.lawShort}</p>
     <div class="page-meta">
-      <span>Statute audit of {longDate(site.updated)}</span>
+      <span>As audited on {longDate(site.updated)}</span>
       <span class="mark"><span class={`swatch f-${style('ver', r.verKey)}`}></span>{r.verification}</span>
       <span><button type="button" class="btn btn-quiet" data-share>Copy link</button></span>
     </div>
@@ -69,15 +69,15 @@ const rows = [
         </div>
       ))}
       <div class="statute-row">
-        <dt>Where the certificate duty sits</dt>
-        <dd><span class="mark"><span class={`swatch f-${style('duty', r.dutyKey)}`}></span>{r.dutySits}</span></dd>
+        <dt>{LABELS.dutySits}</dt>
+        <dd><span class="mark"><span class={`swatch f-${style('duty', r.dutyKey)}`}></span>{r.dutyLabel}</span></dd>
       </div>
       <div class="statute-row">
-        <dt>Class of standard</dt>
+        <dt>{LABELS.standardClass}</dt>
         <dd><span class="mark"><span class={`swatch f-${style('std', r.stdKey)}`}></span>{r.standardClass}</span></dd>
       </div>
       <div class="statute-row">
-        <dt>Not verified, and notes</dt>
+        <dt>{LABELS.notes}</dt>
         <dd>{r.notes || 'None.'}</dd>
       </div>
       <div class="statute-row">
@@ -92,18 +92,18 @@ const rows = [
         </dd>
       </div>
       <div class="statute-row">
-        <dt>Adoption track for a unified code</dt>
+        <dt>{LABELS.track}</dt>
         <dd><a href={`/recommendations/#track-${r.track.toLowerCase()}`}>{track.name}</a>. {track.route}.</dd>
       </div>
     </dl>
 
     <section class="audit">
-      <h2>What the statute audit changed</h2>
-      <p class="audit-state"><span class="tag">{r.againstBriefing}</span> {r.againstBriefing === 'No change' ? 'The statute text matched the first reading.' : r.againstBriefing === 'Addition' ? 'The statute text added detail to the first reading.' : 'The statute text corrected the first reading.'}</p>
+      <h2>Result of the statute audit</h2>
+      <p class="audit-state"><span class="tag">{r.againstBriefing}</span> {r.againstBriefing === 'No change' ? 'The statute text agreed with the first reading.' : r.againstBriefing === 'Addition' ? 'The statute text added particulars to the first reading.' : 'The statute text corrected the first reading.'}</p>
       {fixes.length > 0 && (
         <div class="table-scroll">
           <table>
-            <thead><tr><th>No.</th><th>First reading</th><th>Statute or gazette text</th><th>Fix</th><th>Status</th></tr></thead>
+            <thead><tr><th>No.</th><th>First reading</th><th>Statute or gazette text</th><th>Correction</th><th>Status</th></tr></thead>
             <tbody>
               {fixes.map((c) => (
                 <tr><td>{c.no}</td><td>{c.said}</td><td>{c.text}</td><td>{c.fix}</td><td>{c.status}</td></tr>
@@ -112,7 +112,7 @@ const rows = [
           </table>
         </div>
       )}
-      <p class="note">The full list of corrections is on the <a href="/audit/#corrections">audit page</a>.</p>
+      <p class="note">The <a href="/audit/#corrections">audit page</a> lists every correction.</p>
     </section>
 
     <nav class="pager" aria-label="Other entries">

@@ -4,26 +4,26 @@
 
 ## Executive Summary
 
-**A.** India has no fire code. It has 34 State and UT fire laws, two jurisdictions with none, and a national reference standard that became voluntary on 30 April 2026.
+**A.** No national fire code is in force in India. Thirty-four States and Union Territories have a fire Act or Regulation, two have none, and the national reference standard became voluntary on 30 April 2026.
 
 **B. Key findings**
 
-1. Fire services are a State subject and a municipal function under Article 243W. Thirty-six regimes result: 10 run on fire-service Acts made between 1950 and 1999, 8 on fire-prevention Acts made between 2006 and 2018, and 16 on Acts or Regulations made since 2021, some of which have not yet commenced. Rajasthan and Puducherry have no fire Act. Twenty-five jurisdictions place the certificate duty in the Act itself and 9 in rules or orders; Meghalaya and Mizoram name no building certificate.
-2. The Bureau of Indian Standards withdrew the National Building Code 2016 on 30 April 2026. Its successor, the National Building Construction Standards 2026, describes its fire part as guidance. Sixteen fire Acts still define their fire-safety measures by reference to the National Building Code. Arunachal Pradesh, Tamil Nadu and Delhi passed amendments in 2026 that delete the Code from their Acts. Assam alone has written the new standard into its Act, with a power to relax it by notification.
-3. The States are moving apart. Karnataka applies its fire clearance at 21 m and has a draft to raise it to 24 m. Telangana passed a risk-category Bill on 28 December 2026. Penalty ceilings run from a ₹500 fine in Karnataka, Kerala and Jammu and Kashmir to ₹5 lakh in Assam and West Bengal. Certificate validity runs from one year for schools, hospitals and large hotels in Puducherry to no expiry in Assam.
-4. The Centre publishes no enforcement rate, and no State figure was found. The Ministry of Home Affairs holds no State-wise data on fire staffing. Where an audit counted certificates, coverage was 7% for Odisha’s government hospitals (17 of 241), 2% for Himachal Pradesh’s government schools (55 of 2,806), 33% for Patna’s hotels (80 of 241) and 63% in the CAG’s Delhi sample (189 of 300).
-5. Coverage rises where a court supervises. Gujarat reported 81% of its hospitals certified to the Supreme Court in 2021 and 99% of audited hospitals a year later.
-6. Capacity is short. India had 3,377 fire stations in 2018 against 8,559 required. Delhi has 66 of 120, Gujarat 183 of 394, Assam 151 of 202. The Centre had released ₹1,798 crore of its ₹5,000 crore fire-modernisation scheme by January 2026.
-7. Enforcement follows deaths. Rajkot (27 dead), Arpora (25) and Hauz Rani (21 to 23) involved premises without a valid clearance. Those fires, Lucknow (15) and Kolkata (9) each produced a sealing drive afterwards.
-8. Recorded fire deaths fell from 19,513 in 2014 to 5,888 in 2024. Sixty per cent of the 2024 incidents took place in homes, which the certificate regime reaches only above its height trigger.
-9. The Centre’s 2019 Model Fire Bill has 10 State adoptions in seven years by the Parliamentary committee’s count. The Supreme Court dismissed a petition for a national fire-safety framework on 14 August 2026.
+1. Fire services are a State subject and a municipal function under Article 243W of the Constitution. Each of the 36 States and Union Territories therefore applies a separate body of fire law. Ten apply fire-service Acts made between 1950 and 1999, 8 apply fire-prevention Acts made between 2006 and 2018, and 16 apply Acts or Regulations made since 2021, some of which have not yet commenced. Rajasthan and Puducherry have no fire Act. Twenty-five jurisdictions place the certificate requirement in the Act itself and 9 in rules or orders; the laws of Meghalaya and Mizoram name no building certificate.
+2. The Bureau of Indian Standards withdrew the National Building Code 2016 on 30 April 2026. Its successor, the National Building Construction Standards 2026, describes its fire part as guidance. Sixteen fire Acts continue to define their fire-safety measures by reference to the National Building Code. Arunachal Pradesh, Tamil Nadu and Delhi passed amendments in 2026 that delete the Code from their Acts. Assam alone refers to the new standard in its Act, and reserves a power to relax it by notification.
+3. State laws are diverging. Karnataka applies its fire clearance at 21 m and has a draft that raises the threshold to 24 m. Telangana passed a risk-category Bill on 28 December 2026. Maximum fines range from ₹500 in Karnataka, Kerala and Jammu and Kashmir to ₹5 lakh in Assam and West Bengal. The period of validity of a certificate ranges from one year for schools, hospitals and large hotels in Puducherry to no expiry in Assam.
+4. The Central Government publishes no rate of enforcement, and this register found no State that publishes one. The Ministry of Home Affairs holds no State-wise data on fire staffing. Where an audit counted certificates, coverage was 7% for government hospitals in Odisha (17 of 241), 2% for government schools in Himachal Pradesh (55 of 2,806), 33% for hotels in Patna (80 of 241) and 63% in the Delhi sample of the Comptroller and Auditor General (189 of 300).
+5. Coverage is higher where a court supervises compliance. Gujarat reported 81% of its hospitals as certified to the Supreme Court in 2021, and 99% of audited hospitals a year later.
+6. The capacity of fire services falls short of the requirement. India had 3,377 fire stations in 2018 against a requirement of 8,559. Delhi has 66 of 120, Gujarat 183 of 394 and Assam 151 of 202. The Central Government had released ₹1,798 crore of its ₹5,000 crore fire-modernisation scheme by January 2026.
+7. Enforcement action has followed fatal fires. The premises at Rajkot (27 dead), Arpora (25) and Hauz Rani (21 to 23) held no valid clearance. After each of those fires, and after the fires at Lucknow (15) and Kolkata (9), the State sealed or closed premises of the same class.
+8. Recorded fire deaths fell from 19,513 in 2014 to 5,888 in 2024. Sixty per cent of the fire incidents recorded in 2024 occurred in homes. The certificate requirement applies to homes only in buildings above the height threshold.
+9. By the count of the Parliamentary Standing Committee on Home Affairs, 10 States have adopted the Model Fire Bill of 2019 in seven years. The Supreme Court dismissed a petition for a national fire-safety framework on 14 August 2026.
 
 **C. Policy recommendations**
 
 1. Draft a Unified Fire Code of India as a model code in seven Parts on the IFC 2021 pattern, issued by the Ministry of Home Affairs with the Bureau of Indian Standards.
 2. Give every State a one-section adoption clause and a State Schedule for local amendments. Fix a national floor that a State Schedule can raise and cannot lower.
-3. Start with the Union Territories. The Centre made three UT fire Regulations and extended the Haryana Act to Chandigarh in 2026; the same route can carry the code.
-4. Repair the broken reference now. Each State names the standard and its year in its Act or rules.
+3. Begin with the Union Territories. The Central Government made three fire Regulations for Union Territories and extended the Haryana Act to Chandigarh in 2026; the code can follow the same route.
+4. Restore the reference to a standard without delay. Each State names the standard and its year in its Act or rules.
 5. Write a retroactive chapter for existing buildings, with compliance dates by occupancy: hospitals, schools and coaching centres, hotels and guest houses, assembly venues.
 6. Make each State publish certificate coverage by district and occupancy class, from a register of premises that need a certificate. Tie scheme releases to that reporting.
 7. Add a residential chapter on LPG and electrical safety, because most fire incidents occur in homes.
@@ -32,7 +32,7 @@
 
 **D. Conclusion**
 
-The States already hold the power. Twelve of them and four Union Territories have rewritten their fire law since 2021. A model code with a State adoption clause fits that pattern and repairs the gap the withdrawn Building Code left. Coverage data, published district by district, is what turns the code into enforcement.
+The power to legislate rests with the States. Twelve States and four Union Territories have replaced their fire law since 2021. A model code with a State adoption clause follows that practice and fills the gap that the withdrawal of the Building Code left. Publication of certificate coverage, district by district, lets each State enforce the code.
 
 ## 1. Research question and method
 
@@ -40,7 +40,7 @@ The States already hold the power. Twelve of them and four Union Territories hav
 
 **Design.** Comparative legal analysis of 36 jurisdictions, joined to secondary evidence on enforcement. The evidence closes on 29 December 2026. Forest fires and the engineering content of the building standard lie outside the scope.
 
-**Enforcement indicators.** India reports no single enforcement rate, so this briefing measures four things:
+**Enforcement indicators.** India reports no single rate of enforcement. This register therefore measures four indicators:
 
 1. Certificate coverage: premises holding a valid fire certificate, divided by premises that need one.
 2. Capacity: fire stations and staff in place, divided by the number the norms require.
@@ -56,11 +56,11 @@ The States already hold the power. Twelve of them and four Union Territories hav
 | C | Press reports of official data | Incidents, post-fire audits, Bills and ordinances not yet published |
 | D | Trade compilations of State fire law | Start dates left to a later notification; rules not read |
 
-The Grade D compilation lists each statute with its gazette source and was last checked against them in October 2026.[^1] The December 2026 statute audit read 32 principal laws against statute text and 4 in part.
+The Grade D compilation lists each statute with its gazette source and records its last check against them in October 2026.[^1] The statute audit of December 2026 read 32 principal laws in full against statute text and 4 in part.
 
 ## 2. Ontology of fire regulation in India
 
-Fire regulation in India resolves into eleven classes and thirteen relations. Every State regime is an instance of the same structure with different values.
+Fire regulation in India consists of eleven classes and thirteen relations. The fire law of every State follows the same structure with different values.
 
 *Diagram: Binding rules run through the State; national texts enter only by reference (Ontology of fire regulation in India · 11 classes, 10 links shown)*
 
@@ -87,7 +87,7 @@ named in\
 overlays\
 Dashed arrows: texts that bind only where a State adopts or names them. Solid arrows: binding links.
 
-The left column is the binding chain, read top to bottom. The right column holds the national texts. Two of the three reach a building only where a State adopts or names them.
+The left column is the binding chain, read top to bottom. The right column holds the national texts. Two of the three apply to a building only where a State adopts them or refers to them.
 
 ### Classes
 
@@ -95,20 +95,20 @@ The left column is the binding chain, read top to bottom. The right column holds
 | --- | --- | --- |
 | Jurisdiction | The government that makes or applies the rule | Union; 28 States; 8 Union Territories; urban local bodies; panchayats |
 | Instrument: constitutional provision | The source of power | Article 243W and the Twelfth Schedule |
-| Instrument: statute | The law that creates duties and offences | State Fire Acts; UT Regulations under Article 240; municipal Acts |
+| Instrument: statute | The law that creates duties and offences | State Fire Acts; Union Territory Regulations under Article 240; municipal Acts |
 | Instrument: subordinate rule | Detail made under a statute | Fire rules; building bye-laws; fee orders; circulars |
 | Instrument: standard | Technical requirements with no force of their own | National Building Construction Standards 2026, Part F; Indian Standards |
-| Instrument: model instrument | A template issued by the Centre | Model Fire Bill 2019; Model Building Bye-Laws |
+| Instrument: model instrument | A template issued by the Central Government | Model Fire Bill 2019; Model Building Bye-Laws |
 | Instrument: central sector law | A Union law that binds by hazard | OSH Code 2020; Petroleum Act 1934; Explosives Act 1884; Gas Cylinders Rules 2016 |
 | Authority | The body that certifies or enforces | State fire service; municipal fire wing; development authority; PESO; third-party auditor; fire safety officer |
 | Premises | The regulated thing | Building; part of a building; temporary structure; site |
 | Occupancy class | The use group of the premises | Nine groups, residential to hazardous |
-| Trigger | The attribute that brings premises under the regime | Height of 9, 15, 21 or 24 m; built-up area; risk category |
+| Threshold | The attribute that brings premises under the law | Height of 9, 15, 21 or 24 m; built-up area; risk category |
 | Obligation | The duty on owner or occupier | Plan clearance; certificate before occupation; renewal; maintenance certificate; fire safety officer; drills |
 | Certificate | The document that discharges an obligation | No-objection certificate; fire safety certificate; third-party audit certificate; self-certificate |
 | Enforcement action | What the authority does on breach | Inspection; notice; sealing; utility cut; prosecution; compounding; adjudicated penalty |
 | Incident | A fire event | Date; deaths; occupancy; certificate status |
-| Indicator | A measurement of the regime | Certificate coverage; capacity; response time; deaths |
+| Indicator | A measurement of how the law operates | Certificate coverage; capacity; response time; deaths |
 
 ### Relations
 
@@ -118,72 +118,72 @@ The left column is the binding chain, read top to bottom. The right column holds
 | enacts | State → statute | 34 of 36 jurisdictions have a fire Act or Regulation |
 | follows | Statute → model instrument | 10 to 12 States follow the 2019 Model Bill |
 | delegates | Statute → subordinate rule | Arunachal Pradesh, Manipur and Nagaland have new Acts and no rules yet |
-| incorporates | Statute or rule → standard | The named standard was withdrawn on 30 April 2026 |
+| incorporates | Statute or rule → standard | The Bureau of Indian Standards withdrew the named standard on 30 April 2026 |
 | establishes | Statute → authority | A State service in most States; the local body in Rajasthan |
 | classifies | Premises → occupancy class | Classes come from the Building Code |
-| brings under | Trigger → obligation | Trigger values differ by State |
+| brings under | Threshold → obligation | Threshold values differ by State |
 | issues | Authority → certificate | Departmental, third-party or self-certified |
 | discharges | Certificate → obligation | Validity runs from one year to no expiry |
-| sanctions | Authority → premises | Fine ceilings run from ₹500 to ₹5 lakh |
+| sanctions | Authority → premises | Maximum fines range from ₹500 to ₹5 lakh |
 | overlays | Central sector law → premises | By hazard: factories, petroleum, explosives, gas |
-| measures | Indicator → authority | Only deaths reach the Centre, through the National Crime Records Bureau |
+| measures | Indicator → authority | Only figures of deaths reach the Central Government, through the National Crime Records Bureau |
 
-### Regime types
+### Generations of fire legislation
 
 | Generation | Period | Character | Members | Count |
 | --- | --- | --- | --- | --- |
 | 1. Fire-service Acts | 1950–1999 | Organise the brigade; six now carry a certificate section and four keep a ₹500 fine | West Bengal, Kerala, Karnataka, Jammu and Kashmir, Ladakh, Himachal Pradesh, Goa, Odisha, Andhra Pradesh, Telangana | 10 |
 | 2. Fire-prevention Acts | 2006–2018 | Six add inspection, notice, sealing and a fire safety officer; Meghalaya and Mizoram license specified uses and name no building certificate | Maharashtra, Delhi, Meghalaya, Gujarat, Mizoram, Bihar, Uttarakhand, Chhattisgarh | 8 |
 | 3. Fire and Emergency Services Acts | 2021–2026 | Made after the 2019 Model Bill; several add fire safety officers, third-party audit or risk classes | Uttar Pradesh, Haryana, Tripura, Nagaland, Sikkim, Punjab, Jharkhand, Assam, Tamil Nadu, Madhya Pradesh, Manipur, Arunachal Pradesh; Chandigarh, Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, Lakshadweep | 16 |
-| None |  | Certificate duty rests on municipal law or an executive order | Rajasthan, Puducherry | 2 |
+| None |  | The certificate requirement rests on municipal law or an executive order | Rajasthan, Puducherry | 2 |
 
-**Where the certificate duty sits.** Twenty-five jurisdictions place the certificate duty in the Act or Regulation itself. Nine leave it to rules, bye-laws or an executive order. In Delhi and Bihar the Act gives inspection, notice and sealing powers and the rules create the certificate; Jharkhand’s 2024 Act follows the same template. Meghalaya and Mizoram name no building certificate.[^2]
+**Source of the certificate requirement.** Twenty-five jurisdictions place the certificate requirement in the Act or Regulation itself. Nine leave it to rules, bye-laws or an executive order. In Delhi and Bihar the Act confers powers of inspection, notice and sealing, and the rules create the certificate; the Jharkhand Act of 2024 follows the same pattern. The laws of Meghalaya and Mizoram name no building certificate.[^2]
 
-### Where the structure breaks
+### Points at which the structure fails
 
-1. **The incorporates link.** Sixteen fire Acts define fire prevention and life safety measures as those the National Building Code requires; twelve name no standard.[^3] The Code no longer exists.
-2. **The premises class.** More than half of Hyderabad’s buildings deviate from their sanctioned plans, which bars them from applying for a certificate at all.[^4]
-3. **The authority class.** Several bodies license the same premises without reference to each other. Rajkot’s police licensed the game zone without consulting the fire service.[^5] An Arpora panchayat issued the nightclub’s trade licence.[^6] The Delhi guest house held a licence for six rooms and ran about 25.[^7]
+1. **The incorporates link.** Sixteen fire Acts define fire prevention and life safety measures as those the National Building Code requires; twelve refer to no standard.[^3] The Bureau of Indian Standards has withdrawn the Code.
+2. **The premises class.** More than half of the buildings in Hyderabad deviate from their sanctioned plans, and a building that deviates cannot apply for a certificate.[^4]
+3. **The authority class.** Several bodies license the same premises without reference to each other. The police at Rajkot licensed the game zone without consulting the fire service.[^5] A panchayat at Arpora issued the trade licence of the nightclub.[^6] The guest house in Delhi held a licence for six rooms and operated about 25.[^7]
 4. **The certificate class.** A Hyderabad agency checked 142 fire certificates filed by junior colleges and found 52 forged.[^8]
 5. **The measures link.** The Ministry of Home Affairs told Parliament in February 2026 that it holds no State-wise data on sanctioned posts or vacancies.[^9]
 
-## 3. The national layer
+## 3. National law and standards
 
-The Union sets no binding fire rule for buildings. It supplies a standard, a model Bill, sector laws for hazardous trades, and money.
+The Union prescribes no binding fire rule for buildings. It provides a standard, a model Bill, sector laws for hazardous trades, and funds.
 
 ### Constitutional position
 
-Fire services are a State subject and a municipal function in the Twelfth Schedule under Article 243W. The Home Ministry keeps no central data on fire stations or fire personnel. Fire deaths reach it only through the National Crime Records Bureau.[^10]
+Fire services are a State subject and a municipal function in the Twelfth Schedule under Article 243W. The Ministry of Home Affairs keeps no central data on fire stations or fire personnel. It receives figures of fire deaths only through the National Crime Records Bureau.[^10]
 
 ### The model Bills
 
-The Ministry of Home Affairs circulated a Model Fire Force Bill in 1958, and most States built their Acts on it. The Standing Fire Advisory Council asked for a revision in August 2005.[^11] The revised Model Bill to Provide for the Maintenance of Fire and Emergency Service for the State went to every State and UT on 16 September 2019.[^12] It has 11 chapters and 69 sections.[^13]
+The Ministry of Home Affairs circulated a Model Fire Force Bill in 1958, and most States based their Acts on it. The Standing Fire Advisory Council sought a revision in August 2005.[^11] The Ministry sent the revised Model Bill to Provide for the Maintenance of Fire and Emergency Service for the State to every State and Union Territory on 16 September 2019.[^12] It has 11 chapters and 69 sections.[^13]
 
-Two official counts of adoption exist. The Parliamentary Standing Committee on Home Affairs counted 10 States in August 2026 and asked the Ministry for a time-bound monitoring mechanism.[^14] A Ministry note counts 12 States that amended their law on the Bill’s lines.[^15]
+Two official counts of adoption exist. The Parliamentary Standing Committee on Home Affairs counted 10 States in August 2026 and asked the Ministry for a time-bound monitoring mechanism.[^14] A note of the Ministry counts 12 States that amended their law on the lines of the Bill.[^15]
 
 ### The building standard
 
-Part 4 of the National Building Code 2016 gave State regimes their occupancy classes, height triggers and system requirements. On 30 April 2026 the Bureau of Indian Standards withdrew the Code (SP 7:2016) and established the National Building Construction Standards 2026 (SP 7:2026) by gazette notification.[^16]
+State fire laws drew their occupancy classes, height thresholds and system requirements from Part 4 of the National Building Code 2016. On 30 April 2026 the Bureau of Indian Standards withdrew the Code (SP 7:2016) and established the National Building Construction Standards 2026 (SP 7:2026) by gazette notification.[^16]
 
-The Cabinet Secretariat’s deregulation cell directed the change, on the ground that land and buildings fall to States and municipal bodies. Two members of the Code’s technical committee objected in public to moving fire safety out of a national code.[^17]
+The deregulation cell of the Cabinet Secretariat directed the change, on the ground that land and buildings are matters for the States and municipal bodies. Two members of the technical committee of the Code objected publicly to the removal of fire safety from a national code.[^17]
 
-Fire and life safety is now Part F. The foreword calls the document voluntary and non-binding, and Part F describes itself as guidance and referral for State governments and local authorities. Part F applies at 24 m for residential buildings, at 15 m for institutional, business and mercantile buildings, and at 9 m for educational, assembly, storage and hazardous buildings.[^18] The 2016 Code drew the residential line at 15 m.[^19]
+Fire and life safety is now Part F. The foreword calls the document voluntary and non-binding, and Part F describes itself as guidance and referral for State governments and local authorities. Part F applies at 24 m for residential buildings, at 15 m for institutional, business and mercantile buildings, and at 9 m for educational, assembly, storage and hazardous buildings.[^18] The 2016 Code set the residential threshold at 15 m.[^19]
 
-### The courts
+### Judicial directions
 
-The Supreme Court directed every State in 2009 to make schools comply with Part 4 of the Code.[^20] In 2026 a petitioner asked the Court for a National Minimum Fire and Life Safety Framework with special audits, a public dashboard and QR-coded certificates. A Bench of Justices P.S. Narasimha and Alok Aradhe dismissed the petition on 14 August 2026.[^21]
+In 2009 the Supreme Court directed every State to secure compliance by schools with Part 4 of the Code.[^20] In 2026 a petitioner sought from the Court a National Minimum Fire and Life Safety Framework with special audits, a public dashboard and QR-coded certificates. A Bench of Justices P.S. Narasimha and Alok Aradhe dismissed the petition on 14 August 2026.[^21]
 
 ### Central sector laws
 
-The Occupational Safety, Health and Working Conditions Code, 2020 came into force on 21 November 2025 and replaced the Factories Act, 1948.[^22] The Petroleum Act, 1934, the Explosives Act, 1884, the Gas Cylinders Rules, 2016 and the Central Electricity Authority’s safety regulations of 2023 bind by hazard, on top of State fire law.[^13]
+The Occupational Safety, Health and Working Conditions Code, 2020 came into force on 21 November 2025 and replaced the Factories Act, 1948.[^22] The Petroleum Act, 1934, the Explosives Act, 1884, the Gas Cylinders Rules, 2016 and the Central Electricity Authority’s safety regulations of 2023 apply by hazard, in addition to State fire law.[^13]
 
-### Money
+### Central funding
 
-The Fifteenth Finance Commission earmarked ₹5,000 crore for State fire services for 2021–26. The Scheme for Expansion and Modernisation of Fire Services began on 4 July 2023. States pay 25% of project cost, and North-Eastern and Himalayan States pay 10%. The Centre approved proposals from all 28 States and had released ₹1,798.20 crore by 31 January 2026.[^23]
+The Fifteenth Finance Commission earmarked ₹5,000 crore for State fire services for 2021–26. The Scheme for Expansion and Modernisation of Fire Services began on 4 July 2023. States bear 25% of project cost, and North-Eastern and Himalayan States bear 10%. The Central Government approved proposals from all 28 States and had released ₹1,798.20 crore by 31 January 2026.[^23]
 
 ## 4. State-wise register
 
-Thirty-four of 36 jurisdictions have a fire Act or Regulation. Sixteen made theirs in or after 2021, and seven of those sixteen date from 2026. Gen. gives the generation from section 2. Linked names open the source. Penalty ceilings were read against statute text in December 2026. Start dates left to a later notification still come from the October 2026 compilation cited in section 1.
+Thirty-four of 36 jurisdictions have a fire Act or Regulation. Sixteen made theirs in or after 2021, and seven of those sixteen date from 2026. Gen. gives the generation from section 2. Linked names open the source. Maximum penalties were read against statute text in December 2026. Start dates left to a later notification still come from the October 2026 compilation cited in section 1.
 
 ### States
 
@@ -226,20 +226,20 @@ Thirty-four of 36 jurisdictions have a fire Act or Regulation. Sixteen made thei
 | Chandigarh | [Haryana Fire and Emergency Services Act, 2022, as extended](https://chdpr.gov.in/press/4393); rules, 2026 | 3 | Penalty up to ₹1 lakh, imposed by the Chief Fire Officer; 3 months or ₹2 lakh under section 25 | Extended 6 May 2026; certificate valid 5 years with a licensed-agency check each July; rules in force 16 November 2026 |
 | Dadra and Nagar Haveli and Daman and Diu | Fire and Emergency Service Regulation, 2026 (No. 6 of 2026) | 3 | 3 months or ₹10,000; 6 months and ₹50,000 under section 41 | Gazetted 5 June 2026; the 7 July 2026 start date is not confirmed in the gazette; certificate valid 5 years |
 | Delhi | Delhi Fire Service Act, 2007 (Delhi Act 2 of 2009), amended by Act 9 of 2026; rules, 2010 | 2 | 6 months or ₹50,000 | Act 9 of 2026 deletes the Building Code from the Act; the 2010 rules name the 2005 Code; rules amended 26 May 2026 |
-| Jammu and Kashmir | Fire Force Act, 1967 | 1 | Fine up to ₹500 | Certificate duty sits in the Unified Building Bye-Laws, 2021 |
+| Jammu and Kashmir | Fire Force Act, 1967 | 1 | Fine up to ₹500 | The certificate requirement sits in the Unified Building Bye-Laws, 2021 |
 | Ladakh | Jammu and Kashmir Fire Force Act, 1967, as applied; fire prevention and fire safety rules, 2025 | 1 | Fine up to ₹500 | Fire service placed under the police chief on 13 July 2026 |
 | Lakshadweep | [Fire and Emergency Service Regulation, 2026 (No. 3 of 2026)](https://egazette.gov.in/WriteReadData/2026/272606.pdf); rules, 2026 | 3 | 3 months or a fine; 6 months and ₹50,000 under section 41 | Gazetted 15 May 2026; the 27 May 2026 start date is not confirmed in the gazette; certificate valid 5 years |
 | Puducherry | No fire Act; Government Order No. 61 (Home) of 10 September 2025 | None | No statutory fine | The order records that the Territory has no Fire Services Act |
 
-Chandigarh’s extension rests on section 87 of the Punjab Reorganisation Act, 1966.[^24] The three 2026 Regulations rest on Article 240. The Centre used these two routes to rewrite fire law in four Territories in 2026.
+Chandigarh’s extension rests on section 87 of the Punjab Reorganisation Act, 1966.[^24] The three 2026 Regulations rest on Article 240. The Central Government used these two routes to replace fire law in four Territories in 2026.
 
 ## 5. Enforcement record
 
-The search for this briefing found no State that publishes the share of its regulated buildings holding a valid fire certificate. The figures below come from audits, Assembly replies and court filings, most of them ordered after a fire.
+This register found no State that publishes the share of its regulated buildings holding a valid fire certificate. The figures below come from audits, replies in State Assemblies and court filings, most of them ordered after a fire.
 
-### 5.1 Certificate coverage where it was counted
+### 5.1 Certificate coverage, where counted
 
-| State | What was counted | Result | Share compliant | Source |
+| State | Subject of the count | Result | Share compliant | Source |
 | --- | --- | --- | --- | --- |
 | Himachal Pradesh | Major government hospitals | None held a fire certificate | 0% | [CAG performance audit](https://internationalfireandsafetyjournal.com/himachal-pradesh-schools-and-hospitals-face-fire-safety-lapses/) |
 | Himachal Pradesh | Government schools, 2018–21 | 55 of 2,806 | 2% | Same audit |
@@ -259,9 +259,9 @@ The search for this briefing found no State that publishes the share of its regu
 | Gujarat (Ahmedabad) | Schools, December 2021 | 2,425 of 2,474 | 98% | [Vibes of India](https://www.vibesofindia.com/49-schools-without-valid-fire-noc-in-ahmedabad-gujarat/) |
 | Gujarat | Hospitals audited in the following year | 5,633 of 5,688 | 99% | [Scroll, 2022](https://scroll.in/article/1021669/why-indian-hospitals-turn-into-raging-infernos) |
 
-Three patterns hold across these counts. Government buildings sit at the bottom: Himachal Pradesh, Odisha and Karnataka report 0 to 20% for State hospitals and schools. Counts of private and mixed premises spread from under 5% in Chandigarh to 71% among Hyderabad’s hospitals. The only figures above 80% come from Gujarat, where the Supreme Court and the High Court supervised hospitals and schools from 2020.
+Three patterns appear across these counts. Government buildings record the lowest coverage: Himachal Pradesh, Odisha and Karnataka report 0 to 20% for State hospitals and schools. Counts of private and mixed premises range from under 5% in Chandigarh to 71% among hospitals in Hyderabad. The only figures above 80% come from Gujarat, where the Supreme Court and the High Court supervised compliance by hospitals and schools from 2020.
 
-Gujarat also shows the limit of court supervision. The State told its High Court in 2024, after the Rajkot fire, that 11,451 schools had no fire certificate.[^25] It had sealed 28 of 1,863 high-rises found without building-use permission in 2021, citing shortage of staff.[^26]
+Gujarat also shows the limit of court supervision. The State informed the High Court in 2024, after the Rajkot fire, that 11,451 schools had no fire certificate.[^25] It had sealed 28 of 1,863 high-rise buildings found without building-use permission in 2021, and cited a shortage of staff.[^26]
 
 ### 5.2 Capacity
 
@@ -273,11 +273,11 @@ Gujarat also shows the limit of court supervision. The State told its High Court
 | Karnataka | 216 | 377 | 57% | Under 15% of sanctioned posts vacant | [ThePrint, 2024](https://theprint.in/india/governance/rapid-urbanisation-leading-to-more-fire-accidents-but-indian-firefighters-lack-numbers-equipment/2106945) |
 | Assam | 151 (March 2025) | 202 | 75% | 49% of urban fires reached after the prescribed time | [CAG, tabled 18 December 2026](https://www.sentinelassam.com/topheadlines/cag-report-highlights-critical-gaps-in-assams-fire-safety-preparedness) |
 
-Two national estimates of the gap disagree. The 2012 analysis for the Directorate General of Fire Services puts stations at about 40% of the requirement. The estimate of the National Disaster Management Authority, quoted by the Fifteenth Finance Commission, puts the deficiency at 97.54% for stations, 80.04% for vehicles and 96.28% for personnel.[^27]
+Two national estimates of the shortfall differ. The 2012 analysis for the Directorate General of Fire Services puts stations at about 40% of the requirement. The estimate of the National Disaster Management Authority, quoted by the Fifteenth Finance Commission, puts the deficiency at 97.54% for stations, 80.04% for vehicles and 96.28% for personnel.[^27]
 
-The Gujarat audit found no record of when, or by whom, fire certificates were obtained or renewed in eight cities and 153 municipal areas.[^28] A register of that kind is the denominator every coverage rate needs.
+The Gujarat audit found no record of who obtained or renewed fire certificates, or when, in eight cities and 153 municipal areas.[^28] Every coverage rate requires a register of that kind as its denominator.
 
-### 5.3 Outcome
+### 5.3 Recorded deaths
 
 *Chart: Recorded fire deaths fell by about 70% in ten years (NCRB, Accidental Deaths and Suicides in India · 2014 to 2024 · via Lok Sabha replies and Dataful)*
 
@@ -285,45 +285,45 @@ Deaths in fire accidents, India, National Crime Records Bureau
 
 Recorded deaths fell by 70% between 2014 and 2024.[^29] In 2024 Maharashtra recorded 639 fire deaths, Tamil Nadu 537, Uttar Pradesh 489, Madhya Pradesh 452 and Odisha 442. Mizoram had the highest rate, at 1.28 deaths per lakh of population, followed by Chhattisgarh at 1.14.
 
-Homes account for 3,585 of the 5,971 fire incidents recorded in 2024. Commercial buildings account for 277 and factories for 149. Cooking-gas cylinder and stove bursts caused 23.6% of deaths, and electrical short circuits 17.2%.[^30] The certificate regime covers the commercial and institutional buildings where mass-casualty fires occur. It reaches homes only in buildings above the height trigger.
+Homes account for 3,585 of the 5,971 fire incidents recorded in 2024. Commercial buildings account for 277 and factories for 149. Cooking-gas cylinder and stove bursts caused 23.6% of deaths, and electrical short circuits 17.2%.[^30] The certificate requirement applies to the commercial and institutional buildings in which fires with many deaths occur. It applies to homes only in buildings above the height threshold.
 
-### 5.4 Sanction follows the fire
+### 5.4 Enforcement action after major fires
 
-| Date | Premises | Deaths | Clearance position | What followed |
+| Date | Premises | Deaths | Position on clearance | Action that followed |
 | --- | --- | --- | --- | --- |
 | 25 May 2024 | TRP Game Zone, Rajkot | 27 | [Never applied for a fire certificate](https://www.deccanherald.com/amp/story/india%2Fgujarat%2Ftrp-game-zone-never-applied-for-fire-noc-cops-didnt-seek-view-on-booking-permit-rajkot-fire-chief-3040588) | High Court took up the case; State shut game zones without certificates |
 | 5 October 2025 | SMS Hospital trauma centre, Jaipur | 6 to 8 | Government hospital | [State ordered every government medical institution to obtain and renew a certificate](https://medicaldialogues.in/news/health/hospital-diagnostics/rajasthan-issues-fire-safety-guidelines-for-govt-hospitals-after-sms-hospital-tragedy-157561) |
 | 6 December 2025 | Birch by Romeo Lane nightclub, Arpora, Goa | 25 | [Operating on expired licences](https://aninews.in/news/national/general-news/goa-govt-orders-magisterial-probe-into-arpora-nightclub-fire-that-killed-2520251209101022/) | [22 nightclubs and tourism premises sealed](https://www.thegoan.net/goa-news/birch-fire-aftermath-panel-gets-power-to-deseal-sealed-sites-but-with-strict-curbs/142195.html) |
-| 3 June 2026 | Flourish Stay guest house, Hauz Rani, Delhi | 21 to 23 | No fire certificate; licensed for 6 rooms, running about 25 | [Citywide audit; 12 properties sealed and 3 razed in one day](https://nagalandpost.com/hotel-fire-aftermath-3-properties-razed-12-sealed-in-delhi-in-crackdown-against-illegal-structures/) |
+| 3 June 2026 | Flourish Stay guest house, Hauz Rani, Delhi | 21 to 23 | No fire certificate; licensed for 6 rooms, running about 25 | [Citywide audit; 12 properties sealed and 3 demolished in one day](https://nagalandpost.com/hotel-fire-aftermath-3-properties-razed-12-sealed-in-delhi-in-crackdown-against-illegal-structures/) |
 | 22 June 2026 | Coaching centre, Aliganj, Lucknow | 15 | Not on record | [Statewide audit; more than 100 coaching centres sealed](https://www.indiatvnews.com/uttar-pradesh/no-coaching-centers-nursing-homes-in-basement-lucknow-fire-prompts-cm-yogi-to-order-safety-audit-across-up-2026-06-24-1045928) |
 | 19 August 2026 | Hotels on Mirza Ghalib Street, Kolkata | 9 | [Minister: no trade or fire licences](https://m.thewire.in/article/urban/kolkata-hotel-fire-claims-nine-lives-child-bangladeshis) | [13 hotels shut; more than 50 served notices](https://thelogicalindian.com/kolkata-hotels-shut-fire-safety-123698/) |
 
-Each State acted within days or weeks of the fire and against the same class of premises that had burned. Delhi recorded 101 fire deaths in the first eleven months of 2026, against 68 in the same months of 2025.[^31]
+Each State acted within days or weeks of the fire, and against the class of premises in which the fire occurred. Delhi recorded 101 fire deaths in the first eleven months of 2026, against 68 in the same months of 2025.[^31]
 
 ## 6. Divergence across States
 
-The same building meets a different rule in each State on eight parameters.
+The same building is subject to a different rule in each State on eight parameters.
 
 | Parameter | Range | Examples |
 | --- | --- | --- |
 | Who issues the certificate | State fire service or municipal body | A State service in most States; the municipality in Rajasthan under section 255 of its Municipalities Act |
-| Height trigger for apartments | 12 m to 24 m | 12 m in Uttarakhand; 14.5 m in West Bengal; 15 m in Delhi, Bihar and the Acts on the Model Bill pattern; 16.5 m in Haryana and Chandigarh; 18 m in Andhra Pradesh and Telangana; 21 m in Karnataka and Telangana’s December 2026 Bill; 24 m in the 2026 Standards and Karnataka’s November 2026 draft |
-| Control model | Departmental certificate for all, or risk classes | Telangana and Tamil Nadu sort premises into three categories and Punjab into three risk classes; Assam sets fines by risk class; Chandigarh’s regime is risk-based |
+| Height threshold for apartments | 12 m to 24 m | 12 m in Uttarakhand; 14.5 m in West Bengal; 15 m in Delhi, Bihar and the Acts on the Model Bill pattern; 16.5 m in Haryana and Chandigarh; 18 m in Andhra Pradesh and Telangana; 21 m in Karnataka and Telangana’s December 2026 Bill; 24 m in the 2026 Standards and Karnataka’s November 2026 draft |
+| Control model | Departmental certificate for all, or risk classes | Telangana and Tamil Nadu sort premises into three categories and Punjab into three risk classes; Assam sets fines by risk class; the law applied in Chandigarh is risk-based |
 | Who inspects | Fire officers, third-party auditors, or the owner | Licensed or third-party agencies certify in West Bengal, Maharashtra, Madhya Pradesh, Haryana (by policy), Assam (by rules), Telangana and Tamil Nadu’s 2025 Act; low-risk premises self-certify in Telangana, Tripura and Puducherry |
 | Certificate validity | One year to no expiry | No expiry in Assam, where the certificate holds until cancelled; yearly for schools, hospitals and large hotels in Puducherry; 2 years in Nagaland; 3 years in Haryana, Puducherry and Tamil Nadu’s 2025 Act; 5 years in Chandigarh and the three 2026 Regulations; 5 years for homes and 3 for other buildings in Delhi, Bihar and Manipur; half-yearly maintenance certificates in Maharashtra, Uttar Pradesh and Sikkim |
-| Penalty ceiling | ₹500 to ₹5 lakh; no prison to five years | ₹500 in Karnataka, Kerala, Jammu and Kashmir and Ladakh; ₹5 lakh in Assam, West Bengal and Madhya Pradesh’s new Act; no prison term for certificate breaches in Assam, Tripura, Goa, Punjab, Chandigarh and Madhya Pradesh; Odisha raised ₹500 to ₹3 lakh in 2023 |
-| Standard named in the law | Six different texts, or none | 1983 Code “as revised” in Haryana; 2005 Code in Delhi’s rules and Mizoram’s Act; 2016 Code in Karnataka and Punjab; the Code “as amended from time to time” in Andhra Pradesh and Telangana; 2026 Standards in Assam; the State’s own building rules in Manipur, Arunachal Pradesh and Tamil Nadu’s 2025 Act; no standard in twelve laws, among them Madhya Pradesh’s 2026 Act and the three 2026 Regulations |
+| Maximum penalty | ₹500 to ₹5 lakh; no prison to five years | ₹500 in Karnataka, Kerala, Jammu and Kashmir and Ladakh; ₹5 lakh in Assam, West Bengal and Madhya Pradesh’s new Act; no prison term for certificate breaches in Assam, Tripura, Goa, Punjab, Chandigarh and Madhya Pradesh; Odisha raised ₹500 to ₹3 lakh in 2023 |
+| Standard referred to in the law | Six different texts, or none | 1983 Code “as revised” in Haryana; 2005 Code in Delhi’s rules and Mizoram’s Act; 2016 Code in Karnataka and Punjab; the Code “as amended from time to time” in Andhra Pradesh and Telangana; 2026 Standards in Assam; the State’s own building rules in Manipur, Arunachal Pradesh and Tamil Nadu’s 2025 Act; no standard in twelve laws, among them Madhya Pradesh’s 2026 Act and the three 2026 Regulations |
 | Charges | Area-based fee, cess on property tax, or no published tariff | ₹12,500 or ₹25 per square metre in Chandigarh; a 1% cess on property tax for new high-rises in Karnataka; no published tariff in Rajasthan |
 
-### Direction of travel
+### Recent legislative changes
 
-The 2026 changes point one way. Karnataka’s draft raises the high-rise line from 21 m to 24 m and exempts buildings of up to seven floors, schools and hospitals excepted.[^32] Telangana’s Bill exempts apartments below 21 m and, by the Opposition’s account, lowers the penalty the Cabinet had approved from three years and ₹5 lakh to three months and ₹1 lakh.[^33] Tripura, Goa and Assam removed or reduced prison terms through Jan Vishwas Acts.[^34] Uttar Pradesh is converting two offences into civil penalties.
+The changes made in 2026 share one direction. Karnataka’s draft raises the high-rise line from 21 m to 24 m and exempts buildings of up to seven floors, schools and hospitals excepted.[^32] Telangana’s Bill exempts apartments below 21 m and, by the Opposition’s account, lowers the penalty the Cabinet had approved from three years and ₹5 lakh to three months and ₹1 lakh.[^33] Tripura, Goa and Assam removed or reduced prison terms through Jan Vishwas Acts.[^34] Uttar Pradesh is converting two offences into civil penalties.
 
-Seventeen State instruments still name the 2016 Code.[^34] Where a rule cites the Code without a year, no order says whether it now means the 2026 Standards.
+Seventeen State instruments continue to refer to the 2016 Code.[^34] Where a rule cites the Code without a year, no order states whether the reference now means the 2026 Standards.
 
-### What this means for a unified code
+### Consequences for a unified code
 
-A unified code has to state its own technical requirements or name one edition of the standard by year. It has to fix a floor for the triggers, because States are now setting them independently and downward. It has to carry risk classes, third-party audit and civil penalties, because eight jurisdictions have already adopted them.
+A unified code must state its own technical requirements or refer to one edition of the standard by year. It must fix a minimum for the thresholds, because States now set them independently and are relaxing them. It must provide for risk classes, third-party audit and civil penalties, because eight jurisdictions have already adopted them.
 
 ## 7. IFC 2021 and the Indian instruments
 
@@ -338,28 +338,28 @@ The International Fire Code is a model code. It binds only where a jurisdiction�
 | III. Building and equipment design features | 5–12 | Fire service access; building services; fire and smoke protection; interior finish; protection systems; means of egress; existing buildings; energy systems | National Building Construction Standards 2026, Part F; State building bye-laws | Voluntary since April 2026; no retroactive schedule for existing buildings |
 | IV. Special occupancies and operations | 20–40 | Fuel dispensing, combustible dust, tents and temporary structures, high-piled storage, construction sites, hot work and 15 other chapters | OSH Code; Petroleum Rules; State and local licensing | Game zones, nightclubs, guest houses and coaching centres fall between licensing authorities |
 | V. Hazardous materials | 50–67 | General provisions, then a chapter for each class of material | Petroleum Act; Explosives Act; Gas Cylinders Rules | Licensed separately from the building’s fire certificate |
-| VI. Referenced standards | 80 | One list of every standard the code relies on, each with its edition | Indian Standards named piecemeal; the Building Code named with or without a year | The reference broke in April 2026 |
+| VI. Referenced standards | 80 | One list of every standard the code relies on, each with its edition | Indian Standards named piecemeal; the Building Code named with or without a year | The Bureau of Indian Standards withdrew that Code in April 2026 |
 | VII. Appendices | A–N | Optional provisions a jurisdiction may adopt | Annexes to Part F on data centres, performance-based design and specific industries | Voluntary, like the rest of Part F |
 
 Chapters 13–19, 41–49 and 68–79 are reserved. The 2021 edition added a chapter on the storage of distilled spirits and wines.[^36]
 
-### Operating rules to carry over
+### Operating rules to adopt
 
 1. **Adoption by the jurisdiction.** The code is one document; the adopting law is another. Local amendments sit in the adopting law.
 2. **One named official.** The fire code official reviews plans, issues permits, inspects, interprets the code and gives final approval.
-3. **Two families of permit.** The 2021 code lists 52 operational permits and 24 construction permits. The operational permit attaches to the activity, such as a place of assembly or a store of hazardous material. The construction permit attaches to the installation.
+3. **Two classes of permit.** The 2021 code lists 52 operational permits and 24 construction permits. The operational permit attaches to the activity, such as a place of assembly or a store of hazardous material. The construction permit attaches to the installation.
 4. **A board of appeals that cannot waive the code.** An owner may challenge the official’s interpretation. The board tests the interpretation against the code’s intent.
 5. **Code over standard.** Where the code and a referenced standard conflict, the code governs.
 6. **Existing buildings.** Chapter 11 sets retroactive minimum requirements, lighter than those for new construction. Administrative, operational and maintenance provisions apply to every building, old or new.
 7. **A fixed revision cycle.** A new edition appears every three years.[^37]
 
-### Fit with India
+### Correspondence with Indian law
 
-India already has the two ends of this structure. State Fire Acts supply Part I, and Part F of the 2026 Standards supplies most of Part III. Parts II and IV and the existing-buildings chapter have no single Indian counterpart. Their content is scattered across State rules, advisories and licensing laws. The mass-casualty fires of 2024 to 2026 fall in exactly that space: a game zone, a nightclub, a guest house, a coaching centre, a hospital ward.
+Indian law already supplies two Parts of this structure. State Fire Acts correspond to Part I, and Part F of the 2026 Standards covers most of Part III. Parts II and IV and the chapter on existing buildings have no single Indian counterpart. State rules, advisories and licensing laws hold their content in separate places. The fires of 2024 to 2026 that caused many deaths occurred in premises of that kind: a game zone, a nightclub, a guest house, a coaching centre and a hospital ward.
 
 ## 8. Proposed structure: Unified Fire Code of India
 
-The proposal keeps the seven IFC Parts and the IFC’s numbering gaps. It replaces occupancies India does not need with those where the 2024 to 2026 fires occurred.
+The proposal retains the seven Parts of the IFC and its reserved chapter numbers. It replaces occupancies that India does not need with those in which the fires of 2024 to 2026 occurred.
 
 ### Parts and chapters
 
@@ -393,15 +393,15 @@ The proposal keeps the seven IFC Parts and the IFC’s numbering gaps. It replac
 | VI. Referenced standards | 80 | Every Indian Standard the code relies on, with its year | IFC chapter 80 |
 | VII. Appendices | A–H | Fire flow; hydrant spacing; access roads; fee schedule; forms; performance-based design; appeals procedure; State reporting format | IFC appendices A to D |
 
-### Division of labour with State law
+### Relationship with State law
 
-The State Fire Act keeps the service: its cadre, its powers at the scene of a fire, its funding. The code takes over prevention: who needs a certificate, what the building must have, how the occupier must run it, and what happens on breach.
+The State Fire Act continues to govern the fire service: its cadre, its powers at the scene of a fire and its funding. The code governs prevention: which premises need a certificate, what the building must contain, how the occupier must operate it, and the consequences of a breach.
 
 ### State adoption template
 
 1. **Adoption clause.** One section adopts the code by edition year and gives the State Schedule overriding effect.
-2. **State Schedule.** It names the fire code official, sets fees, adds local occupancies, and fixes transition dates. It may make a trigger stricter.
-3. **Floor.** The Schedule cannot lower the occupancy classes and definitions, the triggers for hospitals, schools, hotels and assembly venues, the egress minimums, the public register, or the reporting format.
+2. **State Schedule.** It names the fire code official, sets fees, adds local occupancies, and fixes transition dates. It may make a threshold stricter.
+3. **National minimum.** The Schedule cannot lower the occupancy classes and definitions, the thresholds for hospitals, schools, hotels and assembly venues, the egress minimums, the public register, or the reporting format.
 4. **Certificates.** A construction-stage clearance, an occupancy certificate and an operating permit replace the single no-objection certificate. Existing certificates run to their expiry.
 5. **Risk classes.** High-risk premises take departmental inspection, medium-risk premises take accredited third-party audit, and low-risk premises self-certify, with a penalty for false certification.
 6. **Register and reporting.** Each district keeps a register of premises that need a certificate and publishes coverage every quarter.
@@ -421,40 +421,40 @@ The State Fire Act keeps the service: its cadre, its powers at the scene of a fi
 
 | Route | How it works | Precedent | Limit |
 | --- | --- | --- | --- |
-| Model code, State adoption | The Home Ministry and the Bureau of Indian Standards publish the code; each State adopts it | Model Fire Bill 2019; the IFC itself | 10 to 12 State adoptions of the Model Bill in seven years |
-| Union Territories first | The Centre makes a Regulation under Article 240 or extends a State Act | Three fire Regulations and the Chandigarh extension, all in 2026 | A small share of the country’s buildings |
+| Model code, State adoption | The Ministry of Home Affairs and the Bureau of Indian Standards publish the code; each State adopts it | Model Fire Bill 2019; the IFC itself | 10 to 12 State adoptions of the Model Bill in seven years |
+| Union Territories first | The Central Government makes a Regulation under Article 240 or extends a State Act | Three fire Regulations and the Chandigarh extension, all in 2026 | A small share of the country’s buildings |
 | Article 252 | Two or more State legislatures resolve; Parliament enacts; other States adopt by resolution | Clinical Establishments Act, 2010: four States at the start, twelve States now[^38] | Depends on State resolutions |
-| Conditions on money | The successor to the fire-modernisation scheme releases funds against adoption and reporting | The Standing Committee asked for time-bound monitoring of Model Bill adoption | The present scheme’s period closes with 2025–26 |
+| Conditions on funding | The successor to the fire-modernisation scheme releases funds against adoption and reporting | The Standing Committee asked for time-bound monitoring of Model Bill adoption | The present scheme’s period closes with 2025–26 |
 | Courts | A direction to frame a national framework | Supreme Court direction on schools, 2009 | The Court dismissed the 2026 petition |
 
-The first two routes run together. The fourth gives the first its force.
+The first two routes can proceed together. The fourth gives effect to the first.
 
 ### Recommendations in sequence
 
-1. **Finish the statute audit.** The December 2026 audit recorded the certificate trigger, validity, issuing authority, penalty and named standard for 32 laws in full and 4 in part. Read the rules and the commencement notifications against gazette text next.
-2. **Repair the reference.** Each State notifies the standard and year its law means. Assam’s amendment of August 2026 names the successor standard without an edition and lets the State relax it by notification; the adoption clause should name the edition.
-3. **Count coverage in three occupancies.** Each State reports, by district, how many hospitals, schools and hotels need a certificate and how many hold one. Odisha’s Assembly reply shows a State can produce the figure.
-4. **Draft the code.** A committee of the Directorate General of Fire Services, the Bureau of Indian Standards, State fire chiefs and the fire engineering profession writes Parts I to VII. The Standing Fire Advisory Council clears it.
-5. **Adopt in the Union Territories.** The Centre applies the code in Chandigarh, the Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, and Lakshadweep.
-6. **Adopt in Track A States.** Sixteen jurisdictions rewrote their fire law after the 2019 Model Bill and can adopt through rules.
-7. **Write the condition into the next scheme.** Releases follow adoption of the code and quarterly publication of coverage.
-8. **Set the existing-buildings calendar.** Hospitals and schools comply first, then hotels and assembly venues, then other commercial premises. Government buildings follow the same dates as private ones.
-9. **Add the residential chapter.** LPG and electrical safety rules for homes go into Chapter 3, enforced through gas distributors and electricity licensees.
+1. **Complete the statute audit.** The audit of December 2026 recorded the application of the certificate requirement, the period of validity, the issuing authority, the maximum penalty and the standard referred to, for 32 laws in full and 4 in part. The next step is to read the rules and the commencement notifications against gazette text.
+2. **Restore the reference to a standard.** Each State notifies the standard, and its year, to which its law refers. The Assam amendment of August 2026 refers to the successor standard without an edition and allows the State to relax it by notification; the adoption clause should name the edition.
+3. **Count coverage in three occupancies.** Each State reports, by district, how many hospitals, schools and hotels need a certificate and how many hold one. The reply in the Odisha Assembly shows that a State can produce the figure.
+4. **Draft the code.** A committee of the Directorate General of Fire Services, the Bureau of Indian Standards, State fire chiefs and the fire engineering profession drafts Parts I to VII. The Standing Fire Advisory Council approves the draft.
+5. **Adopt in the Union Territories.** The Central Government applies the code in Chandigarh, the Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, and Lakshadweep.
+6. **Adopt in Track A States.** Sixteen jurisdictions replaced their fire law after the Model Bill of 2019 and can adopt the code through rules.
+7. **Make funding conditional in the next scheme.** The scheme releases funds on adoption of the code and on quarterly publication of coverage.
+8. **Fix compliance dates for existing buildings.** Hospitals and schools comply first, then hotels and assembly venues, then other commercial premises. Government buildings follow the same dates as private buildings.
+9. **Add the residential chapter.** Rules on LPG and electrical safety in homes form part of Chapter 3. Gas distributors and electricity licensees enforce them.
 10. **Revise every three years.** The first revision uses the coverage data the first edition generates.
 
 ## 10. Evidence limits and AI disclosure
 
-1. **Coverage figures over-represent failure.** Most come from audits ordered after a fire or from court proceedings. Gujarat’s 98 to 99% figures show that a different sample gives a different answer.
-2. **No coverage figure is statewide across all occupancies.** Each row in section 5.1 covers one occupancy, one city or one audit sample.
-3. **Four register rows are not fully read against statute text.** Tripura, Rajasthan, Ladakh and Tamil Nadu’s 1985 Act were read in part or not at all. Statute text was read through a fetch tool or by OCR, often from scanned copies, so section numbers need a check against the gazette before they are cited.
-4. **Two counts of Model Bill adoption stand.** The Parliamentary committee says 10 States; the Home Ministry says 12.
+1. **Coverage figures over-represent non-compliance.** Most come from audits ordered after a fire or from court proceedings. Gujarat’s 98 to 99% figures show that a different sample gives a different answer.
+2. **No coverage figure is statewide across all occupancies.** Each row of the coverage table covers one occupancy, one city or one audit sample.
+3. **The audit did not read four register rows in full against statute text.** It read the entries for Tripura, Rajasthan, Ladakh and the Tamil Nadu Act of 1985 in part or not at all. It read statute text through a fetch tool or by OCR, often from scanned copies, so section numbers need a check against the gazette before citation.
+4. **Two counts of Model Bill adoption stand.** The Parliamentary committee counts 10 States; the Ministry of Home Affairs counts 12.
 5. **Two estimates of the station gap stand.** The 2012 gap analysis and the estimate quoted by the Fifteenth Finance Commission use different bases.
-6. **Part F of the 2026 Standards was read through secondary sources.** Its foreword and clause 1.2 are reported by a trade publication that links the Bureau’s text.
-7. **The Tamil Nadu, Telangana and Madhya Pradesh positions are moving.** Tamil Nadu’s 2025 Act starts on a date to be notified, and no notification was traced. Telangana’s Bill passed the Assembly on 28 December 2026 and awaits assent; press reports place an ordinance of 19 November 2026 before it. Madhya Pradesh’s start date rests on tracker reports of a notification of 21 October 2026.
+6. **This register read Part F of the 2026 Standards through secondary sources.** A trade publication that links the text of the Bureau reports its foreword and clause 1.2.
+7. **The position in Tamil Nadu, Telangana and Madhya Pradesh is not settled.** The Tamil Nadu Act of 2025 commences on a date to be notified, and this register traced no notification. The Telangana Bill passed the Assembly on 28 December 2026 and awaits assent; press reports place an ordinance of 19 November 2026 before it. The date of commencement in Madhya Pradesh rests on tracker reports of a notification of 21 October 2026.
 8. **Death tolls for the Delhi and Jaipur fires vary by report.** The tables give the range.
 9. **NCRB counts recorded deaths.** The decline since 2014 is a decline in recorded fire-accident deaths.
 
-Claude, an AI model made by Anthropic, searched, read and synthesised the sources and drafted this briefing on 29 December 2026. A person should check statutory citations against gazette text before they enter a Bill or a submission.
+Claude, an AI model made by Anthropic, searched, read and synthesised the sources and drafted this register on 29 December 2026. A person should check statutory citations against gazette text before they enter a Bill or a submission.
 
 [^1]: Flamekite. (2026, October). *Fire safety norms in India: the central laws, and the fire Act and rules of every state and UT*. [flamekite.com/fire-safety-norms](https://flamekite.com/fire-safety-norms); and *Penalty for no fire NOC in India 2026*. [flamekite.com/fire-noc/penalties](https://flamekite.com/fire-noc/penalties).
 
@@ -530,4 +530,4 @@ Claude, an AI model made by Anthropic, searched, read and synthesised the source
 
 [^38]: Clinical Establishments (Registration and Regulation) Act, 2010 (Act 23 of 2010), preamble and s. 1. [India Code](https://www.indiacode.nic.in/handle/123456789/2048). Adoption count from the Ministry of Health and Family Welfare, [clinicalestablishments.mohfw.gov.in](https://clinicalestablishments.mohfw.gov.in/).
 
-[^2]: Statute audit, December 2026: one row per jurisdiction with the certificate trigger, validity, issuing authority, maximum penalty and named standard, each with its source. [Audit and data](/audit/).
+[^2]: Statute audit, December 2026: one row per jurisdiction with the application of the certificate requirement, the period of validity, the issuing authority, the maximum penalty and the standard referred to, each with its source. [Audit and data](/audit/).

@@ -17,8 +17,8 @@ const stated = rows.length;
 ---
 <figure class="figure">
   <figcaption>
-    <p class="figure-title">A fire certificate lasts one year in a Puducherry school and has no expiry in Assam</p>
-    <p class="figure-sub">Shortest and longest certificate term set by the law or its rules, for the {stated} jurisdictions where the text read states one. The other {jurisdictions.length - stated} leave the term unstated, leave it to rules, or were not read on this point.</p>
+    <p class="figure-title">The period of validity ranges from one year for specified buildings in Puducherry to no expiry in Assam</p>
+    <p class="figure-sub">Shortest and longest period prescribed by the law or its rules, for the {stated} jurisdictions whose text states one. The remaining {jurisdictions.length - stated} state no period, leave it to rules, or the audit did not read them on this point.</p>
   </figcaption>
   <div class="vchart">
     {rows.map(({ r, v, kind }) => (
@@ -47,7 +47,7 @@ const stated = rows.length;
       <span></span>
     </div>
   </div>
-  <p class="figure-source">Bars span terms that differ by class of building: Bihar sets 5 years for homes, 3 for other buildings and 2 for hazardous ones. Tamil Nadu’s term comes from its 2025 Act, which is not yet notified. Source: statute audit, December 2026; the section or rule is on each entry.</p>
+  <p class="figure-source">A bar spans periods that differ by class of building: Bihar prescribes 5 years for residential buildings, 3 for non-residential buildings and 2 for hazardous buildings; Puducherry prescribes one year for schools, hospitals and large hotels and 3 years otherwise. The period for Tamil Nadu comes from its Act of 2025, which is not yet notified. Source: statute audit, December 2026; each entry states the section or rule.</p>
 </figure>
 
 <style>

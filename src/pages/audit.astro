@@ -4,15 +4,15 @@ import PageHead from '../components/PageHead.astro';
 import Article from '../components/Article.astro';
 import ScrollTable from '../components/ScrollTable.astro';
 import Method, { getHeadings } from '../content/method.mdx';
-import { jurisdictions, corrections, LENSES, lensCounts } from '../lib/data.mjs';
+import { jurisdictions, corrections, LABELS } from '../lib/data.mjs';
 
 const total = jurisdictions.length;
 const tally = (field, pairs) => pairs.map(([key, label]) => ({ label, n: jurisdictions.filter((r) => r[field] === key).length }));
 const groups = [
   { title: 'Verification', rows: tally('verification', [['Statute read', 'Statute read'], ['Partly read', 'Partly read'], ['Secondary only', 'Secondary only']]) },
-  { title: 'Where the certificate duty sits', rows: tally('dutySits', [['Act', 'Act or Regulation'], ['Rules or orders', 'Rules or orders'], ['No building certificate', 'No building certificate']]) },
-  { title: 'Standard the law names', rows: tally('standardClass', [['Building Code', 'Building Code'], ['No standard', 'No standard'], ['State rules or bye-laws', 'State rules or bye-laws'], ['2026 Standards', '2026 Standards'], ['Other or not confirmed', 'Other or not confirmed']]) },
-  { title: 'Result of the audit', rows: tally('againstBriefing', [['Correction', 'Correction'], ['Addition', 'Addition'], ['No change', 'No change']]) },
+  { title: LABELS.dutySits, rows: tally('dutySits', [['Act', 'Act or Regulation'], ['Rules or orders', 'Rules or orders'], ['No building certificate', 'No building certificate']]) },
+  { title: LABELS.standard, rows: tally('standardClass', [['Building Code', 'Building Code'], ['No standard', 'No standard'], ['State rules or bye-laws', 'State rules or bye-laws'], ['2026 Standards', '2026 Standards'], ['Other or not confirmed', 'Other or not confirmed']]) },
+  { title: LABELS.againstBriefing, rows: tally('againstBriefing', [['Correction', 'Correction'], ['Addition', 'Addition'], ['No change', 'No change']]) },
 ];
 const open = corrections.filter((c) => c.status !== 'Applied').length;
 const mh = getHeadings();
@@ -23,16 +23,16 @@ const headings = [
   { depth: 2, slug: 'data', text: 'Data files' },
 ];
 const files = [
-  ['/downloads/fire-law-statute-audit.xlsx', 'Statute audit workbook', 'XLSX', 'Three sheets: the audit of 36 rows, the corrections, and the summary and method.'],
-  ['/data/jurisdictions.csv', 'Register', 'CSV', 'One row per jurisdiction with every field on this site.'],
-  ['/data/jurisdictions.json', 'Register', 'JSON', 'The same rows, with the values behind the map and the charts.'],
-  ['/data/corrections.csv', 'Corrections', 'CSV', 'Each correction with the statute text and the fix.'],
+  ['/downloads/fire-law-statute-audit.xlsx', 'Statute audit workbook', 'XLSX', 'Three sheets: the audit of 36 entries, the corrections, and the summary and method.'],
+  ['/data/jurisdictions.csv', 'Register', 'CSV', 'One row for each jurisdiction, with every particular shown on this site.'],
+  ['/data/jurisdictions.json', 'Register', 'JSON', 'The same rows, with the values on which the map and the charts rest.'],
+  ['/data/corrections.csv', 'Corrections', 'CSV', 'Each correction, with the statute text on which it rests.'],
 ];
 ---
-<Layout title="Audit and data" description="How the register of Indian fire laws was built: method, verification status of each row, corrections made after reading the statutes, evidence limits and the data files.">
+<Layout title="Audit, method and data" description="The method of the register of Indian fire laws, the verification of each entry, the corrections made on reading the statutes, the limits of the evidence, and the data files.">
   <PageHead
-    title="Audit and data"
-    standfirst={`The December 2026 audit read each fire law against statute or gazette text. It read ${groups[0].rows[0].n} of ${total} rows in full and ${groups[0].rows[1].n} in part, and made ${corrections.length} corrections to the first reading.`}
+    title="Audit, method and data"
+    standfirst={`The audit of December 2026 read each fire law against statute or gazette text. It read ${groups[0].rows[0].n} of ${total} entries in full and ${groups[0].rows[1].n} in part, and made ${corrections.length} corrections to the first reading.`}
   />
   <Article headings={headings}>
     <h2 id="summary">Summary of the audit</h2>
@@ -57,16 +57,16 @@ const files = [
     <Method components={{ table: ScrollTable }} />
 
     <h2 id="corrections">Corrections</h2>
-    <p>The audit found {corrections.length} points where the first reading differed from the statute or gazette text. Each has a fix. {open} carry a further check.</p>
+    <p>The audit found {corrections.length} points at which the first reading differed from the statute or gazette text. Each carries a correction. {open} require a further check.</p>
     <div class="wide" data-corrections>
       <div class="cfilter" role="group" aria-label="Show corrections">
         <button type="button" class="chip" data-status="all" aria-pressed="true">All {corrections.length}</button>
         <button type="button" class="chip" data-status="done" aria-pressed="false">Applied {corrections.length - open}</button>
-        <button type="button" class="chip" data-status="open" aria-pressed="false">Applied, with a check to follow {open}</button>
+        <button type="button" class="chip" data-status="open" aria-pressed="false">Applied, further check required {open}</button>
       </div>
       <div class="table-scroll">
         <table class="corr">
-          <thead><tr><th>No.</th><th>Place in the first reading</th><th>First reading</th><th>Statute or gazette text</th><th>Fix</th><th>Status</th></tr></thead>
+          <thead><tr><th>No.</th><th>Place in the first reading</th><th>First reading</th><th>Statute or gazette text</th><th>Correction</th><th>Status</th></tr></thead>
           <tbody>
             {corrections.map((c) => (
               <tr data-state={c.status === 'Applied' ? 'done' : 'open'}>
@@ -76,7 +76,7 @@ const files = [
           </tbody>
         </table>
       </div>
-      <p class="note">Section numbers in the second column are those of the briefing that the audit checked. The pages of this site carry the corrected text.</p>
+      <p class="note">The section numbers in the second column are those of the briefing that the audit examined. The pages of this site carry the corrected text.</p>
     </div>
 
     <h2 id="data">Data files</h2>

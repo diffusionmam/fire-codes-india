@@ -83,8 +83,8 @@ const isCurrent = (href) => path === href || path.startsWith(href);
       <div class="wrap footer-grid">
         <div>
           <p class="footer-name">{site.name}</p>
-          <p>An independent research register. It is not an official publication and it is not legal advice. Check every provision against the gazette text before relying on it.</p>
-          <p>Statute audit of {longDate(site.updated)}. Claude, an AI model made by Anthropic, searched, read and drafted the material. <a href="/audit/#evidence-limits">Method and evidence limits</a>.</p>
+          <p><strong>Notice.</strong> This register is an independent research document. It is not an official publication and does not constitute legal advice. Verify every provision against the gazette text before relying on it.</p>
+          <p>Audited on {longDate(site.updated)}. Claude, an AI model made by Anthropic, searched, read and drafted the material. <a href="/audit/#evidence-limits">Method and limits of the evidence</a>.</p>
         </div>
         <div>
           <p class="footer-head">Pages</p>
@@ -190,7 +190,7 @@ const isCurrent = (href) => path === href || path.startsWith(href);
         if (over && !has) {
           const p = document.createElement('p');
           p.className = 'scroll-hint';
-          p.textContent = 'Scroll sideways to see the rest.';
+          p.textContent = 'Scroll sideways to read the rest.';
           el.before(p);
         } else if (!over && has) prev!.remove();
       });

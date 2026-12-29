@@ -8,7 +8,7 @@ const { title, standfirst, long = false, meta = [] } = Astro.props;
   {standfirst && <p class="standfirst">{standfirst}</p>}
   <slot name="standfirst" />
   <div class="page-meta">
-    <span>Statute audit of {longDate(site.updated)}</span>
+    <span>As audited on {longDate(site.updated)}</span>
     {meta.map((m) => <span>{m}</span>)}
     <span><button type="button" class="btn btn-quiet" data-share>Copy link</button></span>
   </div>

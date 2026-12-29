@@ -6,23 +6,23 @@ import ScrollTable from '../components/ScrollTable.astro';
 import TileStack from '../components/TileStack.astro';
 import ValidityChart from '../components/ValidityChart.astro';
 import Divergence, { getHeadings } from '../content/divergence.mdx';
-import { jurisdictions, formatINR } from '../lib/data.mjs';
+import { jurisdictions, formatINR, LABELS } from '../lib/data.mjs';
 
 const fields = [
-  ['law', 'Fire law in force'],
-  ['genText', 'Generation'],
-  ['trigger', 'Certificate trigger'],
-  ['validity', 'Certificate validity'],
-  ['issuer', 'Issuing authority'],
-  ['penalty', 'Maximum penalty'],
-  ['standard', 'Standard the law names'],
-  ['dutySits', 'Where the certificate duty sits'],
-  ['verification', 'Verification'],
+  ['law', LABELS.law],
+  ['genText', LABELS.generation],
+  ['trigger', LABELS.trigger],
+  ['validity', LABELS.validity],
+  ['issuer', LABELS.issuer],
+  ['penalty', LABELS.penalty],
+  ['standard', LABELS.standard],
+  ['dutySits', LABELS.dutySits],
+  ['verification', LABELS.verification],
 ];
 const data = jurisdictions.map((r) => ({
   slug: r.slug, name: r.name, law: r.law, genText: r.genLabel + (r.genPeriod ? `, ${r.genPeriod}` : ''),
   trigger: r.trigger, validity: r.validity, issuer: r.issuer, penalty: r.penalty, standard: r.standard,
-  dutySits: r.dutySits, verification: r.verification,
+  dutySits: r.dutyLabel, verification: r.verification,
 }));
 const defaults = ['kerala', 'maharashtra', 'assam'];
 
@@ -39,27 +39,27 @@ const mode = heightGroups.reduce((a, g) => (g.items.length > a.items.length ? g 
 const fines = [...new Set(jurisdictions.filter((r) => r.maxFine != null).map((r) => r.maxFine))].sort((a, b) => a - b);
 const fineGroups = fines.map((f) => ({
   label: formatINR(f),
-  items: jurisdictions.filter((r) => r.maxFine === f).map((r) => ({ code: r.code, name: r.name, slug: r.slug, hollow: !r.fineVerified, tip: `${r.name}\n${formatINR(f)}, ${r.fineBasis}${r.fineVerified ? '' : ' (not verified)'}` })),
+  items: jurisdictions.filter((r) => r.maxFine === f).map((r) => ({ code: r.code, name: r.name, slug: r.slug, hollow: !r.fineVerified, tip: `${r.name}\n${formatINR(f)}, ${r.fineBasis}${r.fineVerified ? '' : ' (not verified against the statute)'}` })),
 }));
 const noFine = jurisdictions.filter((r) => r.maxFine == null);
 const ratio = fines[fines.length - 1] / fines[0];
 
 const headings = [
-  { depth: 2, slug: 'side-by-side', text: 'Side by side' },
-  { depth: 2, slug: 'height', text: 'Height trigger' },
-  { depth: 2, slug: 'validity', text: 'Certificate validity' },
-  { depth: 2, slug: 'fines', text: 'Highest fine' },
+  { depth: 2, slug: 'comparative-statement', text: 'Comparative statement' },
+  { depth: 2, slug: 'height', text: LABELS.height },
+  { depth: 2, slug: 'validity', text: LABELS.validity },
+  { depth: 2, slug: 'fines', text: LABELS.fine },
   { depth: 2, slug: 'divergence', text: 'Divergence on eight parameters' },
   ...getHeadings(),
 ];
 ---
-<Layout title="Compare fire laws" description="Compare the fire law of up to three Indian States or Union Territories side by side, and see the spread of height triggers, certificate validity and fines.">
+<Layout title="Comparison of State laws" description="A comparative statement of the fire law of up to three States or Union Territories of India, with the range of height thresholds, periods of validity and maximum fines.">
   <PageHead
-    title="Compare fire laws"
-    standfirst="The same building meets a different rule in each State. Put up to three jurisdictions side by side, then see how far the laws spread on height, validity and fines."
+    title="Comparison of State laws"
+    standfirst="The same building is subject to a different rule in each State. Select up to three jurisdictions to read their laws side by side. The charts show the range of height thresholds, periods of validity and maximum fines."
   />
   <Article headings={headings}>
-    <h2 id="side-by-side">Side by side</h2>
+    <h2 id="comparative-statement">Comparative statement</h2>
     <div class="wide" data-compare data-defaults={defaults.join(',')}>
       <div class="pick">
         {[0, 1, 2].map((i) => (
@@ -74,36 +74,36 @@ const headings = [
       </div>
       <div class="table-scroll">
         <table class="cmp" data-table>
-          <thead><tr data-head><th scope="col">Field</th></tr></thead>
+          <thead><tr data-head><th scope="col">Particular</th></tr></thead>
           <tbody>
             {fields.map(([key, label]) => <tr data-field={key}><th scope="row">{label}</th></tr>)}
           </tbody>
         </table>
       </div>
-      <p class="note" data-hint hidden>Choose at least one jurisdiction.</p>
+      <p class="note" data-hint hidden>Select at least one jurisdiction.</p>
       <script type="application/json" data-json set:html={JSON.stringify(data)}></script>
     </div>
 
-    <h2 id="height">Height trigger</h2>
+    <h2 id="height">{LABELS.height}</h2>
     <TileStack
-      title={`${mode.items.length} laws draw the line at ${mode.label}; the others run from ${heights[0]} m to ${heights[heights.length - 1]} m`}
-      sub={`Height at which the certificate duty or the high-rise provisions begin, for the ${jurisdictions.length - noHeight.length} jurisdictions whose law or rules give one figure. Each square is one jurisdiction.`}
+      title={`${mode.items.length} of ${jurisdictions.length - noHeight.length} jurisdictions prescribe ${mode.label}; the range is ${heights[0]} m to ${heights[heights.length - 1]} m`}
+      sub={`Height at which the certificate requirement or the high-rise provisions begin to apply, for the ${jurisdictions.length - noHeight.length} jurisdictions whose law or rules state a single figure. Each square represents one jurisdiction.`}
       groups={heightGroups}
-      footnote={`No single height in the text read (${noHeight.length}): ${noHeight.map((r) => r.short).join(', ')}. These laws work by occupancy, by risk class or by order, or were not read on this point.`}
-      source="Source: statute audit, December 2026. The 2026 Standards put the residential line at 24 m, and Karnataka has a draft that raises its line from 21 m to 24 m."
+      footnote={`No single figure in the text read (${noHeight.length}): ${noHeight.map((r) => r.short).join(', ')}. These laws apply by occupancy, by risk class or by order, or the audit did not read them on this point.`}
+      source="Source: statute audit, December 2026. The 2026 Standards set the residential threshold at 24 m, and Karnataka has a draft that raises its threshold from 21 m to 24 m."
     />
 
-    <h2 id="validity">Certificate validity</h2>
+    <h2 id="validity">{LABELS.validity}</h2>
     <ValidityChart />
 
-    <h2 id="fines">Highest fine</h2>
+    <h2 id="fines">{LABELS.fine}</h2>
     <TileStack
-      title={`The highest fine in one law is ${ratio.toLocaleString('en-IN')} times the highest in another`}
-      sub={`Largest fine each law names, for ${jurisdictions.length - noFine.length} jurisdictions. Each column is one ceiling; the columns are in order, not to scale.`}
+      title={`Maximum fines range from ${formatINR(fines[0])} to ${formatINR(fines[fines.length - 1])}, a ratio of 1 to ${ratio.toLocaleString('en-IN')}`}
+      sub={`Largest fine that each law names, for ${jurisdictions.length - noFine.length} jurisdictions. Each column is one amount; the columns stand in ascending order, not to scale.`}
       groups={fineGroups}
-      hollowNote="Dashed square: the figure comes from a secondary compilation and is not checked against the statute."
-      footnote={`No fine for a certificate breach (${noFine.length}): ${noFine.map((r) => r.short).join(', ')}.`}
-      source="Source: statute audit, December 2026. The section behind each figure is on the entry."
+      hollowNote="Dashed square: the figure comes from a secondary compilation; the audit did not verify it against the statute."
+      footnote={`No fine prescribed for a breach of the certificate requirement (${noFine.length}): ${noFine.map((r) => r.short).join(', ')}.`}
+      source="Source: statute audit, December 2026. Each entry states the basis of its figure."
     />
 
     <h2 id="divergence">Divergence on eight parameters</h2>

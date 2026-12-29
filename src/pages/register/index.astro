@@ -1,41 +1,41 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
-import { jurisdictions, LENSES, GENERATIONS } from '../../lib/data.mjs';
+import { jurisdictions, LENSES, LABELS, GENERATIONS } from '../../lib/data.mjs';
 
 const lens = Object.fromEntries(LENSES.map((l) => [l.id, l]));
 const style = (id, key) => lens[id].cats.find((c) => c.key === key).style;
 const groups = [
-  { id: 'type', label: 'Kind', options: [['state', 'State'], ['ut', 'Union Territory']] },
-  { id: 'duty', label: 'Certificate duty sits in', options: [['act', 'The Act'], ['rules', 'Rules or orders'], ['none', 'No building certificate']] },
-  { id: 'gen', label: 'Law made', options: [['1', '1950–1999'], ['2', '2006–2018'], ['3', '2021–2026'], ['0', 'No fire Act']] },
-  { id: 'std', label: 'Standard named', options: [['code', 'Building Code'], ['state', 'State rules or bye-laws'], ['s2026', '2026 Standards'], ['none', 'No standard'], ['other', 'Other or not confirmed']] },
+  { id: 'type', label: 'Class of jurisdiction', options: [['state', 'State'], ['ut', 'Union Territory']] },
+  { id: 'duty', label: LABELS.dutySits, options: [['act', 'Act or Regulation'], ['rules', 'Rules or orders'], ['none', 'No building certificate']] },
+  { id: 'gen', label: 'Period of the law', options: [['1', '1950–1999'], ['2', '2006–2018'], ['3', '2021–2026'], ['0', 'No fire Act']] },
+  { id: 'std', label: LABELS.standard, options: [['code', 'Building Code'], ['state', 'State rules or bye-laws'], ['s2026', '2026 Standards'], ['none', 'No standard'], ['other', 'Other or not confirmed']] },
   { id: 'ver', label: 'Verification', options: [['read', 'Statute read'], ['part', 'Partly read']] },
-  { id: 'against', label: 'Audit result', options: [['correction', 'Correction'], ['addition', 'Addition'], ['same', 'No change']] },
+  { id: 'against', label: LABELS.againstBriefing, options: [['correction', 'Correction'], ['addition', 'Addition'], ['same', 'No change']] },
 ];
 const searchText = (r) => [r.name, r.code, r.law, r.trigger, r.standard, r.issuer, r.penalty].join(' ').toLowerCase();
 ---
-<Layout title="Register of fire laws" description="The fire law in force in each of India’s 28 States and 8 Union Territories: certificate trigger, validity, issuing authority, penalty and named standard.">
+<Layout title="Register of fire laws" description="The fire law in force in each of the 28 States and 8 Union Territories of India: the application of the certificate requirement, the period of validity, the issuing authority, the maximum penalty and the standard referred to.">
   <PageHead
     title="Register of fire laws"
-    standfirst="The law in force in each State and Union Territory, with its certificate trigger, validity, penalty and the standard it names. Each row opens the full entry and its sources."
+    standfirst="The fire law in force in each State and Union Territory, with the height threshold, the period of validity, the maximum fine and the standard to which the law refers. Each row opens the full entry and its sources."
   />
 
   <div class="wrap" data-register>
     <div class="tools">
       <label class="search">
         <span>Search the register</span>
-        <input type="search" data-q placeholder="Name, Act, section or word" autocomplete="off" />
+        <input type="search" data-q placeholder="Name, Act, section or any word" autocomplete="off" />
       </label>
       <label class="sort">
         <span>Sort by</span>
         <select data-sort>
           <option value="name">Name, A to Z</option>
-          <option value="year-desc">Law made, newest first</option>
-          <option value="year-asc">Law made, oldest first</option>
-          <option value="fine-desc">Highest fine, largest first</option>
-          <option value="fine-asc">Highest fine, smallest first</option>
-          <option value="height-asc">Height trigger, lowest first</option>
+          <option value="year-desc">Year of the law, latest first</option>
+          <option value="year-asc">Year of the law, earliest first</option>
+          <option value="fine-desc">Maximum fine, highest first</option>
+          <option value="fine-asc">Maximum fine, lowest first</option>
+          <option value="height-asc">Height threshold, lowest first</option>
         </select>
       </label>
     </div>
@@ -62,11 +62,11 @@ const searchText = (r) => [r.name, r.code, r.law, r.trigger, r.standard, r.issue
           <tr>
             <th scope="col">Jurisdiction</th>
             <th scope="col">Fire law in force</th>
-            <th scope="col">Certificate duty</th>
-            <th scope="col">Height trigger</th>
-            <th scope="col">Validity</th>
-            <th scope="col">Highest fine</th>
-            <th scope="col">Standard named</th>
+            <th scope="col">Source of requirement</th>
+            <th scope="col">{LABELS.height}</th>
+            <th scope="col">{LABELS.validity}</th>
+            <th scope="col">{LABELS.fine}</th>
+            <th scope="col">{LABELS.standard}</th>
             <th scope="col">Verification</th>
           </tr>
         </thead>
@@ -90,19 +90,19 @@ const searchText = (r) => [r.name, r.code, r.law, r.trigger, r.standard, r.issue
                 <span class="sub">{r.type}</span>
               </th>
               <td data-label="Fire law in force">{r.lawShort}<span class="sub">{GENERATIONS[r.generation].label}{r.genPeriod && `, ${r.genPeriod}`}</span></td>
-              <td data-label="Certificate duty"><span class="mark"><span class={`swatch f-${style('duty', r.dutyKey)}`}></span>{r.dutySits}</span></td>
-              <td data-label="Height trigger">{r.heightShort}{r.heightBasis && <span class="sub">{r.heightBasis}</span>}</td>
-              <td data-label="Validity">{r.validityShort}</td>
-              <td data-label="Highest fine">{r.fineShort}{r.maxFine != null && !r.fineVerified && <span class="sub">Not verified</span>}</td>
-              <td data-label="Standard named"><span class="mark"><span class={`swatch f-${style('std', r.stdKey)}`}></span>{r.standardClass}</span></td>
+              <td data-label="Source of requirement"><span class="mark"><span class={`swatch f-${style('duty', r.dutyKey)}`}></span>{r.dutySits}</span></td>
+              <td data-label={LABELS.height}>{r.heightShort}{r.heightBasis && <span class="sub">{r.heightBasis}</span>}</td>
+              <td data-label={LABELS.validity}>{r.validityShort}</td>
+              <td data-label={LABELS.fine}>{r.fineShort}{r.maxFine != null && !r.fineVerified && <span class="sub">Not verified against the statute</span>}</td>
+              <td data-label={LABELS.standard}><span class="mark"><span class={`swatch f-${style('std', r.stdKey)}`}></span>{r.standardClass}</span></td>
               <td data-label="Verification"><span class="mark"><span class={`swatch f-${style('ver', r.verKey)}`}></span>{r.verification}</span></td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="empty" data-empty hidden>No jurisdiction matches. <button type="button" class="btn btn-quiet" data-clear>Clear search and filters</button></p>
-    <p class="note">Height trigger: the height at which the certificate duty or the high-rise provisions begin, where the law or its rules give one figure. “No single height” means the law works by occupancy, by risk class or by order. Highest fine: the largest fine the law names; the section is on each entry. Swatches match the colours of the map on the <a href="/">front page</a>.</p>
+    <p class="empty" data-empty hidden>No jurisdiction matches the search and filters. <button type="button" class="btn btn-quiet" data-clear>Clear search and filters</button></p>
+    <p class="note">Height threshold: the height at which the certificate requirement or the high-rise provisions begin to apply, where the law or its rules state a single figure. “No single figure” means that the law applies by occupancy, by risk class or by order. Maximum fine: the largest fine that the law names; each entry states its basis. The coloured marks match the map on the <a href="/">front page</a>. The <a href="/definitions/">definitions</a> give the meaning of each term.</p>
   </div>
 </Layout>
 

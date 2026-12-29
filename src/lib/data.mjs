@@ -10,10 +10,32 @@ export const GENERATIONS = {
 };
 
 export const TRACKS = {
-  A: { name: 'Track A', who: 'Acts or Regulations made since 2021', route: 'Adopt through rules under the existing Act; amend the definition that points to the Building Code' },
-  B: { name: 'Track B', who: 'Fire-prevention Acts of 2006 to 2018', route: 'Amend the Act to insert the adoption clause; replace the rules' },
-  C: { name: 'Track C', who: 'Fire-service Acts of 1950 to 1999, or no fire Act', route: 'Enact a new Act on the 2019 Model Bill with the adoption clause' },
+  A: { name: 'Track A', who: 'Acts or Regulations made since 2021', route: 'Adopt the code through rules under the existing Act, and amend the definition that refers to the Building Code' },
+  B: { name: 'Track B', who: 'Fire-prevention Acts of 2006 to 2018', route: 'Amend the Act to insert the adoption clause, and replace the rules' },
+  C: { name: 'Track C', who: 'Fire-service Acts of 1950 to 1999, or no fire Act', route: 'Enact a new Act on the Model Bill of 2019, with the adoption clause' },
 };
+
+// The name of each field as the site prints it. The workbook's column names differ in places;
+// the Definitions page records the difference.
+export const LABELS = {
+  law: 'Fire law in force',
+  trigger: 'Application of the certificate requirement',
+  validity: 'Period of validity',
+  issuer: 'Issuing authority',
+  penalty: 'Maximum penalty',
+  standard: 'Standard referred to',
+  dutySits: 'Source of the certificate requirement',
+  standardClass: 'Class of standard',
+  verification: 'Verification',
+  againstBriefing: 'Result of the audit',
+  notes: 'Matters not verified, and notes',
+  generation: 'Generation of the law',
+  height: 'Height threshold',
+  fine: 'Maximum fine',
+  track: 'Adoption track',
+};
+
+const DUTY_LABEL = { act: 'Act or Regulation', rules: 'Rules, bye-laws or an order', none: 'No building certificate in the law' };
 
 const DUTY = { 'Act': 'act', 'Rules or orders': 'rules', 'No building certificate': 'none' };
 const STD = { 'Building Code': 'code', 'State rules or bye-laws': 'state', '2026 Standards': 's2026', 'No standard': 'none', 'Other or not confirmed': 'other' };
@@ -58,7 +80,7 @@ function validityShort(r) {
 function heightShort(r) {
   if (r.heightM != null) return `${r.heightM} m`;
   if (/^Not read/.test(r.trigger)) return 'Not read';
-  return 'No single height';
+  return 'No single figure';
 }
 
 const slugOf = (r) => r.slug;
@@ -81,7 +103,8 @@ export const jurisdictions = raw.map((r) => {
     track: gen.track,
     validityShort: validityShort(r),
     heightShort: heightShort(r),
-    fineShort: r.maxFine != null ? formatINR(r.maxFine) : 'No fine',
+    fineShort: r.maxFine != null ? formatINR(r.maxFine) : 'No fine prescribed',
+    dutyLabel: DUTY_LABEL[DUTY[r.dutySits]],
     isUT: r.type !== 'State',
     documents: documents[slugOf(r)] ?? [],
   };
@@ -101,26 +124,27 @@ export function correctionsFor(r) {
   return corrections.filter((c) => names.some((n) => `${c.where} ${c.said} ${c.text}`.includes(n)));
 }
 
-// The four ways to colour the tile map. `style` picks the fill class.
+// The four fixed ways to classify the tile map. `style` picks the fill class.
+// The fifth, the height test, is worked out in the browser (see components/Explorer.astro).
 export const LENSES = [
   {
     id: 'duty',
-    label: 'Certificate duty',
-    question: 'Where does the law put the duty to hold a fire certificate?',
+    label: 'Source of requirement',
+    question: 'Which instrument imposes the requirement to hold a fire certificate?',
     field: 'dutyKey',
-    title: (n) => `${n.act} of 36 put the certificate duty in the Act or Regulation itself`,
+    title: (n, total) => `${n.act} of ${total} jurisdictions place the certificate requirement in the Act or Regulation`,
     cats: [
-      { key: 'act', label: 'In the Act or Regulation', style: 'c1' },
-      { key: 'rules', label: 'In rules, bye-laws or an order', style: 'c2' },
-      { key: 'none', label: 'No building certificate in the law', style: 'c3' },
+      { key: 'act', label: DUTY_LABEL.act, style: 'c1' },
+      { key: 'rules', label: DUTY_LABEL.rules, style: 'c2' },
+      { key: 'none', label: DUTY_LABEL.none, style: 'c3' },
     ],
   },
   {
     id: 'gen',
-    label: 'Generation',
-    question: 'When was the law made, and on which model?',
+    label: 'Generation of law',
+    question: 'In which period was the law made, and on which model?',
     field: 'genKey',
-    title: (n) => `${n['3']} laws date from 2021 or later; ${n['1']} are fire-service Acts of the last century`,
+    title: (n) => `${n['3']} jurisdictions apply a law made in 2021 or later; ${n['1']} apply a fire-service Act made before 2000`,
     cats: [
       { key: '1', label: 'Fire-service Acts, 1950–1999', style: 's1' },
       { key: '2', label: 'Fire-prevention Acts, 2006–2018', style: 's2' },
@@ -130,10 +154,10 @@ export const LENSES = [
   },
   {
     id: 'std',
-    label: 'Standard named',
-    question: 'Which technical standard does the law name?',
+    label: 'Standard referred to',
+    question: 'To which technical standard does the law refer?',
     field: 'stdKey',
-    title: (n) => `${n.code} laws name the Building Code withdrawn in April 2026; ${n.none} name no standard`,
+    title: (n) => `In ${n.code} jurisdictions the law refers to the Building Code withdrawn in April 2026; in ${n.none} it refers to no standard`,
     cats: [
       { key: 'code', label: 'National Building Code', style: 'c1' },
       { key: 'state', label: 'State rules or bye-laws', style: 'c2' },
@@ -145,9 +169,9 @@ export const LENSES = [
   {
     id: 'ver',
     label: 'Verification',
-    question: 'How far has this row been read against statute or gazette text?',
+    question: 'How far did the audit verify the entry against statute or gazette text?',
     field: 'verKey',
-    title: (n) => `${n.read} of 36 rows are read in full against statute text; ${n.part} in part`,
+    title: (n, total) => `The audit read ${n.read} of ${total} entries in full against statute text, and ${n.part} in part`,
     cats: [
       { key: 'read', label: 'Statute read', style: 'neutral' },
       { key: 'part', label: 'Partly read', style: 'hatch' },

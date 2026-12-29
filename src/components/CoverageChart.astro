@@ -5,8 +5,8 @@ const kind = (d) => (d.lo === d.hi ? 'point' : d.label.startsWith('Under') ? 'un
 ---
 <figure class="figure">
   <figcaption>
-    <p class="figure-title">Where someone counted, coverage runs from none to nearly all</p>
-    <p class="figure-sub">Share of premises that held a fire certificate or passed the check. Each row is one occupancy, one city or one audit sample; no row is a statewide rate.</p>
+    <p class="figure-title">Certificate coverage ranges from nil to 99% across the counts on record</p>
+    <p class="figure-sub">Share of premises that held a fire certificate or passed the check. Each row covers one occupancy, one city or one audit sample; none is a statewide rate.</p>
   </figcaption>
   <div class="cchart">
     {rows.map((d) => (
@@ -26,7 +26,7 @@ const kind = (d) => (d.lo === d.hi ? 'point' : d.label.startsWith('Under') ? 'un
       <span></span>
     </div>
   </div>
-  <p class="figure-source"><span class="ckey cunder" aria-hidden="true"></span> A hatched bar marks an upper bound: the source gives “under” that share. A solid bar marks a range. Sources: the audits, Assembly replies and court filings linked in the table below.</p>
+  <p class="figure-source"><span class="ckey cunder" aria-hidden="true"></span> A hatched bar marks an upper limit: the source states “under” that share. A solid bar marks a range. Sources: the audits, Assembly replies and court filings cited in the table below.</p>
 </figure>
 
 <style>

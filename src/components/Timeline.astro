@@ -5,7 +5,7 @@ import events from '../data/national-timeline.json';
   {events.map((e) => (
     <li>
       <span class="when">{e.date}</span>
-      <span class="what">{e.text} <a href={`#${e.anchor}`}>Source and detail</a></span>
+      <span class="what">{e.text} <a href={`#${e.anchor}`}>Source</a></span>
     </li>
   ))}
 </ol>

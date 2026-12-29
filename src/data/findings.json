@@ -1,0 +1,83 @@
+[
+ {
+  "no": 1,
+  "note": "Separate fire laws",
+  "text": "Fire services are a State subject and a municipal function under Article 243W of the Constitution. Each of the 36 States and Union Territories therefore applies a separate body of fire law. Ten apply fire-service Acts made between 1950 and 1999, 8 apply fire-prevention Acts made between 2006 and 2018, and 16 apply Acts or Regulations made since 2021, some of which have not yet commenced. Rajasthan and Puducherry have no fire Act. Twenty-five jurisdictions place the certificate requirement in the Act itself and 9 in rules or orders; the laws of Meghalaya and Mizoram name no building certificate.",
+  "evidence": {
+   "label": "Register",
+   "href": "/register/"
+  }
+ },
+ {
+  "no": 2,
+  "note": "Withdrawal of the Building Code",
+  "text": "The Bureau of Indian Standards withdrew the National Building Code 2016 on 30 April 2026. Its successor, the National Building Construction Standards 2026, describes its fire part as guidance. Sixteen fire Acts continue to define their fire-safety measures by reference to the National Building Code. Arunachal Pradesh, Tamil Nadu and Delhi passed amendments in 2026 that delete the Code from their Acts. Assam alone refers to the new standard in its Act, and reserves a power to relax it by notification.",
+  "evidence": {
+   "label": "National law and standards",
+   "href": "/national/#the-building-standard"
+  }
+ },
+ {
+  "no": 3,
+  "note": "Divergence between State laws",
+  "text": "State laws are diverging. Karnataka applies its fire clearance at 21 m and has a draft that raises the threshold to 24 m. Telangana passed a risk-category Bill on 28 December 2026. Maximum fines range from ₹500 in Karnataka, Kerala and Jammu and Kashmir to ₹5 lakh in Assam and West Bengal. The period of validity of a certificate ranges from one year for schools, hospitals and large hotels in Puducherry to no expiry in Assam.",
+  "evidence": {
+   "label": "Comparison",
+   "href": "/compare/#divergence"
+  }
+ },
+ {
+  "no": 4,
+  "note": "No published rate of enforcement",
+  "text": "The Central Government publishes no rate of enforcement, and this register found no State that publishes one. The Ministry of Home Affairs holds no State-wise data on fire staffing. Where an audit counted certificates, coverage was 7% for government hospitals in Odisha (17 of 241), 2% for government schools in Himachal Pradesh (55 of 2,806), 33% for hotels in Patna (80 of 241) and 63% in the Delhi sample of the Comptroller and Auditor General (189 of 300).",
+  "evidence": {
+   "label": "Enforcement record",
+   "href": "/enforcement/#certificate-coverage-where-counted"
+  }
+ },
+ {
+  "no": 5,
+  "note": "Effect of court supervision",
+  "text": "Coverage is higher where a court supervises compliance. Gujarat reported 81% of its hospitals as certified to the Supreme Court in 2021, and 99% of audited hospitals a year later.",
+  "evidence": {
+   "label": "Enforcement record",
+   "href": "/enforcement/#certificate-coverage-where-counted"
+  }
+ },
+ {
+  "no": 6,
+  "note": "Capacity of fire services",
+  "text": "The capacity of fire services falls short of the requirement. India had 3,377 fire stations in 2018 against a requirement of 8,559. Delhi has 66 of 120, Gujarat 183 of 394 and Assam 151 of 202. The Central Government had released ₹1,798 crore of its ₹5,000 crore fire-modernisation scheme by January 2026.",
+  "evidence": {
+   "label": "Enforcement record",
+   "href": "/enforcement/#capacity"
+  }
+ },
+ {
+  "no": 7,
+  "note": "Enforcement after fatal fires",
+  "text": "Enforcement action has followed fatal fires. The premises at Rajkot (27 dead), Arpora (25) and Hauz Rani (21 to 23) held no valid clearance. After each of those fires, and after the fires at Lucknow (15) and Kolkata (9), the State sealed or closed premises of the same class.",
+  "evidence": {
+   "label": "Enforcement record",
+   "href": "/enforcement/#enforcement-action-after-major-fires"
+  }
+ },
+ {
+  "no": 8,
+  "note": "Recorded deaths",
+  "text": "Recorded fire deaths fell from 19,513 in 2014 to 5,888 in 2024. Sixty per cent of the fire incidents recorded in 2024 occurred in homes. The certificate requirement applies to homes only in buildings above the height threshold.",
+  "evidence": {
+   "label": "Enforcement record",
+   "href": "/enforcement/#recorded-deaths"
+  }
+ },
+ {
+  "no": 9,
+  "note": "Model Bill and the Supreme Court",
+  "text": "By the count of the Parliamentary Standing Committee on Home Affairs, 10 States have adopted the Model Fire Bill of 2019 in seven years. The Supreme Court dismissed a petition for a national fire-safety framework on 14 August 2026.",
+  "evidence": {
+   "label": "National law and standards",
+   "href": "/national/#the-model-bills"
+  }
+ }
+]

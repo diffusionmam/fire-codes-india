@@ -1,7 +1,7 @@
 [
   {
     "no": 1,
-    "where": "Section 2, regime types; Executive Summary B1",
+    "where": "Section 2, generations of fire legislation; Executive Summary B1",
     "said": "Fire-prevention Acts of 2006 to 2018 \"put the owner's certificate at the centre\" (8 Acts)",
     "text": "Meghalaya (2012) and Mizoram (2013) license specified uses and name no building certificate. Delhi (2007) and Bihar (2014) give inspection, notice and sealing powers; their rules create the certificate",
     "fix": "Reworded the character of generations 1 and 2. Added the count of where the certificate duty sits (25 in the Act, 9 in rules or orders, 2 none) to section 2 and B1",
@@ -26,7 +26,7 @@
   {
     "no": 4,
     "where": "Section 4, Gujarat",
-    "said": "Act 5 of 2021 added the fire safety officer regime",
+    "said": "Act 5 of 2021 added the fire safety officer provisions",
     "text": "s.12 of the 2013 Act already required a fire safety officer. Act 5 of 2021 substituted s.12 and made the officer the channel for certificate renewal",
     "fix": "Row reworded",
     "status": "Applied"

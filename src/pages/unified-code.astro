@@ -5,10 +5,11 @@ import Article from '../components/Article.astro';
 import ScrollTable from '../components/ScrollTable.astro';
 import Body, { getHeadings } from '../content/unified-code.mdx';
 ---
-<Layout title="A unified fire code" description="The International Fire Code 2021 set against the Indian instruments, and a proposed Unified Fire Code of India in seven Parts with a State adoption template.">
+<Layout title="Proposed unified code" description="The International Fire Code 2021 set against the Indian instruments, and a proposed Unified Fire Code of India in seven Parts with a State adoption template.">
   <PageHead
-    title="A unified fire code for India"
-    standfirst="The International Fire Code is a model code that binds only where a jurisdiction adopts it. The proposal keeps its seven Parts and gives each State an adoption clause and a Schedule."
+    title="Proposed Unified Fire Code of India"
+    long
+    standfirst="The International Fire Code is a model code that binds only where a jurisdiction adopts it. The proposal retains its seven Parts and provides each State with an adoption clause and a Schedule."
   />
   <Article headings={getHeadings()}>
     <Body components={{ table: ScrollTable }} />

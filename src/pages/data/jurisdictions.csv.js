@@ -1,13 +1,13 @@
-import { jurisdictions } from '../../lib/data.mjs';
+import { jurisdictions, LABELS } from '../../lib/data.mjs';
 import { toCSV } from '../../lib/csv.mjs';
 
 const columns = [
-  ['name', 'Jurisdiction'], ['type', 'Type'], ['code', 'Code'], ['law', 'Fire law in force'], ['year', 'Year the law was made'],
-  ['genLabel', 'Generation'], ['trigger', 'Certificate trigger'], ['heightM', 'Height trigger (m)'], ['heightBasis', 'Height trigger: basis'],
-  ['validity', 'Certificate validity'], ['issuer', 'Issuing authority'], ['penalty', 'Maximum penalty'], ['maxFine', 'Highest fine (rupees)'],
-  ['fineBasis', 'Highest fine: basis'], [(r) => (r.maxFine == null ? '' : r.fineVerified ? 'Yes' : 'No'), 'Highest fine verified against statute'],
-  ['standard', 'Standard the law names'], ['standardClass', 'Standard class'], ['dutySits', 'Where the certificate duty sits'],
-  ['verification', 'Verification'], ['againstBriefing', 'Result of the audit'], ['track', 'Adoption track'], ['notes', 'Not verified, and notes'],
+  ['name', 'Jurisdiction'], ['type', 'Type'], ['code', 'Code'], ['law', LABELS.law], ['year', 'Year of the law'],
+  ['genLabel', LABELS.generation], ['trigger', LABELS.trigger], ['heightM', 'Height threshold (m)'], ['heightBasis', 'Height threshold: basis'],
+  ['validity', LABELS.validity], ['issuer', LABELS.issuer], ['penalty', LABELS.penalty], ['maxFine', 'Maximum fine (rupees)'],
+  ['fineBasis', 'Maximum fine: basis'], [(r) => (r.maxFine == null ? '' : r.fineVerified ? 'Yes' : 'No'), 'Maximum fine verified against the statute'],
+  ['standard', LABELS.standard], ['standardClass', LABELS.standardClass], ['dutySits', LABELS.dutySits],
+  ['verification', LABELS.verification], ['againstBriefing', LABELS.againstBriefing], ['track', LABELS.track], ['notes', LABELS.notes],
   ['source', 'Source'], [(r) => r.extraSources.map((s) => `${s.label}: ${s.url}`).join(' | '), 'Further sources'],
 ];
 

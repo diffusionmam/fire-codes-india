@@ -5,11 +5,11 @@ import Article from '../components/Article.astro';
 import ScrollTable from '../components/ScrollTable.astro';
 import Body, { getHeadings } from '../content/ontology.mdx';
 ---
-<Layout title="Ontology of fire regulation" description="The classes and relations that every Indian State fire regime shares, the three generations of fire law, and the points where the structure breaks.">
+<Layout title="Ontology of fire regulation" description="The classes and relations common to every State fire law in India, the three generations of fire legislation, and the points at which the structure fails.">
   <PageHead
     title="Ontology of fire regulation in India"
     long
-    standfirst="The binding chain runs from the Constitution through the State Act to the premises. National texts reach a building only where a State adopts or names them."
+    standfirst="The binding chain runs from the Constitution through the State Act to the premises. A national text applies to a building only where a State adopts it or refers to it."
   />
   <Article headings={getHeadings()}>
     <Body components={{ table: ScrollTable }} />
