@@ -1,0 +1,29 @@
+{
+  "name": "fire-codes-india",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A register of fire law in India's 28 States and 8 Union Territories, read against statute text. Static Astro site for Cloudflare.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:cloudflare": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "deploy:pages": "astro build && wrangler pages deploy dist --project-name fire-codes-india",
+    "data": "python3 tools/build_data.py source/fire-law-statute-audit.xlsx src/data && python3 tools/build_content.py source/briefing.md src/content src/data && node -e \"require('fs').copyFileSync('source/fire-law-statute-audit.xlsx','public/downloads/fire-law-statute-audit.xlsx')\""
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

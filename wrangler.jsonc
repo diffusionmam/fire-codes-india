@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers, static assets only: no Worker script runs.
+  // `npm run deploy` builds the site and uploads ./dist.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fire-codes-india",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html, with status 404, for any address that matches no file.
+    "not_found_handling": "404-page",
+    // /register and /register/ both reach register/index.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

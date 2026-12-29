@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Article from '../components/Article.astro';
+import ScrollTable from '../components/ScrollTable.astro';
+import TileStack from '../components/TileStack.astro';
+import ValidityChart from '../components/ValidityChart.astro';
+import Divergence, { getHeadings } from '../content/divergence.mdx';
+import { jurisdictions, formatINR } from '../lib/data.mjs';
+
+const fields = [
+  ['law', 'Fire law in force'],
+  ['genText', 'Generation'],
+  ['trigger', 'Certificate trigger'],
+  ['validity', 'Certificate validity'],
+  ['issuer', 'Issuing authority'],
+  ['penalty', 'Maximum penalty'],
+  ['standard', 'Standard the law names'],
+  ['dutySits', 'Where the certificate duty sits'],
+  ['verification', 'Verification'],
+];
+const data = jurisdictions.map((r) => ({
+  slug: r.slug, name: r.name, law: r.law, genText: r.genLabel + (r.genPeriod ? `, ${r.genPeriod}` : ''),
+  trigger: r.trigger, validity: r.validity, issuer: r.issuer, penalty: r.penalty, standard: r.standard,
+  dutySits: r.dutySits, verification: r.verification,
+}));
+const defaults = ['kerala', 'maharashtra', 'assam'];
+
+// Height: one column per distinct figure
+const heights = [...new Set(jurisdictions.filter((r) => r.heightM != null).map((r) => r.heightM))].sort((a, b) => a - b);
+const heightGroups = heights.map((h) => ({
+  label: `${h} m`,
+  items: jurisdictions.filter((r) => r.heightM === h).map((r) => ({ code: r.code, name: r.name, slug: r.slug, tip: `${r.name}\n${h} m, ${r.heightBasis}` })),
+}));
+const noHeight = jurisdictions.filter((r) => r.heightM == null);
+const mode = heightGroups.reduce((a, g) => (g.items.length > a.items.length ? g : a));
+
+// Fines: one column per distinct ceiling
+const fines = [...new Set(jurisdictions.filter((r) => r.maxFine != null).map((r) => r.maxFine))].sort((a, b) => a - b);
+const fineGroups = fines.map((f) => ({
+  label: formatINR(f),
+  items: jurisdictions.filter((r) => r.maxFine === f).map((r) => ({ code: r.code, name: r.name, slug: r.slug, hollow: !r.fineVerified, tip: `${r.name}\n${formatINR(f)}, ${r.fineBasis}${r.fineVerified ? '' : ' (not verified)'}` })),
+}));
+const noFine = jurisdictions.filter((r) => r.maxFine == null);
+const ratio = fines[fines.length - 1] / fines[0];
+
+const headings = [
+  { depth: 2, slug: 'side-by-side', text: 'Side by side' },
+  { depth: 2, slug: 'height', text: 'Height trigger' },
+  { depth: 2, slug: 'validity', text: 'Certificate validity' },
+  { depth: 2, slug: 'fines', text: 'Highest fine' },
+  { depth: 2, slug: 'divergence', text: 'Divergence on eight parameters' },
+  ...getHeadings(),
+];
+---
+<Layout title="Compare fire laws" description="Compare the fire law of up to three Indian States or Union Territories side by side, and see the spread of height triggers, certificate validity and fines.">
+  <PageHead
+    title="Compare fire laws"
+    standfirst="The same building meets a different rule in each State. Put up to three jurisdictions side by side, then see how far the laws spread on height, validity and fines."
+  />
+  <Article headings={headings}>
+    <h2 id="side-by-side">Side by side</h2>
+    <div class="wide" data-compare data-defaults={defaults.join(',')}>
+      <div class="pick">
+        {[0, 1, 2].map((i) => (
+          <label>
+            <span>{['First', 'Second', 'Third'][i]} jurisdiction</span>
+            <select data-pick={i}>
+              <option value="">None</option>
+              {jurisdictions.map((r) => <option value={r.slug} selected={defaults[i] === r.slug}>{r.name}</option>)}
+            </select>
+          </label>
+        ))}
+      </div>
+      <div class="table-scroll">
+        <table class="cmp" data-table>
+          <thead><tr data-head><th scope="col">Field</th></tr></thead>
+          <tbody>
+            {fields.map(([key, label]) => <tr data-field={key}><th scope="row">{label}</th></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="note" data-hint hidden>Choose at least one jurisdiction.</p>
+      <script type="application/json" data-json set:html={JSON.stringify(data)}></script>
+    </div>
+
+    <h2 id="height">Height trigger</h2>
+    <TileStack
+      title={`${mode.items.length} laws draw the line at ${mode.label}; the others run from ${heights[0]} m to ${heights[heights.length - 1]} m`}
+      sub={`Height at which the certificate duty or the high-rise provisions begin, for the ${jurisdictions.length - noHeight.length} jurisdictions whose law or rules give one figure. Each square is one jurisdiction.`}
+      groups={heightGroups}
+      footnote={`No single height in the text read (${noHeight.length}): ${noHeight.map((r) => r.short).join(', ')}. These laws work by occupancy, by risk class or by order, or were not read on this point.`}
+      source="Source: statute audit, December 2026. The 2026 Standards put the residential line at 24 m, and Karnataka has a draft that raises its line from 21 m to 24 m."
+    />
+
+    <h2 id="validity">Certificate validity</h2>
+    <ValidityChart />
+
+    <h2 id="fines">Highest fine</h2>
+    <TileStack
+      title={`The highest fine in one law is ${ratio.toLocaleString('en-IN')} times the highest in another`}
+      sub={`Largest fine each law names, for ${jurisdictions.length - noFine.length} jurisdictions. Each column is one ceiling; the columns are in order, not to scale.`}
+      groups={fineGroups}
+      hollowNote="Dashed square: the figure comes from a secondary compilation and is not checked against the statute."
+      footnote={`No fine for a certificate breach (${noFine.length}): ${noFine.map((r) => r.short).join(', ')}.`}
+      source="Source: statute audit, December 2026. The section behind each figure is on the entry."
+    />
+
+    <h2 id="divergence">Divergence on eight parameters</h2>
+    <Divergence components={{ table: ScrollTable }} />
+  </Article>
+</Layout>
+
+<style>
+  .pick { display: flex; flex-wrap: wrap; gap: 0.9rem 1.25rem; margin: 1rem 0 0.25rem; }
+  .pick label { display: flex; flex-direction: column; gap: 0.3rem; font: 500 0.85rem/1.2 var(--font-ui); flex: 1 1 0; min-width: 11rem; }
+  .pick select { min-height: 2.75rem; padding: 0.5rem 0.75rem; background: var(--paper); border: 1px solid var(--ink); border-radius: var(--radius); font: 400 1rem var(--font-ui); }
+  .cmp { min-width: 46rem; table-layout: fixed; }
+  .cmp th[scope='row'] { width: 11rem; white-space: normal; border-bottom: 0; color: var(--ink-2); font-weight: 500; }
+  .cmp :global(th[scope='col'] a) { font: 600 1.1rem/1.2 var(--font-read); }
+  .cmp tbody tr + tr th { border-top: 1px solid var(--hair); }
+  .cmp :global(td) { overflow-wrap: anywhere; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((root) => {
+    const data: Record<string, string>[] = JSON.parse(root.querySelector('[data-json]')!.textContent || '[]');
+    const bySlug = new Map(data.map((d) => [d.slug, d]));
+    const picks = [...root.querySelectorAll<HTMLSelectElement>('[data-pick]')];
+    const head = root.querySelector<HTMLElement>('[data-head]')!;
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-field]')];
+    const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+
+    function render(write = true) {
+      const chosen = picks.map((p) => bySlug.get(p.value)).filter((d): d is Record<string, string> => !!d);
+      head.querySelectorAll('th:not(:first-child)').forEach((n) => n.remove());
+      chosen.forEach((d) => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        const a = document.createElement('a');
+        a.href = `/register/${d.slug}/`;
+        a.textContent = d.name;
+        th.appendChild(a);
+        head.appendChild(th);
+      });
+      rows.forEach((tr) => {
+        tr.querySelectorAll('td').forEach((n) => n.remove());
+        chosen.forEach((d) => {
+          const td = document.createElement('td');
+          td.textContent = d[tr.dataset.field!] || '';
+          tr.appendChild(td);
+        });
+      });
+      hint.hidden = chosen.length > 0;
+      if (write) {
+        const p = new URLSearchParams(window.location.search);
+        p.set('j', picks.map((s) => s.value).filter(Boolean).join(','));
+        history.replaceState(null, '', `?${p.toString()}${window.location.hash}`);
+      }
+    }
+
+    const fromUrl = new URLSearchParams(window.location.search).get('j');
+    if (fromUrl !== null) {
+      const list = fromUrl.split(',').filter((s) => bySlug.has(s));
+      picks.forEach((p, i) => { p.value = list[i] || ''; });
+    }
+    picks.forEach((p) => p.addEventListener('change', () => render()));
+    render(false);
+  });
+</script>

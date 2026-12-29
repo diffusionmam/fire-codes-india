@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Article from '../components/Article.astro';
+import ScrollTable from '../components/ScrollTable.astro';
+import Body, { getHeadings } from '../content/national.mdx';
+import { nationalDocuments } from '../lib/data.mjs';
+
+const instruments = [
+  ['Constitution', 'Article 243W and the Twelfth Schedule', 'Assigns fire services to the States and municipal bodies', 'Binding', 'constitutional-position'],
+  ['Model Bill', 'Model Bill to Provide for the Maintenance of Fire and Emergency Service for the State, 2019', 'A template of 11 chapters and 69 sections', 'Binds only where a State enacts it', 'the-model-bills'],
+  ['Standard', 'National Building Construction Standards 2026, Part F', 'Fire and life safety requirements for buildings', 'Voluntary; binds only where a State law names it', 'the-building-standard'],
+  ['Sector laws', 'OSH Code 2020; Petroleum Act 1934; Explosives Act 1884; Gas Cylinders Rules 2016', 'Rules for factories and hazardous trades', 'Binding, by hazard', 'central-sector-laws'],
+  ['Money', 'Fifteenth Finance Commission grant; Scheme for Expansion and Modernisation of Fire Services', '₹5,000 crore earmarked for State fire services, 2021–26', 'Funding, not a rule', 'money'],
+];
+const headings = [
+  { depth: 2, slug: 'is-there-a-national-fire-code', text: 'Is there a national fire code?' },
+  ...(nationalDocuments.length > 0 ? [{ depth: 2, slug: 'texts', text: 'Texts' }] : []),
+  ...getHeadings(),
+];
+---
+<Layout title="The national layer" description="India has no national fire code with the force of law. The Union supplies a voluntary standard, a model Bill, sector laws and money.">
+  <PageHead
+    title="The national layer"
+    standfirst="India has no national fire code with the force of law. The Union supplies a standard, a model Bill, sector laws for hazardous trades, and money."
+  />
+  <Article headings={headings}>
+    <h2 id="is-there-a-national-fire-code">Is there a national fire code?</h2>
+    <p>No. Five kinds of national instrument touch fire safety. Only the Constitution and the sector laws bind, and neither sets a fire rule for an ordinary building.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Kind</th><th>Instrument</th><th>What it does</th><th>Force</th></tr></thead>
+        <tbody>
+          {instruments.map(([kind, name, does, force, anchor]) => (
+            <tr><td><a href={`#${anchor}`}>{kind}</a></td><td>{name}</td><td>{does}</td><td>{force}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {nationalDocuments.length > 0 && (
+      <>
+        <h2 id="texts">Texts</h2>
+        <ul>
+          {nationalDocuments.map((d) => <li><a href={d.url} rel="noopener">{d.title}</a>{d.kind && ` (${d.kind})`}</li>)}
+        </ul>
+      </>
+    )}
+    <Body components={{ table: ScrollTable }} />
+  </Article>
+</Layout>

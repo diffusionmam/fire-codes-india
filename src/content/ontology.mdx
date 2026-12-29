@@ -1,0 +1,81 @@
+import OntologyDiagram from '../components/OntologyDiagram.astro';
+
+Fire regulation in India resolves into eleven classes and thirteen relations. Every State regime is an instance of the same structure with different values.
+
+<OntologyDiagram />
+
+The left column is the binding chain, read top to bottom. The right column holds the national texts. Two of the three reach a building only where a State adopts or names them.
+
+## Classes
+
+| Class | Definition | Indian instances |
+| --- | --- | --- |
+| Jurisdiction | The government that makes or applies the rule | Union; 28 States; 8 Union Territories; urban local bodies; panchayats |
+| Instrument: constitutional provision | The source of power | Article 243W and the Twelfth Schedule |
+| Instrument: statute | The law that creates duties and offences | State Fire Acts; UT Regulations under Article 240; municipal Acts |
+| Instrument: subordinate rule | Detail made under a statute | Fire rules; building bye-laws; fee orders; circulars |
+| Instrument: standard | Technical requirements with no force of their own | National Building Construction Standards 2026, Part F; Indian Standards |
+| Instrument: model instrument | A template issued by the Centre | Model Fire Bill 2019; Model Building Bye-Laws |
+| Instrument: central sector law | A Union law that binds by hazard | OSH Code 2020; Petroleum Act 1934; Explosives Act 1884; Gas Cylinders Rules 2016 |
+| Authority | The body that certifies or enforces | State fire service; municipal fire wing; development authority; PESO; third-party auditor; fire safety officer |
+| Premises | The regulated thing | Building; part of a building; temporary structure; site |
+| Occupancy class | The use group of the premises | Nine groups, residential to hazardous |
+| Trigger | The attribute that brings premises under the regime | Height of 9, 15, 21 or 24 m; built-up area; risk category |
+| Obligation | The duty on owner or occupier | Plan clearance; certificate before occupation; renewal; maintenance certificate; fire safety officer; drills |
+| Certificate | The document that discharges an obligation | No-objection certificate; fire safety certificate; third-party audit certificate; self-certificate |
+| Enforcement action | What the authority does on breach | Inspection; notice; sealing; utility cut; prosecution; compounding; adjudicated penalty |
+| Incident | A fire event | Date; deaths; occupancy; certificate status |
+| Indicator | A measurement of the regime | Certificate coverage; capacity; response time; deaths |
+
+## Relations
+
+| Relation | Links | State of the link in India |
+| --- | --- | --- |
+| assigns | Constitution → State and local body | Fire service is a State subject and a municipal function |
+| enacts | State → statute | 34 of 36 jurisdictions have a fire Act or Regulation |
+| follows | Statute → model instrument | 10 to 12 States follow the 2019 Model Bill |
+| delegates | Statute → subordinate rule | Arunachal Pradesh, Manipur and Nagaland have new Acts and no rules yet |
+| incorporates | Statute or rule → standard | The named standard was withdrawn on 30 April 2026 |
+| establishes | Statute → authority | A State service in most States; the local body in Rajasthan |
+| classifies | Premises → occupancy class | Classes come from the Building Code |
+| brings under | Trigger → obligation | Trigger values differ by State |
+| issues | Authority → certificate | Departmental, third-party or self-certified |
+| discharges | Certificate → obligation | Validity runs from one year to no expiry |
+| sanctions | Authority → premises | Fine ceilings run from ₹500 to ₹5 lakh |
+| overlays | Central sector law → premises | By hazard: factories, petroleum, explosives, gas |
+| measures | Indicator → authority | Only deaths reach the Centre, through the National Crime Records Bureau |
+
+## Regime types
+
+| Generation | Period | Character | Members | Count |
+| --- | --- | --- | --- | --- |
+| 1. Fire-service Acts | 1950–1999 | Organise the brigade; six now carry a certificate section and four keep a ₹500 fine | West Bengal, Kerala, Karnataka, Jammu and Kashmir, Ladakh, Himachal Pradesh, Goa, Odisha, Andhra Pradesh, Telangana | 10 |
+| 2. Fire-prevention Acts | 2006–2018 | Six add inspection, notice, sealing and a fire safety officer; Meghalaya and Mizoram license specified uses and name no building certificate | Maharashtra, Delhi, Meghalaya, Gujarat, Mizoram, Bihar, Uttarakhand, Chhattisgarh | 8 |
+| 3. Fire and Emergency Services Acts | 2021–2026 | Made after the 2019 Model Bill; several add fire safety officers, third-party audit or risk classes | Uttar Pradesh, Haryana, Tripura, Nagaland, Sikkim, Punjab, Jharkhand, Assam, Tamil Nadu, Madhya Pradesh, Manipur, Arunachal Pradesh; Chandigarh, Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, Lakshadweep | 16 |
+| None |  | Certificate duty rests on municipal law or an executive order | Rajasthan, Puducherry | 2 |
+
+**Where the certificate duty sits.** Twenty-five jurisdictions place the certificate duty in the Act or Regulation itself. Nine leave it to rules, bye-laws or an executive order. In Delhi and Bihar the Act gives inspection, notice and sealing powers and the rules create the certificate; Jharkhand’s 2024 Act follows the same template. Meghalaya and Mizoram name no building certificate.[^2]
+
+## Where the structure breaks
+
+1. **The incorporates link.** Sixteen fire Acts define fire prevention and life safety measures as those the National Building Code requires; twelve name no standard.[^3] The Code no longer exists.
+2. **The premises class.** More than half of Hyderabad’s buildings deviate from their sanctioned plans, which bars them from applying for a certificate at all.[^4]
+3. **The authority class.** Several bodies license the same premises without reference to each other. Rajkot’s police licensed the game zone without consulting the fire service.[^5] An Arpora panchayat issued the nightclub’s trade licence.[^6] The Delhi guest house held a licence for six rooms and ran about 25.[^7]
+4. **The certificate class.** A Hyderabad agency checked 142 fire certificates filed by junior colleges and found 52 forged.[^8]
+5. **The measures link.** The Ministry of Home Affairs told Parliament in February 2026 that it holds no State-wise data on sanctioned posts or vacancies.[^9]
+
+[^2]: Statute audit, December 2026: one row per jurisdiction with the certificate trigger, validity, issuing authority, maximum penalty and named standard, each with its source. [Audit and data](/audit/).
+
+[^3]: Uttar Pradesh Fire and Emergency Services Act, 2022 (U.P. Act 16 of 2022), s. 2(m). [India Code](https://www.indiacode.nic.in/bitstream/123456789/20091/1/16of2022eng.pdf). The Gujarat Act of 2013, s. 2(k), and the Haryana Act of 2022 use the same device.
+
+[^4]: Deccan Chronicle. (2026, June). *Illegal structures in city heighten fire risk*. [deccanchronicle.com](https://www.deccanchronicle.com/southern-states/telangana/illegal-structures-in-city-heighten-fire-risk-1961174).
+
+[^5]: Press Trust of India. (2024, May 27). *TRP Game Zone never applied for fire NOC, cops didn’t seek view on booking permit: Rajkot fire chief*. [Deccan Herald](https://www.deccanherald.com/amp/story/india%2Fgujarat%2Ftrp-game-zone-never-applied-for-fire-noc-cops-didnt-seek-view-on-booking-permit-rajkot-fire-chief-3040588).
+
+[^6]: Akashvani News. (2025, December 8). *Four people arrested in connection with Goa nightclub fire*. [newsonair.gov.in](https://www.newsonair.gov.in/tag/nightclub).
+
+[^7]: Shrivastava, A. (2026, August 16). *Supreme Court dismisses plea seeking national fire and life safety framework for high-risk public premises*. [LiveLaw](https://www.livelaw.in/top-stories/supreme-court-dismisses-plea-seeking-national-fire-life-safety-framework-for-high-risk-public-premises-545964).
+
+[^8]: The Hans India. (2026, August). *Police launch probe into fake fire NOC scam*. [thehansindia.com](https://www.thehansindia.com/news/cities/hyderabad/police-launch-probe-into-fake-fire-noc-scam-1106270).
+
+[^9]: Ministry of Home Affairs. (2026, February 10). *Written reply in the Lok Sabha on the Scheme for Expansion and Modernisation of Fire Services*. [Press Information Bureau](https://pib.gov.in/PressReleasePage.aspx?PRID=2225857).

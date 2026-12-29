@@ -1,0 +1,194 @@
+[
+  {
+    "no": 1,
+    "where": "Section 2, regime types; Executive Summary B1",
+    "said": "Fire-prevention Acts of 2006 to 2018 \"put the owner's certificate at the centre\" (8 Acts)",
+    "text": "Meghalaya (2012) and Mizoram (2013) license specified uses and name no building certificate. Delhi (2007) and Bihar (2014) give inspection, notice and sealing powers; their rules create the certificate",
+    "fix": "Reworded the character of generations 1 and 2. Added the count of where the certificate duty sits (25 in the Act, 9 in rules or orders, 2 none) to section 2 and B1",
+    "status": "Applied"
+  },
+  {
+    "no": 2,
+    "where": "Section 4, Odisha; Executive Summary B3; section 6, penalty row",
+    "said": "Fine up to ₹500",
+    "text": "s.17 as amended by Odisha Act 1 of 2023: 3 months or ₹3 lakh. The same Act inserts a certificate duty (s.10(3)) and a fire safety supervisor (s.10(4))",
+    "fix": "Register row rewritten. Odisha removed from the ₹500 group in B3 and section 6",
+    "status": "Applied; commencement notification to check"
+  },
+  {
+    "no": 3,
+    "where": "Section 4, Madhya Pradesh",
+    "said": "Not yet commenced",
+    "text": "Act read: s.1(3) leaves commencement to a notification. Compliance trackers report one gazetted 21 October 2026 with effect from 3 September 2026; that notification was not read",
+    "fix": "Row now gives the commencement clause and the tracker report",
+    "status": "Applied; notification to check"
+  },
+  {
+    "no": 4,
+    "where": "Section 4, Gujarat",
+    "said": "Act 5 of 2021 added the fire safety officer regime",
+    "text": "s.12 of the 2013 Act already required a fire safety officer. Act 5 of 2021 substituted s.12 and made the officer the channel for certificate renewal",
+    "fix": "Row reworded",
+    "status": "Applied"
+  },
+  {
+    "no": 5,
+    "where": "Section 4, Lakshadweep",
+    "said": "Up to ₹10,000; in force 27 May 2026",
+    "text": "ss.46-47: 3 months or fine. s.41: 6 months and ₹50,000. s.1(3): commences on a date the Administrator appoints",
+    "fix": "Row rewritten; start date marked unconfirmed",
+    "status": "Applied"
+  },
+  {
+    "no": 6,
+    "where": "Section 4, Chandigarh",
+    "said": "Rules require annual certificates; penalty up to ₹1 lakh",
+    "text": "Certificate valid 5 years, renewed for 5, with annual licensed-agency certification each July. s.25: 3 months or ₹2 lakh",
+    "fix": "Row rewritten",
+    "status": "Applied"
+  },
+  {
+    "no": 7,
+    "where": "Section 4: Haryana, Uttar Pradesh, Manipur, Nagaland, Sikkim, Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu",
+    "said": "Penalty cell gave only the general section: 3 months or ₹10,000",
+    "text": "Each law carries a higher section. Haryana s.25: ₹50,000. Uttar Pradesh s.31, Manipur s.30, Nagaland s.30, Sikkim s.30, Andaman and Nicobar s.39, Dadra and Nagar Haveli and Daman and Diu s.41: 6 months and ₹50,000. Nagaland adds 3 to 5 years for a false certificate",
+    "fix": "Higher ceiling added to each row",
+    "status": "Applied"
+  },
+  {
+    "no": 8,
+    "where": "Section 4, Tamil Nadu",
+    "said": "Sources differ on whether the 2025 Act has commenced; penalty given for the 1985 Act only",
+    "text": "2025 Act commences on a date to be notified. s.37: 3 months or ₹50,000. Act 16 of 2026 deletes the Building Code reference",
+    "fix": "Row rewritten",
+    "status": "Applied; notification to check"
+  },
+  {
+    "no": 9,
+    "where": "Executive Summary B2; section 6, standard row; rows for the four jurisdictions",
+    "said": "By October 2026 only Assam had written the new standard into its Act; Rajasthan alone had dropped the Code",
+    "text": "Arunachal Pradesh (Act 13 of 2026), Tamil Nadu (Act 16 of 2026) and Delhi (Act 9 of 2026) delete the Code from their Acts. A Chhattisgarh Bill of July 2026 does the same. Chandigarh's extension replaces most references with \"as may be prescribed\"",
+    "fix": "B2 and the section 6 row rewritten; the four register rows updated",
+    "status": "Applied"
+  },
+  {
+    "no": 10,
+    "where": "Section 6, certificate validity",
+    "said": "Six months to three years",
+    "text": "No expiry in Assam (s.23(1)). 2 years in Nagaland. 3 years in Haryana, Puducherry and Tamil Nadu's 2025 Act; Punjab sets 3 years as the floor. 5 years in Chandigarh and the three 2026 Regulations, and for homes in Delhi, Bihar and Manipur",
+    "fix": "Range restated as two years to no expiry; examples replaced",
+    "status": "Applied"
+  },
+  {
+    "no": 11,
+    "where": "Section 6, height trigger for apartments",
+    "said": "15 m, 21 m or 24 m",
+    "text": "12 m in Uttarakhand; 14.5 m in West Bengal; 15 m; 16.5 m in Haryana and Chandigarh; 18 m in Andhra Pradesh and Telangana; 21 m; 24 m",
+    "fix": "Range restated as 12 m to 24 m; examples replaced",
+    "status": "Applied"
+  },
+  {
+    "no": 12,
+    "where": "Section 6, standard named; section 2, first break point",
+    "said": "The Code \"as amended from time to time\" in Andhra Pradesh and Haryana; five different texts",
+    "text": "Haryana names Part IV of the 1983 Code as revised. Punjab names the 2016 Code and Mizoram the 2005 Code. Sixteen Acts name the Code and twelve laws name no standard",
+    "fix": "Row rewritten as six texts; the break point now carries the count",
+    "status": "Applied"
+  },
+  {
+    "no": 13,
+    "where": "Section 6, control model and who inspects",
+    "said": "Punjab absent from the risk-class States; Haryana's third-party audit shown as law",
+    "text": "Punjab s.22: low, medium and high risk classes. Haryana's Act has no third-party audit; it rests on a December 2025 policy",
+    "fix": "Both rows rewritten",
+    "status": "Applied"
+  },
+  {
+    "no": 14,
+    "where": "Section 4, Delhi",
+    "said": "No mention of the 2026 amendment",
+    "text": "Delhi Act 9 of 2026 (assent 25 August 2026) deletes \"National Building Code of India\" from s.2(i); it commences on a date to be notified",
+    "fix": "Row rewritten",
+    "status": "Applied; notification to check"
+  },
+  {
+    "no": 15,
+    "where": "Section 4, Assam; section 9, recommendation 2",
+    "said": "Amended to name the 2026 Standards; Assam's amendment is the model",
+    "text": "s.2(x) names the Standards as revised from time to time, with no edition. s.20(2) lets the Government relax height limits and other parameters by notification",
+    "fix": "Row and recommendation reworded",
+    "status": "Applied"
+  },
+  {
+    "no": 16,
+    "where": "Section 4, Manipur",
+    "said": "Repealed the 1992 Act",
+    "text": "Repeal clause not found in the part read (to s.56)",
+    "fix": "Clause removed from the row",
+    "status": "Applied; tail of the Act to check"
+  },
+  {
+    "no": 17,
+    "where": "Section 4, Rajasthan; section 6",
+    "said": "Order of 29 May 2026 dropped references to the Building Code",
+    "text": "The orders were not readable. A second tracker reports a notification of 12 June 2026 that names the Code",
+    "fix": "Row records both reports; Rajasthan removed from the section 6 examples",
+    "status": "Applied; orders to check"
+  },
+  {
+    "no": 18,
+    "where": "Section 4, Telangana; section 10",
+    "said": "Amendment Bill passed 28 December 2026",
+    "text": "Two press reports place an ordinance of 19 November 2026 before the Bill",
+    "fix": "Added to the row and to section 10",
+    "status": "Applied; gazette to check"
+  },
+  {
+    "no": 19,
+    "where": "Section 4, Himachal Pradesh",
+    "said": "No trigger recorded",
+    "text": "s.15-A, inserted in 2000: no-objection certificate for buildings above 15 m, industrial units and commercial premises dealing in explosive or highly inflammable substances",
+    "fix": "Added to the row",
+    "status": "Applied"
+  },
+  {
+    "no": 20,
+    "where": "Section 4, Maharashtra",
+    "said": "The source link opened the amendment Acts only",
+    "text": "The consolidated text as on 7 July 2025 is on the State site",
+    "fix": "Link replaced",
+    "status": "Applied"
+  },
+  {
+    "no": 21,
+    "where": "Section 1, evidence grades; section 4, introduction; section 9, recommendation 1; section 10; Executive Summary C8",
+    "said": "24 register rows on statute text, 5 on press reports, 7 on a trade compilation",
+    "text": "32 principal laws read against statute text, 4 in part, none from secondary sources alone",
+    "fix": "Counts and the audit recommendation rewritten in all five places",
+    "status": "Applied"
+  },
+  {
+    "no": 22,
+    "where": "Section 4, Assam; section 6, validity and who inspects; Executive Summary B3",
+    "said": "No validity recorded for Assam; third-party audit listed for Assam without a source in the Act",
+    "text": "s.23(1): the certificate has no expiry. s.26 confirms fines of ₹10,000 to ₹5 lakh by vulnerability class. The Act has no third-party auditor; the 2025 amendment rules add one",
+    "fix": "Assam row, the two section 6 rows and B3 updated",
+    "status": "Applied"
+  },
+  {
+    "no": 23,
+    "where": "Section 4, Madhya Pradesh; section 6, standard row",
+    "said": "Penalty up to ₹5 lakh, taken from press and a vendor reading",
+    "text": "s.18(8) confirms ₹5 lakh and ₹10,000 a day. s.23 gives the power to an officer of Sub-Divisional Magistrate rank. The Act names no standard and sets no height or validity",
+    "fix": "Row confirmed against the gazette and linked to it; Madhya Pradesh added to the laws that name no standard, now twelve",
+    "status": "Applied"
+  },
+  {
+    "no": 24,
+    "where": "Section 6, certificate validity; Executive Summary B3; section 2, relations",
+    "said": "Two years to no expiry (section 6 and B3); one year to three (section 2)",
+    "text": "Puducherry's G.O. Ms. No. 61 of 10 September 2025 sets a yearly certificate for schools, hospitals and large hotels and 3 years otherwise. Assam's certificate has no expiry (s.23(1))",
+    "fix": "Range restated as one year to no expiry in all three places; Puducherry example added",
+    "status": "Applied"
+  }
+]

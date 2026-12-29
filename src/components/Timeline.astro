@@ -1,0 +1,21 @@
+---
+import events from '../data/national-timeline.json';
+---
+<ol class="wide timeline">
+  {events.map((e) => (
+    <li>
+      <span class="when">{e.date}</span>
+      <span class="what">{e.text} <a href={`#${e.anchor}`}>Source and detail</a></span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline { list-style: none; margin: 1.25rem 0 2rem; padding: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .timeline li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 0.85rem 0; margin: 0; }
+  .timeline li + li { border-top: 1px solid var(--hair); }
+  .when { font: 600 0.9rem/1.4 var(--font-ui); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+  .what { max-width: 40rem; }
+  .what a { font: 400 0.82rem var(--font-ui); color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 40rem) { .timeline li { grid-template-columns: 1fr; } }
+</style>

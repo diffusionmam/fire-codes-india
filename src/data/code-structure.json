@@ -1,0 +1,172 @@
+[
+ {
+  "part": "I. Administration",
+  "chapters": [
+   {
+    "chapter": "1",
+    "subject": "Scope; adoption by States; the fire code official; certificates and permits; appeals; penalties; reporting of data",
+    "basis": "Model Fire Bill 2019; IFC chapter 1"
+   },
+   {
+    "chapter": "2",
+    "subject": "Definitions and occupancy classes",
+    "basis": "Part F of the 2026 Standards; State Acts"
+   }
+  ]
+ },
+ {
+  "part": "II. General safety",
+  "chapters": [
+   {
+    "chapter": "3",
+    "subject": "General precautions: ignition sources, LPG in use, electrical safety, housekeeping, vacant premises",
+    "basis": "IFC chapter 3"
+   },
+   {
+    "chapter": "4",
+    "subject": "Emergency planning: evacuation plans, drills, fire safety officers",
+    "basis": "IFC chapter 4; fire safety officer provisions of Gujarat and Uttar Pradesh"
+   }
+  ]
+ },
+ {
+  "part": "III. Building and equipment",
+  "chapters": [
+   {
+    "chapter": "5",
+    "subject": "Fire service access and water supply",
+    "basis": "IFC chapter 5; Part F"
+   },
+   {
+    "chapter": "6",
+    "subject": "Building services: electrical installations, lifts, generators, kitchen exhaust",
+    "basis": "IFC chapter 6; Part F"
+   },
+   {
+    "chapter": "7",
+    "subject": "Fire and smoke barriers",
+    "basis": "Part F"
+   },
+   {
+    "chapter": "8",
+    "subject": "Interior finish, decoration and furnishings",
+    "basis": "IFC chapter 8"
+   },
+   {
+    "chapter": "9",
+    "subject": "Fire protection systems",
+    "basis": "Part F, Tables 7A to 7J"
+   },
+   {
+    "chapter": "10",
+    "subject": "Means of egress",
+    "basis": "Part F"
+   },
+   {
+    "chapter": "11",
+    "subject": "Existing buildings: minimum requirements and compliance dates",
+    "basis": "IFC chapter 11"
+   },
+   {
+    "chapter": "12",
+    "subject": "Energy systems: battery storage, electric-vehicle charging, rooftop solar",
+    "basis": "IFC chapter 12; Part F on basement charging"
+   }
+  ]
+ },
+ {
+  "part": "IV. Special occupancies and operations",
+  "chapters": [
+   {
+    "chapter": "20",
+    "subject": "Hospitals, intensive-care and newborn units, medical oxygen",
+    "basis": "Jaipur 2025; Odisha and Himachal Pradesh audits"
+   },
+   {
+    "chapter": "21",
+    "subject": "Schools, coaching centres and hostels",
+    "basis": "Lucknow 2026; Supreme Court direction of 2009"
+   },
+   {
+    "chapter": "22",
+    "subject": "Hotels, guest houses and homestays",
+    "basis": "Hauz Rani and Kolkata 2026"
+   },
+   {
+    "chapter": "23",
+    "subject": "Assembly: cinemas, malls, banquet halls, nightclubs, game zones",
+    "basis": "Rajkot 2024; Arpora 2025"
+   },
+   {
+    "chapter": "24",
+    "subject": "Tents, pandals, fairs and temporary structures",
+    "basis": "IFC chapter 31"
+   },
+   {
+    "chapter": "25",
+    "subject": "Markets, godowns and high-piled storage",
+    "basis": "IFC chapter 32"
+   },
+   {
+    "chapter": "26",
+    "subject": "Fuel dispensing, CNG stations and repair garages",
+    "basis": "IFC chapter 23; Petroleum Rules"
+   },
+   {
+    "chapter": "27",
+    "subject": "Construction and demolition sites; hot work",
+    "basis": "IFC chapters 33 and 35"
+   },
+   {
+    "chapter": "28",
+    "subject": "Industrial operations: combustible dust, flammable finishes, ovens",
+    "basis": "IFC chapters 22, 24 and 30; OSH Code"
+   },
+   {
+    "chapter": "29",
+    "subject": "Fireworks: manufacture, storage and sale",
+    "basis": "Explosives Act and rules"
+   },
+   {
+    "chapter": "30",
+    "subject": "Congested and heritage precincts",
+    "basis": "Gulzar Houz 2025"
+   }
+  ]
+ },
+ {
+  "part": "V. Hazardous materials",
+  "chapters": [
+   {
+    "chapter": "50",
+    "subject": "General provisions",
+    "basis": "IFC chapter 50"
+   },
+   {
+    "chapter": "51–59",
+    "subject": "LPG; compressed and cryogenic gases; flammable liquids; explosives; toxic, corrosive and reactive materials",
+    "basis": "IFC Part V; Petroleum, Explosives and Gas Cylinders rules"
+   }
+  ]
+ },
+ {
+  "part": "VI. Referenced standards",
+  "chapters": [
+   {
+    "chapter": "80",
+    "subject": "Every Indian Standard the code relies on, with its year",
+    "basis": "IFC chapter 80"
+   }
+  ]
+ },
+ {
+  "part": "VII. Appendices",
+  "chapters": [
+   {
+    "chapter": "A–H",
+    "subject": "Fire flow; hydrant spacing; access roads; fee schedule; forms; performance-based design; appeals procedure; State reporting format",
+    "basis": "IFC appendices A to D"
+   }
+  ]
+ }
+]

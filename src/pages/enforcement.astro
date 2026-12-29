@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Article from '../components/Article.astro';
+import ScrollTable from '../components/ScrollTable.astro';
+import Body, { getHeadings } from '../content/enforcement.mdx';
+---
+<Layout title="Enforcement record" description="Fire certificate coverage where an audit, an Assembly reply or a court filing counted it; fire service capacity; recorded deaths; and sanctions after major fires in India.">
+  <PageHead
+    title="Enforcement record"
+    standfirst="India reports no single enforcement rate. Four measures stand in for it: certificate coverage where someone counted it, capacity, recorded deaths, and what followed each major fire."
+  />
+  <Article headings={getHeadings()}>
+    <Body components={{ table: ScrollTable }} />
+  </Article>
+</Layout>

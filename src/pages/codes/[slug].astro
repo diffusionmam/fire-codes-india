@@ -1,0 +1,32 @@
+---
+// One page per file in src/content/codes/. Add <slug>.mdx there and the page appears at /codes/<slug>/.
+// Use the slug of a jurisdiction (for example "kerala") to link the page from its register entry,
+// or any other name (for example "unified-code-draft") for a text that belongs to no single jurisdiction.
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Article from '../../components/Article.astro';
+import ScrollTable from '../../components/ScrollTable.astro';
+import { bySlug } from '../../lib/data.mjs';
+
+const files = import.meta.glob('../../content/codes/*.mdx', { eager: true });
+const slugOf = (path) => path.split('/').pop().replace(/\.mdx$/, '');
+
+export function getStaticPaths() {
+  const found = import.meta.glob('../../content/codes/*.mdx');
+  return Object.keys(found).map((path) => ({ params: { slug: path.split('/').pop().replace(/\.mdx$/, '') } }));
+}
+
+const { slug } = Astro.params;
+const mod = Object.entries(files).find(([path]) => slugOf(path) === slug)[1];
+const Body = mod.default;
+const meta = mod.frontmatter ?? {};
+const r = bySlug[slug];
+const title = meta.title ?? (r ? `${r.name}: fire code` : slug);
+---
+<Layout title={title} description={meta.description ?? meta.standfirst}>
+  <PageHead title={title} standfirst={meta.standfirst} long />
+  <Article headings={mod.getHeadings()}>
+    {r && <p class="note">Register entry: <a href={`/register/${r.slug}/`}>{r.name}</a>.</p>}
+    <Body components={{ table: ScrollTable }} />
+  </Article>
+</Layout>

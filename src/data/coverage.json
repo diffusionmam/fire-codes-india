@@ -1,0 +1,19 @@
+[
+  { "place": "Himachal Pradesh", "counted": "Major government hospitals", "result": "None held a fire certificate", "lo": 0, "hi": 0, "label": "0%" },
+  { "place": "Himachal Pradesh", "counted": "Government schools, 2018–21", "result": "55 of 2,806", "lo": 2, "hi": 2, "label": "2%" },
+  { "place": "Chandigarh", "counted": "Units that need a certificate", "result": "Under 1,000 of about 20,000", "lo": 0, "hi": 5, "label": "Under 5%" },
+  { "place": "Odisha", "counted": "Government hospitals that must hold a certificate", "result": "17 of 241", "lo": 7, "hi": 7, "label": "7%" },
+  { "place": "Maharashtra", "counted": "Hospitals audited after the Bhandara fire, 2021", "result": "About 90% of 484 had no certificate", "lo": 10, "hi": 10, "label": "About 10%" },
+  { "place": "Maharashtra (Mumbai)", "counted": "Buildings filing the half-yearly maintenance certificate", "result": "10 to 20% file", "lo": 10, "hi": 20, "label": "10–20%" },
+  { "place": "Karnataka", "counted": "Government hospitals with a fire audit done", "result": "34 of 166", "lo": 20, "hi": 20, "label": "20%" },
+  { "place": "Bihar (Patna)", "counted": "Hotels with a fire safety certificate", "result": "80 of 241", "lo": 33, "hi": 33, "label": "33%" },
+  { "place": "Andhra Pradesh", "counted": "Child care homes", "result": "More than half of 740 lack a certificate", "lo": 0, "hi": 50, "label": "Under 50%" },
+  { "place": "Haryana (Karnal)", "counted": "Buildings surveyed by the municipal fire wing", "result": "194 of 373", "lo": 52, "hi": 52, "label": "52%" },
+  { "place": "Delhi", "counted": "Premises examined by the CAG", "result": "189 of 300", "lo": 63, "hi": 63, "label": "63%" },
+  { "place": "Telangana", "counted": "College fire certificates verified", "result": "90 genuine and 52 forged of 142", "lo": 63, "hi": 63, "label": "63%" },
+  { "place": "Rajasthan (Jaipur)", "counted": "Coaching institutes inspected", "result": "94 of 139", "lo": 68, "hi": 68, "label": "68%" },
+  { "place": "Telangana (Hyderabad)", "counted": "Hospitals inspected", "result": "230 of about 800 drew notices", "lo": 71, "hi": 71, "label": "71%" },
+  { "place": "Gujarat", "counted": "Hospitals, affidavit to the Supreme Court, 2021", "result": "4,604 of 5,705", "lo": 81, "hi": 81, "label": "81%" },
+  { "place": "Gujarat (Ahmedabad)", "counted": "Schools, December 2021", "result": "2,425 of 2,474", "lo": 98, "hi": 98, "label": "98%" },
+  { "place": "Gujarat", "counted": "Hospitals audited in the following year", "result": "5,633 of 5,688", "lo": 99, "hi": 99, "label": "99%" }
+]

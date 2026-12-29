@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Article from '../components/Article.astro';
+import ScrollTable from '../components/ScrollTable.astro';
+import Body, { getHeadings } from '../content/ontology.mdx';
+---
+<Layout title="Ontology of fire regulation" description="The classes and relations that every Indian State fire regime shares, the three generations of fire law, and the points where the structure breaks.">
+  <PageHead
+    title="Ontology of fire regulation in India"
+    long
+    standfirst="The binding chain runs from the Constitution through the State Act to the premises. National texts reach a building only where a State adopts or names them."
+  />
+  <Article headings={getHeadings()}>
+    <Body components={{ table: ScrollTable }} />
+  </Article>
+</Layout>

@@ -1,0 +1,85 @@
+---
+// Range bars: the shortest and longest certificate term each law sets.
+import { jurisdictions } from '../lib/data.mjs';
+
+const YEARS = 5;      // the scale runs to five years
+const SPAN = 80;      // and takes 80% of the track; the rest is the "no expiry" zone
+const pct = (y) => (y / YEARS) * SPAN;
+const rows = jurisdictions
+  .filter((r) => r.validityYears)
+  .map((r) => {
+    const v = r.validityYears;
+    const kind = v.noExpiry ? 'none' : v.max == null ? 'open' : v.min === v.max ? 'point' : 'range';
+    return { r, v, kind, sort: v.noExpiry ? 99 : v.max == null ? 50 : v.max * 10 + v.min };
+  })
+  .sort((a, b) => a.sort - b.sort || a.r.name.localeCompare(b.r.name));
+const stated = rows.length;
+---
+<figure class="figure">
+  <figcaption>
+    <p class="figure-title">A fire certificate lasts one year in a Puducherry school and has no expiry in Assam</p>
+    <p class="figure-sub">Shortest and longest certificate term set by the law or its rules, for the {stated} jurisdictions where the text read states one. The other {jurisdictions.length - stated} leave the term unstated, leave it to rules, or were not read on this point.</p>
+  </figcaption>
+  <div class="vchart">
+    {rows.map(({ r, v, kind }) => (
+      <div class="vrow">
+        <a class="vname" href={`/register/${r.slug}/`} data-tip={`${r.name}\n${r.validity}`}>{r.short}</a>
+        <div class="vtrack" data-tip={`${r.name}\n${r.validity}`}>
+          {kind === 'range' && <span class="vbar" style={`left:${pct(v.min)}%;width:${pct(v.max) - pct(v.min)}%`}></span>}
+          {kind === 'point' && <span class="vdot" style={`left:${pct(v.min)}%`}></span>}
+          {kind === 'open' && (
+            <>
+              <span class="vopen" style={`left:${pct(v.min)}%;right:0`}></span>
+              <span class="vdot" style={`left:${pct(v.min)}%`}></span>
+            </>
+          )}
+          {kind === 'none' && <span class="vbar vnone" style={`left:${SPAN}%;right:0`}></span>}
+        </div>
+        <span class="vval">{r.validityShort}</span>
+      </div>
+    ))}
+    <div class="vrow vaxis" aria-hidden="true">
+      <span class="vaxis-label">Years</span>
+      <div class="vticks">
+        {[0, 1, 2, 3, 4, 5].map((y) => <span style={`left:${pct(y)}%`}>{y}</span>)}
+        <span style="left:90%">No expiry</span>
+      </div>
+      <span></span>
+    </div>
+  </div>
+  <p class="figure-source">Bars span terms that differ by class of building: Bihar sets 5 years for homes, 3 for other buildings and 2 for hazardous ones. Tamil Nadu’s term comes from its 2025 Act, which is not yet notified. Source: statute audit, December 2026; the section or rule is on each entry.</p>
+</figure>
+
+<style>
+  .vchart { max-width: 48rem; }
+  .vrow { display: grid; grid-template-columns: 9.5rem minmax(8rem, 1fr) 7.5rem; gap: 0.75rem; align-items: center; min-height: 2rem; }
+  .vname { font: 500 0.85rem/1.2 var(--font-ui); }
+  .vval { font: 400 0.82rem/1.2 var(--font-ui); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .vtrack {
+    position: relative;
+    height: 2rem;
+    background:
+      linear-gradient(var(--hair) 0 0) 0% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 16% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 32% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 48% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 64% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--ink-3) 0 0) 80% 0 / 1px 100% no-repeat;
+  }
+  .vbar { position: absolute; top: 50%; height: 0.7rem; transform: translateY(-50%); background: var(--cat1); border-radius: 4px; min-width: 4px; }
+  .vnone { border-radius: 0 4px 4px 0; }
+  .vdot { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; transform: translate(-50%, -50%); background: var(--cat1); border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); }
+  .vopen { position: absolute; top: 50%; height: 0; border-top: 2px dashed var(--cat1); }
+  .vaxis { min-height: 1.6rem; align-items: start; }
+  .vaxis-label { font: 400 0.75rem/1 var(--font-ui); color: var(--ink-2); text-align: right; padding-top: 0.35rem; }
+  .vticks { position: relative; height: 1.4rem; border-top: 1px solid var(--ink); }
+  .vticks span { position: absolute; top: 0.3rem; transform: translateX(-50%); font: 400 0.75rem/1 var(--font-ui); color: var(--ink-2); white-space: nowrap; }
+  .vticks span:first-child { transform: none; }
+  @media (max-width: 40rem) {
+    .vrow { grid-template-columns: 6.5rem minmax(6rem, 1fr); }
+    .vval { display: none; }
+    .vaxis > span:last-child { display: none; }
+    .vticks { height: 2.4rem; }
+    .vticks span:last-child { top: 1.35rem; left: auto !important; right: 0; transform: none; }
+  }
+</style>

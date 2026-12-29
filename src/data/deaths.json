@@ -1,0 +1,9 @@
+{
+  "source": "National Crime Records Bureau, Accidental Deaths and Suicides in India, as given in Lok Sabha replies and Dataful",
+  "series": [
+    { "year": 2014, "deaths": 19513 }, { "year": 2015, "deaths": 17700 }, { "year": 2016, "deaths": 16900 },
+    { "year": 2017, "deaths": 13159 }, { "year": 2018, "deaths": 12748 }, { "year": 2019, "deaths": 10915 },
+    { "year": 2020, "deaths": 9110 }, { "year": 2021, "deaths": 8348 }, { "year": 2022, "deaths": 7435 },
+    { "year": 2023, "deaths": 6891 }, { "year": 2024, "deaths": 5888 }
+  ]
+}

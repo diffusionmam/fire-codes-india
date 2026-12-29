@@ -1,0 +1,65 @@
+---
+// Columns of tiles, one column per distinct value. Each tile is a jurisdiction and opens its entry.
+const { title, sub, source, groups, hollowNote, footnote } = Astro.props;
+---
+<figure class="figure">
+  <figcaption>
+    <p class="figure-title">{title}</p>
+    {sub && <p class="figure-sub">{sub}</p>}
+  </figcaption>
+  <div class="stack-scroll" tabindex="0" role="region" aria-label={`${title}. Scroll sideways to see every column.`}>
+    <div class="stacks">
+      {groups.map((g) => (
+        <div class="stack">
+          <span class="stack-n">{g.items.length}</span>
+          <ul>
+            {g.items.map((it) => (
+              <li><a class:list={['stile', { hollow: it.hollow }]} href={`/register/${it.slug}/`} aria-label={`${it.name}: ${g.label}`} data-tip={it.tip}>{it.code}</a></li>
+            ))}
+          </ul>
+          <span class="stack-label">{g.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  {hollowNote && <p class="figure-source"><span class="stile hollow key" aria-hidden="true"></span> {hollowNote}</p>}
+  {footnote && <p class="figure-source">{footnote}</p>}
+  {source && <p class="figure-source">{source}</p>}
+</figure>
+
+<style>
+  .stack-scroll { overflow-x: auto; padding: 0.25rem 0.25rem 0.5rem; }
+  .stacks { display: flex; align-items: flex-end; gap: 0.9rem; min-width: max-content; }
+  .stack { display: flex; flex-direction: column; align-items: center; min-width: 3.6rem; }
+  .stack ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 3px; }
+  .stack-n { font: 600 0.8rem/1 var(--font-ui); color: var(--ink-2); margin-bottom: 0.35rem; font-variant-numeric: tabular-nums; }
+  .stack-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 0.45rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--ink);
+    font: 500 0.8rem/1.2 var(--font-ui);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .stile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: var(--cat1);
+    color: var(--on-cat);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius);
+    font: 600 0.72rem/1 var(--font-ui);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .stile.hollow { background: var(--paper); color: var(--ink); border: 1.5px dashed var(--ink); }
+  .stile.key { display: inline-block; width: 0.9rem; height: 0.9rem; vertical-align: -0.12rem; }
+  @media (max-width: 40rem) { .stacks { gap: 0.45rem; } .stack { min-width: 2.9rem; } .stack-label { font-size: 0.72rem; } }
+  .stile:hover, .stile:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; box-shadow: none; }
+</style>

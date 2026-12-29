@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Article from '../components/Article.astro';
+import ScrollTable from '../components/ScrollTable.astro';
+import Body, { getHeadings } from '../content/unified-code.mdx';
+---
+<Layout title="A unified fire code" description="The International Fire Code 2021 set against the Indian instruments, and a proposed Unified Fire Code of India in seven Parts with a State adoption template.">
+  <PageHead
+    title="A unified fire code for India"
+    standfirst="The International Fire Code is a model code that binds only where a jurisdiction adopts it. The proposal keeps its seven Parts and gives each State an adoption clause and a Schedule."
+  />
+  <Article headings={getHeadings()}>
+    <Body components={{ table: ScrollTable }} />
+  </Article>
+</Layout>

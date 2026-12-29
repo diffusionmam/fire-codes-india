@@ -1,0 +1,220 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/global.css';
+import { site, nav } from '../site.config.mjs';
+import { longDate } from '../lib/data.mjs';
+
+const { title, description = site.description } = Astro.props;
+const path = Astro.url.pathname;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.line}`;
+const canonical = new URL(path, Astro.site).href;
+const isCurrent = (href) => path === href || path.startsWith(href);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#000000" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var s = window.localStorage;
+          var t = s.getItem('fci-theme');
+          if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+          if (t === 'dark') d.dataset.theme = 'dark';
+          var z = s.getItem('fci-text-size');
+          if (z === '1' || z === '2') d.dataset.textSize = z;
+          if (s.getItem('fci-easy-read') === 'true') d.dataset.easyRead = 'true';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page content</a>
+    <header class="masthead">
+      <div class="wrap masthead-top">
+        <div>
+          <a class="site-title" href="/">{site.name}</a>
+          <p class="site-line">{site.line}</p>
+        </div>
+        <div class="reader" role="group" aria-label="Reading settings">
+          <div class="reader-size" role="group" aria-label="Text size">
+            <button type="button" data-size="0" aria-pressed="true" aria-label="Standard text size">A</button>
+            <button type="button" data-size="1" aria-pressed="false" aria-label="Large text size">A</button>
+            <button type="button" data-size="2" aria-pressed="false" aria-label="Largest text size">A</button>
+          </div>
+          <button type="button" data-easy aria-pressed="false">Easy-read type</button>
+          <button type="button" data-dark aria-pressed="false">Dark page</button>
+        </div>
+      </div>
+      <hr class="masthead-rule" />
+      <nav class="site-nav" aria-label="Sections">
+        <div class="wrap">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-name">{site.name}</p>
+          <p>An independent research register. It is not an official publication and it is not legal advice. Check every provision against the gazette text before relying on it.</p>
+          <p>Statute audit of {longDate(site.updated)}. Claude, an AI model made by Anthropic, searched, read and drafted the material. <a href="/audit/#evidence-limits">Method and evidence limits</a>.</p>
+        </div>
+        <div>
+          <p class="footer-head">Pages</p>
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Data</p>
+          <ul>
+            <li><a href="/downloads/fire-law-statute-audit.xlsx">Statute audit workbook (XLSX)</a></li>
+            <li><a href="/data/jurisdictions.csv">Register (CSV)</a></li>
+            <li><a href="/data/jurisdictions.json">Register (JSON)</a></li>
+            <li><a href="/data/corrections.csv">Corrections (CSV)</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Reader comfort bar: text size, easy-read type, dark page.
+      const root = document.documentElement;
+      const store = {
+        get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+      };
+      const sizeButtons = document.querySelectorAll<HTMLButtonElement>('[data-size]');
+      const easy = document.querySelector<HTMLButtonElement>('[data-easy]');
+      const dark = document.querySelector<HTMLButtonElement>('[data-dark]');
+
+      function paint() {
+        const size = root.dataset.textSize || '0';
+        sizeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+        easy?.setAttribute('aria-pressed', String(root.dataset.easyRead === 'true'));
+        dark?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      }
+      sizeButtons.forEach((b) =>
+        b.addEventListener('click', () => {
+          const v = b.dataset.size || '0';
+          if (v === '0') delete root.dataset.textSize; else root.dataset.textSize = v;
+          store.set('fci-text-size', v);
+          paint();
+        }),
+      );
+      easy?.addEventListener('click', () => {
+        const on = root.dataset.easyRead !== 'true';
+        if (on) root.dataset.easyRead = 'true'; else delete root.dataset.easyRead;
+        store.set('fci-easy-read', String(on));
+        paint();
+      });
+      dark?.addEventListener('click', () => {
+        const on = root.dataset.theme !== 'dark';
+        if (on) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+        store.set('fci-theme', on ? 'dark' : 'light');
+        paint();
+      });
+      paint();
+
+      // One tooltip for every element that carries data-tip. Lines split on "\n"; the first is the heading.
+      const tip = document.createElement('div');
+      tip.className = 'tip';
+      tip.setAttribute('role', 'tooltip');
+      tip.hidden = true;
+      document.body.appendChild(tip);
+      let tipFor: Element | null = null;
+
+      function showTip(el: Element) {
+        const text = el.getAttribute('data-tip');
+        if (!text) return;
+        tip.replaceChildren(
+          ...text.split('\n').map((line, i) => {
+            const d = document.createElement('div');
+            d.textContent = line;
+            if (i === 0) d.className = 'tip-h';
+            return d;
+          }),
+        );
+        tip.hidden = false;
+        tipFor = el;
+        const r = el.getBoundingClientRect();
+        const t = tip.getBoundingClientRect();
+        let x = r.left + r.width / 2 - t.width / 2;
+        x = Math.max(8, Math.min(x, document.documentElement.clientWidth - t.width - 8));
+        let y = r.top - t.height - 8;
+        if (y < 8) y = r.bottom + 8;
+        tip.style.transform = `translate(${Math.round(x + window.scrollX)}px, ${Math.round(y + window.scrollY)}px)`;
+      }
+      function hideTip() { tip.hidden = true; tipFor = null; }
+      const target = (e: Event) => (e.target instanceof Element ? e.target.closest('[data-tip]') : null);
+      document.addEventListener('pointerover', (e) => { const el = target(e); if (el) showTip(el); });
+      document.addEventListener('pointerout', (e) => { if (target(e) === tipFor) hideTip(); });
+      document.addEventListener('focusin', (e) => { const el = target(e); if (el) showTip(el); });
+      document.addEventListener('focusout', hideTip);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+      window.addEventListener('scroll', hideTip, { passive: true });
+
+      // Say so when a table, chart or diagram runs wider than the screen.
+      const wide = document.querySelectorAll<HTMLElement>('.table-scroll, .stack-scroll, .onto-scroll');
+      const hint = () => wide.forEach((el) => {
+        const over = el.scrollWidth > el.clientWidth + 4;
+        const prev = el.previousElementSibling;
+        const has = !!prev && prev.classList.contains('scroll-hint');
+        if (over && !has) {
+          const p = document.createElement('p');
+          p.className = 'scroll-hint';
+          p.textContent = 'Scroll sideways to see the rest.';
+          el.before(p);
+        } else if (!over && has) prev!.remove();
+      });
+      hint();
+      window.addEventListener('resize', hint, { passive: true });
+
+      // Copy-link buttons
+      document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) => {
+        const label = b.textContent || 'Copy link';
+        b.addEventListener('click', async () => {
+          const url = window.location.href;
+          try {
+            if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+              await navigator.share({ title: document.title, url });
+              return;
+            }
+            await navigator.clipboard.writeText(url);
+            b.textContent = 'Link copied';
+          } catch {
+            b.textContent = 'Copy the address from the browser bar';
+          }
+          window.setTimeout(() => { b.textContent = label; }, 2400);
+        });
+      });
+    </script>
+  </body>
+</html>

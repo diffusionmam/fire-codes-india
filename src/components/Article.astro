@@ -1,0 +1,53 @@
+---
+// Reading layout for MDX pages: the text, and a contents rail that marks the section being read.
+const { headings = [], extra = [], class: klass = '' } = Astro.props;
+const items = [...headings.filter((h) => h.depth <= 3 && h.slug !== 'footnote-label'), ...extra];
+const hasNotes = headings.some((h) => h.slug === 'footnote-label');
+if (hasNotes) items.push({ depth: 2, slug: 'footnote-label', text: 'Notes and sources' });
+const show = items.length > 1;
+---
+<div class:list={['wrap', 'article-grid', { 'no-rail': !show }]}>
+  <div>
+    {show && (
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        <ol>
+          {items.map((h) => <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </details>
+    )}
+    <div class:list={['prose', klass]}>
+      <slot />
+    </div>
+  </div>
+  {show && (
+    <nav class="rail" aria-label="On this page" data-rail>
+      <p class="rail-title">On this page</p>
+      <ol>
+        {items.map((h) => <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+  )}
+</div>
+
+<script>
+  const rail = document.querySelector('[data-rail]');
+  if (rail && 'IntersectionObserver' in window) {
+    const links = new Map<string, HTMLAnchorElement>();
+    rail.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => links.set(a.hash.slice(1), a));
+    const targets = [...links.keys()].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const mark = () => {
+      // The current section is the last heading that has passed the top quarter of the window.
+      const line = window.innerHeight * 0.25;
+      let current = targets[0];
+      for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el;
+      links.forEach((a, id) => {
+        if (current && id === current.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    const io = new IntersectionObserver(mark, { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] });
+    targets.forEach((t) => io.observe(t));
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+</script>

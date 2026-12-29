@@ -1,0 +1,150 @@
+---
+// Schematic tile map of the 36 jurisdictions. A lens switcher recolours it;
+// the legend highlights one category; each tile opens its register entry.
+import { jurisdictions, LENSES, lensCounts } from '../lib/data.mjs';
+
+const lenses = LENSES.map((l) => ({ ...l, n: lensCounts(l) }));
+const catOf = (r, l) => l.cats.find((c) => c.key === r[l.field]);
+const tip = (r, l) => `${r.name}\n${r.lawShort}\n${l.label}: ${catOf(r, l).label}`;
+---
+<div class="map" data-map>
+  <div class="lens" role="group" aria-label="Colour the map by">
+    <span class="lens-label">Colour by</span>
+    {lenses.map((l, i) => (
+      <button type="button" class="chip" data-lens={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label}</button>
+    ))}
+  </div>
+
+  <div class="map-text" aria-live="polite">
+    {lenses.map((l, i) => (
+      <div data-panel={l.id} hidden={i !== 0}>
+        <p class="map-title">{l.title(l.n)}</p>
+        <p class="map-q">{l.question}</p>
+      </div>
+    ))}
+  </div>
+
+  <ul class="tilemap" aria-label="States and Union Territories">
+    {jurisdictions.map((r) => (
+      <li style={`grid-column:${r.tile[0] + 1};grid-row:${r.tile[1] + 1}`}>
+        <a
+          class={`tile f-${catOf(r, lenses[0]).style}`}
+          href={`/register/${r.slug}/`}
+          aria-label={`${r.name}: ${r.lawShort}`}
+          data-tip={tip(r, lenses[0])}
+          {...Object.fromEntries(lenses.flatMap((l) => [
+            [`data-fill-${l.id}`, catOf(r, l).style],
+            [`data-key-${l.id}`, r[l.field]],
+            [`data-tip-${l.id}`, tip(r, l)],
+          ]))}
+        ><span aria-hidden="true">{r.code}</span></a>
+      </li>
+    ))}
+  </ul>
+
+  {lenses.map((l, i) => (
+    <ul class="legend" data-panel={l.id} hidden={i !== 0} aria-label={`Key: ${l.label}`}>
+      {l.cats.map((c) => (
+        <li>
+          <button type="button" class="legend-item" data-legend={c.key} aria-pressed="false">
+            <span class={`swatch f-${c.style}`}></span>
+            <span>{c.label}</span>
+            <span class="legend-n">{l.n[c.key]}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  ))}
+  <p class="note">Each square is one State or Union Territory, placed roughly where it sits on the map. Select a square to open its entry. Select a key item to pick out its group. The <a href="/register/">register</a> holds the same values as a table.</p>
+</div>
+
+<style>
+  .lens { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .lens-label { font: 500 0.85rem var(--font-ui); color: var(--ink-2); margin-right: 0.35rem; }
+  .map-text { min-height: 5.6rem; margin: 1.1rem 0 1rem; }
+  .map-title { font: 600 1.3rem/1.2 var(--font-read); margin: 0 0 0.3rem; max-width: 34rem; text-wrap: balance; }
+  .map-q { font: 400 0.9rem/1.4 var(--font-ui); color: var(--ink-2); margin: 0; }
+
+  .tilemap {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 35rem;
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    font: 600 clamp(0.7rem, 0.5rem + 0.9vw, 0.95rem) / 1 var(--font-ui);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius);
+  }
+  .tile.f-outline, .tile.f-hatch { border-color: var(--ink); }
+  .tile.f-hatch span { background: var(--paper); padding: 0.15em 0.25em; }
+  .tile:hover, .tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; box-shadow: none; position: relative; z-index: 1; }
+  .tile.is-dim { opacity: 0.18; }
+
+  .legend { list-style: none; margin: 1.1rem 0 0.9rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.65rem;
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    font: 400 0.85rem/1.2 var(--font-ui);
+    cursor: pointer;
+    text-align: left;
+  }
+  .legend-item:hover, .legend-item[aria-pressed='true'] { border-color: var(--ink); }
+  .legend-item[aria-pressed='true'] { box-shadow: inset 0 -3px 0 var(--ink); }
+  .legend-n { font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((map) => {
+    const tiles = [...map.querySelectorAll<HTMLAnchorElement>('.tile')];
+    const lensButtons = [...map.querySelectorAll<HTMLButtonElement>('[data-lens]')];
+    const legendButtons = [...map.querySelectorAll<HTMLButtonElement>('[data-legend]')];
+    let lens = 'duty';
+    let locked: string | null = null;
+
+    const highlight = (key: string | null) => {
+      tiles.forEach((t) => t.classList.toggle('is-dim', key !== null && t.getAttribute(`data-key-${lens}`) !== key));
+    };
+
+    const setLens = (id: string) => {
+      lens = id;
+      locked = null;
+      lensButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lens === id)));
+      legendButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      map.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== id; });
+      tiles.forEach((t) => {
+        t.className = `tile f-${t.getAttribute(`data-fill-${id}`)}`;
+        t.setAttribute('data-tip', t.getAttribute(`data-tip-${id}`) || '');
+      });
+    };
+
+    lensButtons.forEach((b) => b.addEventListener('click', () => setLens(b.dataset.lens || 'duty')));
+    legendButtons.forEach((b) => {
+      const key = b.dataset.legend || '';
+      b.addEventListener('pointerenter', () => highlight(key));
+      b.addEventListener('pointerleave', () => highlight(locked));
+      b.addEventListener('focus', () => highlight(key));
+      b.addEventListener('blur', () => highlight(locked));
+      b.addEventListener('click', () => {
+        locked = locked === key ? null : key;
+        legendButtons.forEach((o) => o.setAttribute('aria-pressed', String(o === b && locked === key)));
+        highlight(locked);
+      });
+    });
+  });
+</script>

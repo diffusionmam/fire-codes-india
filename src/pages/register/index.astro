@@ -1,0 +1,237 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { jurisdictions, LENSES, GENERATIONS } from '../../lib/data.mjs';
+
+const lens = Object.fromEntries(LENSES.map((l) => [l.id, l]));
+const style = (id, key) => lens[id].cats.find((c) => c.key === key).style;
+const groups = [
+  { id: 'type', label: 'Kind', options: [['state', 'State'], ['ut', 'Union Territory']] },
+  { id: 'duty', label: 'Certificate duty sits in', options: [['act', 'The Act'], ['rules', 'Rules or orders'], ['none', 'No building certificate']] },
+  { id: 'gen', label: 'Law made', options: [['1', '1950–1999'], ['2', '2006–2018'], ['3', '2021–2026'], ['0', 'No fire Act']] },
+  { id: 'std', label: 'Standard named', options: [['code', 'Building Code'], ['state', 'State rules or bye-laws'], ['s2026', '2026 Standards'], ['none', 'No standard'], ['other', 'Other or not confirmed']] },
+  { id: 'ver', label: 'Verification', options: [['read', 'Statute read'], ['part', 'Partly read']] },
+  { id: 'against', label: 'Audit result', options: [['correction', 'Correction'], ['addition', 'Addition'], ['same', 'No change']] },
+];
+const searchText = (r) => [r.name, r.code, r.law, r.trigger, r.standard, r.issuer, r.penalty].join(' ').toLowerCase();
+---
+<Layout title="Register of fire laws" description="The fire law in force in each of India’s 28 States and 8 Union Territories: certificate trigger, validity, issuing authority, penalty and named standard.">
+  <PageHead
+    title="Register of fire laws"
+    standfirst="The law in force in each State and Union Territory, with its certificate trigger, validity, penalty and the standard it names. Each row opens the full entry and its sources."
+  />
+
+  <div class="wrap" data-register>
+    <div class="tools">
+      <label class="search">
+        <span>Search the register</span>
+        <input type="search" data-q placeholder="Name, Act, section or word" autocomplete="off" />
+      </label>
+      <label class="sort">
+        <span>Sort by</span>
+        <select data-sort>
+          <option value="name">Name, A to Z</option>
+          <option value="year-desc">Law made, newest first</option>
+          <option value="year-asc">Law made, oldest first</option>
+          <option value="fine-desc">Highest fine, largest first</option>
+          <option value="fine-asc">Highest fine, smallest first</option>
+          <option value="height-asc">Height trigger, lowest first</option>
+        </select>
+      </label>
+    </div>
+
+    <details class="filters" data-filters>
+      <summary>Filters</summary>
+      <div class="filter-grid">
+        {groups.map((g) => (
+          <fieldset>
+            <legend>{g.label}</legend>
+            {g.options.map(([value, label]) => (
+              <button type="button" class="chip" data-filter={g.id} data-value={value} aria-pressed="false">{label}</button>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+    </details>
+
+    <p class="count" role="status"><span><strong data-count>{jurisdictions.length}</strong> of {jurisdictions.length} jurisdictions</span> <button type="button" class="btn btn-quiet" data-clear hidden>Clear search and filters</button></p>
+
+    <div class="table-scroll reg-scroll">
+      <table class="reg">
+        <thead>
+          <tr>
+            <th scope="col">Jurisdiction</th>
+            <th scope="col">Fire law in force</th>
+            <th scope="col">Certificate duty</th>
+            <th scope="col">Height trigger</th>
+            <th scope="col">Validity</th>
+            <th scope="col">Highest fine</th>
+            <th scope="col">Standard named</th>
+            <th scope="col">Verification</th>
+          </tr>
+        </thead>
+        <tbody data-rows>
+          {jurisdictions.map((r) => (
+            <tr
+              data-name={r.name}
+              data-type={r.isUT ? 'ut' : 'state'}
+              data-duty={r.dutyKey}
+              data-gen={r.genKey}
+              data-std={r.stdKey}
+              data-ver={r.verKey}
+              data-against={r.againstKey}
+              data-year={r.year ?? ''}
+              data-fine={r.maxFine ?? ''}
+              data-height={r.heightM ?? ''}
+              data-text={searchText(r)}
+            >
+              <th scope="row">
+                <a href={`/register/${r.slug}/`}>{r.name}</a>
+                <span class="sub">{r.type}</span>
+              </th>
+              <td data-label="Fire law in force">{r.lawShort}<span class="sub">{GENERATIONS[r.generation].label}{r.genPeriod && `, ${r.genPeriod}`}</span></td>
+              <td data-label="Certificate duty"><span class="mark"><span class={`swatch f-${style('duty', r.dutyKey)}`}></span>{r.dutySits}</span></td>
+              <td data-label="Height trigger">{r.heightShort}{r.heightBasis && <span class="sub">{r.heightBasis}</span>}</td>
+              <td data-label="Validity">{r.validityShort}</td>
+              <td data-label="Highest fine">{r.fineShort}{r.maxFine != null && !r.fineVerified && <span class="sub">Not verified</span>}</td>
+              <td data-label="Standard named"><span class="mark"><span class={`swatch f-${style('std', r.stdKey)}`}></span>{r.standardClass}</span></td>
+              <td data-label="Verification"><span class="mark"><span class={`swatch f-${style('ver', r.verKey)}`}></span>{r.verification}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-empty hidden>No jurisdiction matches. <button type="button" class="btn btn-quiet" data-clear>Clear search and filters</button></p>
+    <p class="note">Height trigger: the height at which the certificate duty or the high-rise provisions begin, where the law or its rules give one figure. “No single height” means the law works by occupancy, by risk class or by order. Highest fine: the largest fine the law names; the section is on each entry. Swatches match the colours of the map on the <a href="/">front page</a>.</p>
+  </div>
+</Layout>
+
+<style>
+  .tools { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; }
+  .tools label { display: flex; flex-direction: column; gap: 0.3rem; font: 500 0.85rem/1.2 var(--font-ui); }
+  .search { flex: 1 1 18rem; max-width: 30rem; }
+  .tools input, .tools select {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font: 400 1rem var(--font-ui);
+  }
+  .filters { margin-top: 1.25rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .filters summary { padding: 0.8rem 0; font: 600 0.9rem var(--font-ui); cursor: pointer; }
+  .filter-grid { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; padding-bottom: 1.1rem; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
+  legend { font: 500 0.8rem/1.2 var(--font-ui); color: var(--ink-2); padding: 0; margin-bottom: 0.4rem; }
+  .count { font: 400 0.9rem/1.3 var(--font-ui); margin: 1.1rem 0 0; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .reg-scroll { margin-top: 0.75rem; }
+  .reg { min-width: 62rem; }
+  .reg th[scope='row'] { font-weight: 400; white-space: normal; border-bottom: 0; min-width: 9.5rem; }
+  .reg tbody tr + tr th { border-top: 1px solid var(--hair); }
+  .reg th[scope='row'] a { font: 600 1.05rem/1.25 var(--font-read); }
+  .reg td:nth-child(2) { min-width: 15rem; }
+  .sub { display: block; font: 400 0.78rem/1.35 var(--font-ui); color: var(--ink-3); margin-top: 0.15rem; }
+  .mark { display: inline-flex; gap: 0.45rem; align-items: baseline; }
+  .mark .swatch { position: relative; top: 0.1rem; }
+  .reg tbody tr:hover { background: var(--wash); }
+  .empty { font: 400 1rem var(--font-ui); padding: 1.5rem 0; }
+  .note { margin-top: 1rem; }
+
+  @media (max-width: 52rem) {
+    .reg { min-width: 0; }
+    .reg thead { display: none; }
+    .reg, .reg tbody, .reg tr, .reg td, .reg th { display: block; }
+    .reg tr { padding: 0.9rem 0; border-top: 1px solid var(--ink); }
+    .reg tbody tr + tr td, .reg tbody tr + tr th { border-top: 0; }
+    .reg td, .reg th[scope='row'] { padding: 0.2rem 0; }
+    .reg td { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 0.75rem; }
+    .reg td::before { content: attr(data-label); font-weight: 500; color: var(--ink-2); font-size: 0.8rem; }
+    .reg td .sub { grid-column: 2; }
+    .reg-scroll { border-top: 0; overflow: visible; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-register]');
+  if (root) {
+    const tbody = root.querySelector<HTMLElement>('[data-rows]')!;
+    const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
+    const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+    const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const clears = [...root.querySelectorAll<HTMLButtonElement>('[data-clear]')];
+    const filters = root.querySelector<HTMLDetailsElement>('[data-filters]')!;
+    const scroll = root.querySelector<HTMLElement>('.reg-scroll')!;
+    if (window.matchMedia('(min-width: 52rem)').matches) filters.open = true;
+
+    const active = () => {
+      const by: Record<string, string[]> = {};
+      chips.filter((c) => c.getAttribute('aria-pressed') === 'true').forEach((c) => {
+        (by[c.dataset.filter!] ||= []).push(c.dataset.value!);
+      });
+      return by;
+    };
+    const num = (v: string | undefined) => (v === undefined || v === '' ? null : Number(v));
+
+    function apply(write = true) {
+      const by = active();
+      const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const r of rows) {
+        const ok =
+          Object.entries(by).every(([k, values]) => values.includes(r.dataset[k] || '')) &&
+          words.every((w) => (r.dataset.text || '').includes(w));
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      const [key, dir] = sort.value.split('-');
+      const sorted = [...rows].sort((a, b) => {
+        if (key === 'name') return a.dataset.name!.localeCompare(b.dataset.name!);
+        const x = num(a.dataset[key]), y = num(b.dataset[key]);
+        if (x === null && y === null) return a.dataset.name!.localeCompare(b.dataset.name!);
+        if (x === null) return 1;
+        if (y === null) return -1;
+        return (dir === 'desc' ? y - x : x - y) || a.dataset.name!.localeCompare(b.dataset.name!);
+      });
+      sorted.forEach((r) => tbody.appendChild(r));
+      count.textContent = String(shown);
+      empty.hidden = shown !== 0;
+      scroll.hidden = shown === 0;
+      const dirty = words.length > 0 || Object.keys(by).length > 0;
+      clears[0].hidden = !dirty;
+      if (write) {
+        const p = new URLSearchParams();
+        if (q.value.trim()) p.set('q', q.value.trim());
+        Object.entries(by).forEach(([k, v]) => p.set(k, v.join(',')));
+        if (sort.value !== 'name') p.set('sort', sort.value);
+        const s = p.toString();
+        history.replaceState(null, '', s ? `?${s}` : window.location.pathname);
+      }
+    }
+
+    // Restore a shared view from the address
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('q')) q.value = params.get('q')!;
+    if (params.get('sort')) sort.value = params.get('sort')!;
+    chips.forEach((c) => {
+      const v = params.get(c.dataset.filter!);
+      if (v && v.split(',').includes(c.dataset.value!)) c.setAttribute('aria-pressed', 'true');
+    });
+
+    chips.forEach((c) => c.addEventListener('click', () => {
+      c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+      apply();
+    }));
+    q.addEventListener('input', () => apply());
+    sort.addEventListener('change', () => apply());
+    clears.forEach((b) => b.addEventListener('click', () => {
+      q.value = '';
+      chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+      apply();
+      q.focus();
+    }));
+    apply(false);
+  }
+</script>

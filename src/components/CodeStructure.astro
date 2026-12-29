@@ -1,0 +1,59 @@
+---
+// The proposed code, one disclosure per Part.
+import parts from '../data/code-structure.json';
+const label = (p) => {
+  const first = p.chapters[0].chapter;
+  const last = p.chapters[p.chapters.length - 1].chapter.split('–').pop();
+  if (/^[A-Z]/.test(first)) return `Appendices ${first.replace('–', ' to ')}`;
+  return p.chapters.length === 1 ? `Chapter ${first}` : `Chapters ${first} to ${last}`;
+};
+---
+<div class="wide code" data-code>
+  <div class="code-bar">
+    <p class="note">Select a Part to see its chapters and the text each one draws on.</p>
+    <button type="button" class="btn" data-code-all aria-pressed="false">Open every Part</button>
+  </div>
+  {parts.map((p, i) => (
+    <details open={i === 0}>
+      <summary><span class="part-name">Part {p.part}</span><span class="part-n">{label(p)}</span></summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Chapter</th><th>Subject</th><th>Basis</th></tr></thead>
+          <tbody>
+            {p.chapters.map((c) => <tr><td>{c.chapter}</td><td>{c.subject}</td><td>{c.basis}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .code { margin: 1.5rem 0 2rem; border-bottom: 1px solid var(--ink); }
+  .code-bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; }
+  .code-bar .note { margin: 0; }
+  details { border-top: 1px solid var(--ink); }
+  summary { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: 0.25rem 0.5rem; align-items: baseline; padding: 0.85rem 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+'; font: 500 1.2rem/1 var(--font-ui); }
+  details[open] > summary::before { content: '\2212'; }
+  summary:hover .part-name { text-decoration: underline; text-underline-offset: 0.18em; }
+  .part-name { font: 600 1.15rem/1.25 var(--font-read); }
+  .part-n { font: 400 0.82rem/1.2 var(--font-ui); color: var(--ink-2); }
+  details .table-scroll { margin: 0 0 1.1rem; border-top: 1px solid var(--hair); border-bottom: 0; }
+  details td:first-child { white-space: nowrap; font-weight: 600; width: 5.5rem; }
+  details td:last-child { color: var(--ink-2); width: 38%; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-code]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-code-all]');
+    const all = [...root.querySelectorAll('details')];
+    btn?.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-pressed') !== 'true';
+      all.forEach((d) => { d.open = open; });
+      btn.setAttribute('aria-pressed', String(open));
+      btn.textContent = open ? 'Close every Part' : 'Open every Part';
+    });
+  });
+</script>

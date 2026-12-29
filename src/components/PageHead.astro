@@ -1,0 +1,15 @@
+---
+import { site } from '../site.config.mjs';
+import { longDate } from '../lib/data.mjs';
+const { title, standfirst, long = false, meta = [] } = Astro.props;
+---
+<header class:list={['page-head', 'wrap', { 'is-long': long }]}>
+  <h1>{title}</h1>
+  {standfirst && <p class="standfirst">{standfirst}</p>}
+  <slot name="standfirst" />
+  <div class="page-meta">
+    <span>Statute audit of {longDate(site.updated)}</span>
+    {meta.map((m) => <span>{m}</span>)}
+    <span><button type="button" class="btn btn-quiet" data-share>Copy link</button></span>
+  </div>
+</header>

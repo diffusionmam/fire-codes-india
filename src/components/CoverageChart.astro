@@ -1,0 +1,63 @@
+---
+// Dot plot of certificate coverage, one row per count. A bar marks a range or an upper bound.
+import rows from '../data/coverage.json';
+const kind = (d) => (d.lo === d.hi ? 'point' : d.label.startsWith('Under') ? 'under' : 'range');
+---
+<figure class="figure">
+  <figcaption>
+    <p class="figure-title">Where someone counted, coverage runs from none to nearly all</p>
+    <p class="figure-sub">Share of premises that held a fire certificate or passed the check. Each row is one occupancy, one city or one audit sample; no row is a statewide rate.</p>
+  </figcaption>
+  <div class="cchart">
+    {rows.map((d) => (
+      <div class="crow" data-tip={`${d.place}: ${d.counted}\n${d.result}\nShare compliant: ${d.label}`} tabindex="0">
+        <span class="cname"><strong>{d.place}</strong><span>{d.counted}</span></span>
+        <div class="ctrack">
+          {kind(d) === 'point' && <span class="cdot" style={`left:${d.lo}%`}></span>}
+          {kind(d) === 'range' && <span class="cbar" style={`left:${d.lo}%;width:${d.hi - d.lo}%`}></span>}
+          {kind(d) === 'under' && <span class="cbar cunder" style={`left:0;width:${d.hi}%`}></span>}
+        </div>
+        <span class="cval">{d.label}</span>
+      </div>
+    ))}
+    <div class="crow caxis" aria-hidden="true">
+      <span></span>
+      <div class="cticks">{[0, 25, 50, 75, 100].map((t) => <span style={`left:${t}%`}>{t}%</span>)}</div>
+      <span></span>
+    </div>
+  </div>
+  <p class="figure-source"><span class="ckey cunder" aria-hidden="true"></span> A hatched bar marks an upper bound: the source gives “under” that share. A solid bar marks a range. Sources: the audits, Assembly replies and court filings linked in the table below.</p>
+</figure>
+
+<style>
+  .cchart { max-width: 56rem; }
+  .crow { display: grid; grid-template-columns: minmax(11rem, 19rem) minmax(8rem, 1fr) 5.5rem; gap: 0.9rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--hair); }
+  .crow:focus-visible { outline-offset: -2px; box-shadow: none; }
+  .cname { font: 400 0.8rem/1.3 var(--font-ui); color: var(--ink-2); display: flex; flex-direction: column; }
+  .cname strong { font-weight: 600; color: var(--ink); font-size: 0.85rem; }
+  .cval { font: 600 0.85rem/1.2 var(--font-ui); font-variant-numeric: tabular-nums; }
+  .ctrack {
+    position: relative;
+    height: 1.8rem;
+    background:
+      linear-gradient(var(--ink-3) 0 0) 0% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 25% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 75% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--hair) 0 0) 100% 0 / 1px 100% no-repeat;
+  }
+  .cdot { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; transform: translate(-50%, -50%); background: var(--cat1); border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); }
+  .cbar { position: absolute; top: 50%; height: 0.7rem; transform: translateY(-50%); background: var(--cat1); border-radius: 4px; }
+  .cunder { background: repeating-linear-gradient(135deg, var(--cat1) 0 2px, var(--paper) 2px 5px); border: 1px solid var(--cat1); border-radius: 0 4px 4px 0; }
+  .ckey { display: inline-block; width: 1.4rem; height: 0.7rem; vertical-align: -0.05rem; }
+  .caxis { border-bottom: 0; padding: 0; align-items: start; }
+  .cticks { position: relative; height: 1.4rem; }
+  .cticks span { position: absolute; top: 0.3rem; transform: translateX(-50%); font: 400 0.75rem/1 var(--font-ui); color: var(--ink-2); }
+  .cticks span:first-child { transform: none; }
+  .cticks span:last-child { transform: translateX(-100%); }
+  @media (max-width: 40rem) {
+    .crow { grid-template-columns: minmax(0, 1fr) 4.6rem; }
+    .cname { grid-column: 1 / -1; }
+    .caxis > span:first-child { display: none; }
+  }
+</style>

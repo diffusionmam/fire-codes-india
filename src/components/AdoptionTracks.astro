@@ -1,0 +1,36 @@
+---
+// The adoption track of each jurisdiction, from the generation of its fire law.
+import { jurisdictions, TRACKS } from '../lib/data.mjs';
+const tracks = Object.entries(TRACKS).map(([id, t]) => ({ id, ...t, members: jurisdictions.filter((r) => r.track === id) }));
+---
+<div class="wide tracks">
+  {tracks.map((t) => (
+    <section class="track" id={`track-${t.id.toLowerCase()}`}>
+      <div class="track-head">
+        <h3>{t.name}</h3>
+        <p class="track-n">{t.members.length} jurisdictions</p>
+      </div>
+      <div>
+        <p class="track-route">{t.route}.</p>
+        <p class="track-who">{t.who}</p>
+        <ul>
+          {t.members.map((r) => <li><a class="tag" href={`/register/${r.slug}/`} data-tip={`${r.name}\n${r.lawShort}`}>{r.short}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .tracks { margin: 1.25rem 0 2rem; border-bottom: 1px solid var(--ink); }
+  .track { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--ink); }
+  .track h3 { margin: 0; font-size: 1.5rem; }
+  .track-n { font: 400 0.85rem/1.3 var(--font-ui); color: var(--ink-2); margin: 0.3rem 0 0; }
+  .track-route { margin: 0 0 0.25rem; max-width: 40rem; }
+  .track-who { font: 400 0.85rem/1.4 var(--font-ui); color: var(--ink-2); margin: 0 0 0.8rem; }
+  .track ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .track li { margin: 0; }
+  .tag { text-decoration: none; min-height: 2rem; }
+  .tag:hover { background: var(--ink); color: var(--paper); }
+  @media (max-width: 46rem) { .track { grid-template-columns: 1fr; } }
+</style>
